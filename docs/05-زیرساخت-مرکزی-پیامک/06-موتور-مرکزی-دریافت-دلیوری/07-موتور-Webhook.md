@@ -1,0 +1,5 @@
+# Callback و Webhook
+فعال فقط در صورت پشتیبانی و تایید حساب عملیاتی. SOAP وصال مستند چاپی۲۸ (فایل ۱۰۳ صفحه‌ای): /delivery?id=...&part=...&status=... ؛ گزارش به تفکیک بخش. قرارداد HTTP method/part index و احراز عملیاتی تایید شود؛ قابلیت REST وصال یا 2.4.1 از آن استنتاج نشود. Callback ورودی پیامک موضوع ماژول بعدی. 
+Endpoint اختصاصی حساب/adapter، TLS یا کانال امن مورد توافق، امضا/توکن/IP allowlist طبق امکانات و کنترل شبکه؛ هیچ secret در URL/log. دریافت payload، validate schema و account، persist پایدار قبل ACK موفق، پردازش async و dedup با provider event id یا کلید ترکیبی مستند؛ در نبود event id hash فقط راهکار احتیاطی، نه حذف دو رویداد مشروع. ref ناشناخته quarantine و تطبیق بعدی؛ tenant scope. 
+Polling پشتیبان باقی بماند، terminal معتبر آن را متوقف کند. callback و poll race با atomic event processor، precedence بر اساس زمان معتبر و semantics، نه ترتیب وصول صرف. terminal متعارض یا بعد۴۸ و پس تسویه → ذخیره و review، بدون تغییر مالی خودکار. از ارسال مجدد پیامک مستقل. 
+پیشنهاد تست callback duplicate، ترتیب معکوس، امضای نامعتبر، crash قبل ACK، replay، جزء نامعتبر، ref حساب دیگر، deadline دیررس. تضمین retry توسط پرووایدر بدون قرارداد فرض نشود.
