@@ -28,15 +28,15 @@
       "url": "https://github.com/starqom/zeenet/pull/1",
       "state": "open",
       "merged": false,
-      "independent_review": "FAIL on 39be57a3caefb4206164fea0a2aa375dfb4e47dd; final Head review pending",
+      "independent_review": "FAIL on 8b8e5e4441c9c3c0197fed3a0d944562d1469bf8 (ZN-REV-005..012); prior FAIL on 39be57a3caefb4206164fea0a2aa375dfb4e47dd remains; final Head review pending",
       "head_sha_before_state_checkpoint": "02183667de9704eeb7b826107bb38f0611277778"
     }
   ],
   "decision_register": {
     "path": "docs/ZeeNet-Decision-Register-v1.md",
     "main_revision": "1.1",
-    "pending_pr_revision": "1.6",
-    "pending_decisions": "DEC-043..DEC-070"
+    "pending_pr_revision": "1.7",
+    "pending_decisions": "DEC-043..DEC-071"
   },
   "template": {
     "repository": "https://github.com/satnaing/shadcn-admin",
@@ -74,10 +74,10 @@
     "policy": "DEC-070",
     "independent_reviewer": "Codex or OpenCode in a separate session",
     "previous_result": "FAIL",
-    "reviewed_sha": "39be57a3caefb4206164fea0a2aa375dfb4e47dd",
-    "findings": "ZN-REV-001..008",
+    "reviewed_sha": "8b8e5e4441c9c3c0197fed3a0d944562d1469bf8",
+    "findings": "ZN-REV-005..007, 009..012 remain open; ZN-REV-001..004 and 008 previously resolved",
     "final_head_review": null,
-    "note": "FAIL blocks merge until a fresh independent PASS with final Head SHA is recorded on PR #1. No second GitHub approval or Copilot requirement."
+    "note": "FAIL on 8b8e5e4441c9c3c0197fed3a0d944562d1469bf8 and prior FAIL on 39be57a3caefb4206164fea0a2aa375dfb4e47dd block merge until a fresh independent PASS with the final Head SHA is recorded on PR #1. No second GitHub approval or Copilot requirement."
   },
   "blockers": [
     {
@@ -471,6 +471,47 @@
           "tracked_files": 333,
           "validation_errors": 0,
           "final_ci": "See PR #1 checks for the final pushed SHA."
+        },
+        "approved_baseline": {
+          "path": "scripts/ci/approved_baseline.json",
+          "baseline_version": "1.0",
+          "decision_register_revision": "1.7",
+          "decision_ids": 146,
+          "slices": 21,
+          "s00_tasks": 18,
+          "authorized_tasks": [
+            "S00-T01",
+            "S00-T02",
+            "S00-T03"
+          ],
+          "authorized_category": "A (دسته الف)",
+          "mutation_policy": "Never auto-rewritten by CI; baseline diffs require explicit owner approval and independent review.",
+          "authenticity_limit": "Structural consistency only. The validator does not authenticate reviewer identity, commit provenance, test-run ownership or the authenticity of owner approval, and cannot prove that the tracked baseline itself was not changed."
+        },
+        "final_review_regression": {
+          "findings": [
+            "ZN-REV-005",
+            "ZN-REV-006",
+            "ZN-REV-007",
+            "ZN-REV-009",
+            "ZN-REV-010",
+            "ZN-REV-011",
+            "ZN-REV-012"
+          ],
+          "governing_decisions": [
+            "DEC-069",
+            "DEC-070",
+            "DEC-071"
+          ],
+          "baseline_commit": "abd9effe4cc3a35ce89c0ef176d86177305df30c",
+          "red_commit": "5adf97b1cf89361cf6fbaa0bf22ba2eb7bfdab14",
+          "implementation_commit": "56e6d0ddc601b8766b6a6bf264ee4c21ff6a1fd8",
+          "tests_before": 24,
+          "tests_total": 54,
+          "red_failures": 21,
+          "scope": "S00-T01..T03 only; T04/T05 remain Todo; no task Accepted; progress 0/18.",
+          "limitations": "Evidence validation is structural only; real commit/test-run/reviewer/owner authenticity must be checked on PR #1.",
+          "final_ci": "See PR #1 checks for the final pushed Head."
         }
       },
       "blocked_reason": null
