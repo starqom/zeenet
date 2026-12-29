@@ -854,7 +854,7 @@
     "graphify": "not found in current environment",
     "unslop": "not found in current environment",
     "zn_shadcn_admin_enforcer": "not found in current environment",
-    "independent_reviewer_agent": "not available in current environment"
+    "independent_reviewer_agent": "OpenCode — selected by owner as independent reviewer in a separate session during temporary Codex limitation; appointment does not imply T17 review is complete"
   },
   "evidence": {
     "repository_inventory": "334 tracked files on main at the PR #1 merge commit; no product source",
@@ -866,13 +866,20 @@
     "measurement_note": "در دسترس نیست",
     "pending_files": [],
     "merged_files": [
+      ".github/workflows/docs-ci.yml",
       "AGENTS.md",
       "PROJECT_STATE.json",
-      "docs/slices/S00-Checklist.md",
+      "docs/ZeeNet-Decision-Register-v1.md",
       "docs/adr/ADR-0001-modular-monolith.md",
       "docs/adr/ADR-0002-outbox-workers.md",
       "docs/adr/ADR-0003-finance-audit-storage.md",
-      "docs/architecture/S00-S01-Architecture-Contract.md"
+      "docs/architecture/S00-S01-Architecture-Contract.md",
+      "docs/slices/S00-Checklist.md",
+      "scripts/ci/approved_baseline.json",
+      "scripts/ci/requirements.txt",
+      "scripts/ci/scan_secrets.sh",
+      "scripts/ci/test_validate_docs.py",
+      "scripts/ci/validate_docs.py"
     ],
     "branch_head_before_state_checkpoint": "4d0c5541d3e8096eba9ff01558cfbe8c64e4cbd9",
     "auxiliary_drafts": "AGENTS.md and PROJECT_STATE.json support T01..T03. No tracked CLAUDE.md at 02183667. No T05 progress.",
@@ -906,7 +913,7 @@
   "resolved_blockers": [
     {
       "id": "ARCH-002",
-      "reason": "Main protection verified by API under DEC-070; independent review remains separately blocked under ARCH-003.",
+      "reason": "Main protection verified by API under DEC-070.",
       "resolved_on": "2026-12-29"
     },
     {

@@ -20,7 +20,7 @@
 | S00-T14 | دفترکل مالی BIGINT | T12 | BIGINT ریال، ledger append-only، قفل ردیف، idempotency، projection اتمیک و rollback؛ تست همزمانی واقعی PostgreSQL؛ OPEN-012 حل نشود | Todo |
 | S00-T15 | PostgreSQL مستقل ممیزی | T12,T14 | سرور جدا، runtime فقط INSERT، شواهد عدم UPDATE/DELETE، correlation و redaction؛ OPEN-018/019 باز | Todo |
 | S00-T16 | CI، امنیت و پایش | T03,T04,T07,T12 | GitHub Actions lint/type/test/build/secret/dependency scan؛ Pest/Vitest/Playwright؛ Sentry، Prometheus/Grafana؛ gate واقعی | Todo |
-| S00-T17 | Preview و بازبینی مستقل | T06,T08,T09,T10,T11,T13,T14,T15,T16 | داده مصنوعی، تصاویر desktop/mobile روشن/تیره، بازبینی کد/ظاهر مستقل، unslop در صورت نصب، گزارش ناظر و هزینه/توکن واقعی | Blocked — بازبین مستقل مشخص نیست |
+| S00-T17 | Preview و بازبینی مستقل | T06,T08,T09,T10,T11,T13,T14,T15,T16 | داده مصنوعی، تصاویر desktop/mobile روشن/تیره، بازبینی کد/ظاهر مستقل، unslop در صورت نصب، گزارش ناظر و هزینه/توکن واقعی | Blocked — وابستگی‌های اجرایی T06 و T08 تا T16 تکمیل نشده و شواهد بازبینی مستقل T17 هنوز موجود نیست؛ ثبت OpenCode به‌عنوان بازبین مستقل به‌معنای تکمیل بازبینی T17 نیست |
 | S00-T18 | پذیرش S00 و تداوم کار | T17 | CI موفق، بازبینی مستقل، تأیید مالک، merge از PR، state و گراف به‌روز، راه‌اندازی README؛ سپس S01 | Todo |
 
 ## موانع و قیود فعلی
