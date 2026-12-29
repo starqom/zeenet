@@ -28,17 +28,15 @@
       "url": "https://github.com/starqom/zeenet/pull/1",
       "state": "open",
       "merged": false,
-      "ci_runs": 3,
-      "independent_review": null,
-      "head_sha_before_state_checkpoint": "67c283b8351bbdbe9b7aef87451a141738198828",
-      "mergeable_rest_api": "blocked"
+      "independent_review": "FAIL on 39be57a3caefb4206164fea0a2aa375dfb4e47dd; final Head review pending",
+      "head_sha_before_state_checkpoint": "02183667de9704eeb7b826107bb38f0611277778"
     }
   ],
   "decision_register": {
     "path": "docs/ZeeNet-Decision-Register-v1.md",
     "main_revision": "1.1",
-    "pending_pr_revision": "1.5",
-    "pending_decisions": "DEC-043..DEC-069"
+    "pending_pr_revision": "1.6",
+    "pending_decisions": "DEC-043..DEC-070"
   },
   "template": {
     "repository": "https://github.com/satnaing/shadcn-admin",
@@ -55,7 +53,7 @@
     "rulesets_observed": [],
     "github_plan": "Free — owner reported 2026-12-29",
     "private_branch_protection_requirement": "Pro/Team/Enterprise according to official GitHub docs",
-    "branch_protection_api_read": "Branch API confirms protected=true and docs-ci required with enforcement_level=everyone. Detailed protection endpoint returned 403 previously; owner screenshots show required PR, one approval, stale approval dismissal, conversation resolution, no bypass, and force push/deletion disabled. Exact current rule details not independently API-verified.",
+    "branch_protection_api_read": "GET /repos/starqom/zeenet/branches/main/protection verified. DEC-070 permits zero required GitHub approvals. No branch setting changed.",
     "visibility_change": "none; public retained",
     "public_branch_protection_available": true,
     "protection_observed_on": "2026-12-29",
@@ -73,15 +71,18 @@
     }
   },
   "review": {
-    "independent_reviewer": "not confirmed; documented Copilot reviewer request attempted",
-    "pr_reviews_submitted": 0,
-    "requested_reviewers": [],
-    "note": "Attempted REST request using copilot-pull-request-reviewer[bot]; follow-up PR response had no requested reviewers and no submitted reviews. Self-check A-REV-001/002 not independent."
+    "policy": "DEC-070",
+    "independent_reviewer": "Codex or OpenCode in a separate session",
+    "previous_result": "FAIL",
+    "reviewed_sha": "39be57a3caefb4206164fea0a2aa375dfb4e47dd",
+    "findings": "ZN-REV-001..008",
+    "final_head_review": null,
+    "note": "FAIL blocks merge until a fresh independent PASS with final Head SHA is recorded on PR #1. No second GitHub approval or Copilot requirement."
   },
   "blockers": [
     {
       "id": "ARCH-003",
-      "reason": "Independent review required by DEC-069. Copilot review request via documented bot username attempted; no registered reviewer or submitted review observed. Owner must request from UI if entitled, or arrange separate qualified reviewer."
+      "reason": "DEC-070: prior FAIL remains blocking; independent review of corrected Head and explicit owner authorization pending."
     },
     {
       "id": "OPEN-018",
@@ -357,7 +358,7 @@
         "S00-T03"
       ],
       "evidence": {
-        "commit": "634af9efc8a7af19f0e0bbc874fc9089da3aed23",
+        "commit": "02183667de9704eeb7b826107bb38f0611277778",
         "test_run": null,
         "screenshots": [],
         "independent_review": null,
@@ -370,7 +371,7 @@
       "status": "Review",
       "depends_on": [],
       "evidence": {
-        "commit": null,
+        "commit": "4d0c5541d3e8096eba9ff01558cfbe8c64e4cbd9",
         "test_run": null,
         "screenshots": [],
         "independent_review": null,
@@ -384,7 +385,7 @@
           {
             "id": "A-REV-002",
             "source": "CR-011, DEC-058",
-            "finding": "Replay wording could enqueue unknown acceptance; restricted to safe replay. Durable pre-I/O marker proposed for independent review."
+            "finding": "ZN-REV-002 now requires durable attempt start before I/O, lease ownership checks and reconciliation."
           }
         ]
       }
@@ -397,8 +398,8 @@
         "S00-T02"
       ],
       "evidence": {
-        "commit": "67c283b8351bbdbe9b7aef87451a141738198828",
-        "test_run": "https://github.com/starqom/zeenet/actions/runs/52530993148",
+        "commit": "e0c795da043a38a1662909b4290fffc1d6b9a24e",
+        "test_run": null,
         "screenshots": [],
         "independent_review": null,
         "owner_acceptance": null,
@@ -416,9 +417,20 @@
                 "context": "docs-ci",
                 "app_id": 15368
               }
-            ]
+            ],
+            "strict": true
           },
-          "detail": "Branch API confirms required docs-ci for everyone; owner screenshots show PR approval, no force push and no bypass. Detailed endpoint not accessible."
+          "required_pull_request_reviews": {
+            "required_approving_review_count": 0,
+            "dismiss_stale_reviews": true,
+            "require_last_push_approval": false
+          },
+          "enforce_admins": true,
+          "allow_force_pushes": false,
+          "allow_deletions": false,
+          "required_conversation_resolution": true,
+          "additional_rules": [],
+          "detail": "DEC-070 prohibits bypass. Independent report and owner authorization are procedural gates."
         },
         "negative_ci": {
           "commit": "634af9efc8a7af19f0e0bbc874fc9089da3aed23",
@@ -440,13 +452,25 @@
           "validation_errors": 0,
           "secret_scan": "self-test detected synthetic token; history and snapshot no findings"
         },
-        "latest_verified_ci": {
+        "historical_ci": {
           "commit": "67c283b8351bbdbe9b7aef87451a141738198828",
           "run_id": 52530993148,
           "conclusion": "success",
           "regression_tests_passed": 13,
           "validation_errors": 0,
           "secret_scan": "no findings"
+        },
+        "regression": {
+          "baseline": "02183667de9704eeb7b826107bb38f0611277778",
+          "baseline_passed": 13,
+          "red": "269769c63a44c3dde0b8ace9c60f4cb7a9fcc421",
+          "tests": 24,
+          "failures_including_subtests": 13,
+          "green": "e0c795da043a38a1662909b4290fffc1d6b9a24e",
+          "passed": 24,
+          "tracked_files": 333,
+          "validation_errors": 0,
+          "final_ci": "See PR #1 checks for the final pushed SHA."
         }
       },
       "blocked_reason": null
@@ -470,7 +494,7 @@
     {
       "id": "S00-T05",
       "title": "AGENTS، CLAUDE، state و گزارش HTML",
-      "status": "Review",
+      "status": "Todo",
       "depends_on": [
         "S00-T01",
         "S00-T02"
@@ -712,7 +736,7 @@
     "build": null,
     "note": "No executable product project exists; record commands after S00-T04 and S00-T12 are implemented and run."
   },
-  "next_step": "Independent review of PR #1, report material findings to owner, await explicit merge authorization and required GitHub approval. Verify CI on final head. Do not start T04.",
+  "next_step": "Verify docs-ci on pushed Head. Independent Codex/OpenCode session must report on PR #1 with that SHA. Await explicit owner approval. Do not merge or start T04.",
   "tools": {
     "graphify": "not found in current environment",
     "unslop": "not found in current environment",
@@ -736,7 +760,8 @@
       "docs/adr/ADR-0003-finance-audit-storage.md",
       "docs/architecture/S00-S01-Architecture-Contract.md"
     ],
-    "branch_head_before_state_checkpoint": "67c283b8351bbdbe9b7aef87451a141738198828"
+    "branch_head_before_state_checkpoint": "4d0c5541d3e8096eba9ff01558cfbe8c64e4cbd9",
+    "auxiliary_drafts": "AGENTS.md and PROJECT_STATE.json support T01..T03. No tracked CLAUDE.md at 02183667. No T05 progress."
   },
   "execution_scope": {
     "authorized_slice": "S00",
@@ -751,7 +776,7 @@
   "resolved_blockers": [
     {
       "id": "ARCH-002",
-      "reason": "Main protected; required docs-ci confirmed by branch API for everyone; previous owner screenshots confirm other protection options; negative and positive CI runs verified.",
+      "reason": "Main protection verified by API under DEC-070; independent review remains separately blocked under ARCH-003.",
       "resolved_on": "2026-12-29"
     }
   ]
