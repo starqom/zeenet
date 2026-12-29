@@ -642,6 +642,27 @@ def validate_baseline(baseline, errors):
             errors.append(f"{label}: other_tasks_authorized must be false")
         if scope.get("merge_authorized") is not False:
             errors.append(f"{label}: merge_authorized must be false")
+    # Historical acceptances are pinned records, not a way to authorize new work.
+    historical = baseline.get("historical_acceptances", {})
+    if not isinstance(historical, dict):
+        errors.append(f"{label}: invalid historical_acceptances")
+    else:
+        for tid, item in historical.items():
+            if (tid not in task_ids or not isinstance(item, dict)
+                    or item.get("id") != tid or item.get("status") != "Accepted"
+                    or not valid_evidence(item)):
+                errors.append(f"{label}: invalid historical acceptance {tid}")
+            if isinstance(scope, dict) and tid in (scope.get("authorized_tasks") or []):
+                errors.append(f"{label}: historical acceptance {tid} overlaps active scope")
+    if isinstance(scope, dict) and "planned_tasks" in scope:
+        planned = scope["planned_tasks"]
+        active_tasks = scope.get("authorized_tasks")
+        if (not isinstance(planned, list) or not planned
+                or any(not isinstance(tid, str) or tid not in task_ids for tid in planned)
+                or len(set(planned)) != len(planned)
+                or not isinstance(active_tasks, list) or len(active_tasks) != 1
+                or not set(active_tasks) <= set(planned)):
+            errors.append(f"{label}: invalid staged execution plan")
     references = baseline.get("references")
     if not isinstance(references, dict) or any(
         not isinstance(references.get(key), str) or not references[key].strip()
@@ -701,6 +722,11 @@ def check_state_scope(state, baseline, errors):
         errors.append(f"{STATE}: authorized_tasks differs from approved baseline")
     if "authorized_category" in scope and scope.get("authorized_category") != approved["authorized_category"]:
         errors.append(f"{STATE}: authorized_category differs from approved baseline")
+    if "planned_tasks" in approved:
+        if scope.get("planned_tasks") != approved["planned_tasks"]:
+            errors.append(f"{STATE}: planned_tasks differs from approved baseline")
+        if scope.get("authorized_category") != approved["authorized_category"]:
+            errors.append(f"{STATE}: staged scope must declare the approved category")
     for field in ("other_tasks_authorized", "merge_authorized"):
         if scope.get(field) is not approved.get(field):
             errors.append(f"{STATE}: {field} differs from approved baseline")
@@ -711,10 +737,18 @@ def check_execution_rules(slice_records, task_records, baseline, errors):
     authorized_tasks = set(scope["authorized_tasks"])
     authorized_category = scope["authorized_category"]
     categories = baseline.get("task_categories", {})
+    historical = baseline.get("historical_acceptances", {})
+    for tid, snapshot in historical.items():
+        record = task_records.get(tid)
+        if record is None or record["item"] != snapshot:
+            errors.append(f"s00_tasks/{tid}: historical acceptance changed")
     for task_id, record in task_records.items():
         item = record["item"]
         status = item.get("status")
         if status not in STARTED_STATUSES:
+            continue
+        if task_id in historical and item == historical[task_id]:
+            # Full acceptance and dependencies are still validated by validate_items.
             continue
         category = categories.get(task_id)
         if task_id not in authorized_tasks or category != authorized_category:
@@ -728,6 +762,8 @@ def check_execution_rules(slice_records, task_records, baseline, errors):
                 continue
             dep_item = dep_record["item"]
             dep_status = dep_item.get("status")
+            if dep_status == "Accepted" and dep in historical and dep_item == historical[dep]:
+                continue
             if dep_status in ("Accepted", "Review"):
                 dep_category = categories.get(dep)
                 if (

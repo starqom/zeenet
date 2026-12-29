@@ -360,8 +360,21 @@ class RepositoryRegressionTests(unittest.TestCase):
             percent=round(100 * accepted / len(rows), 2),
         )
 
+    def use_group_a_scope(self, state):
+        """Recreate the original authorized group in a temporary regression fixture."""
+        baseline = self.load_baseline()
+        baseline.pop("historical_acceptances", None)
+        scope = {"authorized_slice": "S00", "authorized_category": "A",
+                 "authorized_tasks": ["S00-T01", "S00-T02", "S00-T03"],
+                 "other_tasks_authorized": False, "merge_authorized": False}
+        baseline["execution_scope"] = scope
+        self.save_baseline(baseline)
+        state["execution_scope"] = dict(scope)
+        self.save_state(state)
+
     def reset_group_a_review(self, state):
         """Construct the pre-acceptance scenario in the temporary copy only."""
+        self.use_group_a_scope(state)
         for task in state["s00_tasks"]:
             if task["id"] in {"S00-T01", "S00-T02", "S00-T03"}:
                 self.set_task_status(state, task["id"], "Review")
@@ -386,6 +399,7 @@ class RepositoryRegressionTests(unittest.TestCase):
         self.write(REGISTER, "\n".join(lines) + "\n")
 
     def authorize_all_s00_tasks(self):
+        self.use_group_a_scope(self.load_state())
         baseline = self.load_baseline()
         task_ids = baseline["s00_tasks"]["ids"]
         baseline["execution_scope"]["authorized_tasks"] = list(task_ids)
@@ -416,10 +430,10 @@ class RepositoryRegressionTests(unittest.TestCase):
 
     def test_baseline_contract_counts(self):
         baseline = self.load_baseline()
-        self.assertEqual(baseline["decision_count"], 146)
-        self.assertEqual(len(baseline["decision_ids"]), 146)
-        self.assertEqual(len(set(baseline["decision_ids"])), 146)
-        self.assertTrue({"DEC-069", "DEC-070", "DEC-071"} <= set(baseline["decision_ids"]))
+        self.assertEqual(baseline["decision_count"], 147)
+        self.assertEqual(len(baseline["decision_ids"]), 147)
+        self.assertEqual(len(set(baseline["decision_ids"])), 147)
+        self.assertTrue({"DEC-069", "DEC-070", "DEC-071", "DEC-072"} <= set(baseline["decision_ids"]))
         self.assertEqual(baseline["slices"]["count"], 21)
         self.assertEqual(len(baseline["slices"]["ids"]), 21)
         self.assertEqual(baseline["s00_tasks"]["required_count"], 18)
@@ -428,12 +442,59 @@ class RepositoryRegressionTests(unittest.TestCase):
         self.assertIn("S00-T18", baseline["s00_tasks"]["ids"])
         self.assertEqual(baseline["s00_tasks"]["dependencies"]["S00-T01"]["acceptance_depends_on"],
                          ["S00-T03"])
-        self.assertEqual(baseline["execution_scope"]["authorized_tasks"],
-                         ["S00-T01", "S00-T02", "S00-T03"])
-        self.assertEqual(baseline["execution_scope"]["authorized_category"], "A")
+        self.assertEqual(baseline["execution_scope"]["authorized_tasks"], ["S00-T04"])
+        self.assertEqual(baseline["execution_scope"]["authorized_category"], "B")
+        self.assertEqual(baseline["execution_scope"]["planned_tasks"],
+                         ["S00-T04", "S00-T05", "S00-T06"])
+        self.assertEqual(set(baseline["historical_acceptances"]),
+                         {"S00-T01", "S00-T02", "S00-T03"})
 
     def test_repository_documents_validate(self):
         self.assertEqual(self.validate(), [])
+
+    def test_staged_t04_start_with_historical_accepted_prerequisites(self):
+        state = self.load_state()
+        self.set_task_status(state, "S00-T04", "Doing")
+        self.save_state(state)
+        self.assertEqual(self.validate(), [])
+
+    def test_staged_later_tasks_not_authorized(self):
+        for tid in ("S00-T05", "S00-T06"):
+            with self.subTest(tid=tid):
+                state = self.load_state()
+                self.set_task_status(state, tid, "Doing")
+                self.save_state(state)
+                self.assertTrue(any(tid in e and "not authorized" in e for e in self.validate()))
+                self.set_task_status(state, tid, "Todo")
+                self.save_state(state)
+
+    def test_historical_acceptance_tamper(self):
+        state = self.load_state()
+        task = next(t for t in state["s00_tasks"] if t["id"] == "S00-T02")
+        task["evidence"]["test_run"] = TEST_RUN
+        self.save_state(state)
+        self.assertTrue(any("S00-T02: historical acceptance changed" in e for e in self.validate()))
+
+    def test_historical_acceptance_cannot_be_reopened(self):
+        state = self.load_state()
+        self.set_task_status(state, "S00-T02", "Review")
+        self.save_state(state)
+        self.assertTrue(any("S00-T02: historical acceptance changed" in e for e in self.validate()))
+
+    def test_staged_scope_cannot_activate_two_tasks(self):
+        baseline = self.load_baseline()
+        baseline["execution_scope"]["authorized_tasks"].append("S00-T05")
+        self.save_baseline(baseline)
+        state = self.load_state()
+        state["execution_scope"]["authorized_tasks"].append("S00-T05")
+        self.save_state(state)
+        self.assertTrue(any("invalid staged execution plan" in e for e in self.validate()))
+
+    def test_staged_planned_scope_mismatch(self):
+        state = self.load_state()
+        state["execution_scope"]["planned_tasks"].append("S00-T07")
+        self.save_state(state)
+        self.assertTrue(any("planned_tasks differs" in e for e in self.validate()))
 
     # --- ZN-REV-009 / ZN-REV-005: decision register structure ---
 
@@ -586,6 +647,7 @@ class RepositoryRegressionTests(unittest.TestCase):
 
     def test_start_without_permission_even_with_accepted_prerequisite(self):
         state = self.load_state()
+        self.use_group_a_scope(state)
         self.accept_group(state, ["S00-T01", "S00-T02", "S00-T03"])
         self.set_task_status(state, "S00-T04", "Review")
         self.save_state(state)
