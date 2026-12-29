@@ -3,15 +3,21 @@
   "draft": true,
   "project": "ZeeNet",
   "repository": "https://github.com/starqom/ZeeNet",
-  "phase": "pre_s00_owner_review",
+  "phase": "s00_group_a_review",
   "current_slice": "S00",
-  "current_task": "S00-T01",
+  "current_task": "S00-T03",
   "architecture_approved": true,
   "implementation_started": false,
   "owner_architecture_approval": {
     "date": "2026-12-29",
-    "scope": "approved stack and modular monolith; detailed S00/S01 contract awaiting review",
-    "summary": "Laravel modular monolith, separate workers, PostgreSQL Outbox, Redis/Horizon, BIGINT Rial ledger, separate append-only PostgreSQL audit, private S3-compatible storage interface, Nginx/Docker Compose, Pest/Vitest/Playwright, GitHub Actions, self-hosted Sentry, Prometheus/Grafana."
+    "scope": "approved stack and modular monolith; detailed S00/S01 contract conditionally approved by owner subject to independent review; DEC-069",
+    "summary": "Laravel modular monolith, separate workers, PostgreSQL Outbox, Redis/Horizon, BIGINT Rial ledger, separate append-only PostgreSQL audit, private S3-compatible storage interface, Nginx/Docker Compose, Pest/Vitest/Playwright, GitHub Actions, self-hosted Sentry, Prometheus/Grafana.",
+    "detailed_contract": {
+      "status": "conditional",
+      "source": "owner instruction 2026-12-29",
+      "independent_review_required": true,
+      "merge_authorized": false
+    }
   },
   "last_accepted_commit": "134ce221bccc30254ce627c09715085d8a1ecb57",
   "observed_main_head": "134ce221bccc30254ce627c09715085d8a1ecb57",
@@ -22,17 +28,17 @@
       "url": "https://github.com/starqom/zeenet/pull/1",
       "state": "open",
       "merged": false,
-      "ci_runs": 0,
+      "ci_runs": 1,
       "independent_review": null,
-      "head_sha_before_state_checkpoint": "d721b510bf090b904dcd628073934c3e194e226a",
+      "head_sha_before_state_checkpoint": "634af9efc8a7af19f0e0bbc874fc9089da3aed23",
       "mergeable_rest_api": "blocked (protection enabled; exact outstanding requirements not readable)"
     }
   ],
   "decision_register": {
     "path": "docs/ZeeNet-Decision-Register-v1.md",
     "main_revision": "1.1",
-    "pending_pr_revision": "1.4",
-    "pending_decisions": "DEC-043..DEC-068"
+    "pending_pr_revision": "1.5",
+    "pending_decisions": "DEC-043..DEC-069"
   },
   "template": {
     "repository": "https://github.com/satnaing/shadcn-admin",
@@ -68,11 +74,11 @@
   "blockers": [
     {
       "id": "ARCH-002",
-      "reason": "main protection enabled by owner and verified via branch API; initial docs CI not created/run, required status checks currently off as planned. Detailed settings not readable with connector."
+      "reason": "main protection verified; detailed settings unavailable (403). Negative docs CI ran and detected intentional invalid JSON; corrected CI and required status check pending."
     },
     {
       "id": "ARCH-003",
-      "reason": "No independent reviewer agent available in this session; PR #1 has no submitted reviews."
+      "reason": "Independent review required by DEC-069; no submitted review observed yet."
     },
     {
       "id": "OPEN-018",
@@ -347,11 +353,11 @@
         "S00-T03"
       ],
       "evidence": {
-        "commit": null,
+        "commit": "634af9efc8a7af19f0e0bbc874fc9089da3aed23",
         "test_run": null,
         "screenshots": [],
         "independent_review": null,
-        "owner_acceptance": null
+        "owner_acceptance": "Owner decisions recorded; final PR merge approval pending."
       }
     },
     {
@@ -364,7 +370,19 @@
         "test_run": null,
         "screenshots": [],
         "independent_review": null,
-        "owner_acceptance": null
+        "owner_acceptance": "Conditional only — DEC-069; independent review required.",
+        "preliminary_findings": [
+          {
+            "id": "A-REV-001",
+            "source": "CR-014",
+            "finding": "Prior draft incorrectly marked second admin login open. Corrected to revoke prior session after successful TOTP."
+          },
+          {
+            "id": "A-REV-002",
+            "source": "CR-011, DEC-058",
+            "finding": "Replay wording could enqueue unknown acceptance; restricted to safe replay. Durable pre-I/O marker proposed for independent review."
+          }
+        ]
       }
     },
     {
@@ -385,9 +403,18 @@
           "main_sha": "134ce221bccc30254ce627c09715085d8a1ecb57",
           "date": "2026-12-29",
           "detail": "Branch API protected=true; detailed options unavailable; required checks off."
+        },
+        "negative_ci": {
+          "commit": "634af9efc8a7af19f0e0bbc874fc9089da3aed23",
+          "run_id": 52530214217,
+          "url": "https://github.com/starqom/zeenet/actions/runs/52530214217",
+          "conclusion": "failure",
+          "expected_error": "intentional-failure.json invalid JSON at line 1 column 26",
+          "regression_tests_passed": 13,
+          "secret_scan": "self-test detected synthetic token; history and snapshot no findings"
         }
       },
-      "blocked_reason": "main protection confirmed; initial docs CI and required status check remain outstanding; S00/S01 detailed contract awaits owner approval."
+      "blocked_reason": "Corrected CI run, required status check and independent review remain outstanding."
     },
     {
       "id": "S00-T04",
@@ -650,7 +677,7 @@
     "build": null,
     "note": "No executable product project exists; record commands after S00-T04 and S00-T12 are implemented and run."
   },
-  "next_step": "Owner reviews the S00/S01 contract and authorizes initial docs CI; run CI, make its check required, obtain independent review and owner acceptance before merge. No product implementation before owner acceptance.",
+  "next_step": "Verify corrected Docs CI on PR head; owner makes docs-ci required; independent review and report findings; await explicit owner merge approval. Do not start S00-T04.",
   "tools": {
     "graphify": "not found in current environment",
     "unslop": "not found in current environment",
@@ -659,7 +686,7 @@
   },
   "evidence": {
     "repository_inventory": "321 blobs on observed main; no product source",
-    "baseline_tests": "not run; no runnable application",
+    "baseline_tests": "Docs CI negative run verified; no runnable product exists.",
     "ui_screenshots": [],
     "token_usage": null,
     "cost": null,
@@ -674,6 +701,16 @@
       "docs/adr/ADR-0003-finance-audit-storage.md",
       "docs/architecture/S00-S01-Architecture-Contract.md"
     ],
-    "branch_head_before_state_checkpoint": "d721b510bf090b904dcd628073934c3e194e226a"
+    "branch_head_before_state_checkpoint": "634af9efc8a7af19f0e0bbc874fc9089da3aed23"
+  },
+  "execution_scope": {
+    "authorized_slice": "S00",
+    "authorized_tasks": [
+      "S00-T01",
+      "S00-T02",
+      "S00-T03"
+    ],
+    "other_tasks_authorized": false,
+    "merge_authorized": false
   }
 }

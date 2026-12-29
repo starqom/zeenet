@@ -1,6 +1,6 @@
 # قرارداد معماری اجرایی — محدوده S00 و S01
 
-وضعیت: پیش‌نویس بر پایه فناوری مصوب مالک؛ کد محصول شروع نشده است. این سند فقط S00/S01 را پوشش می‌دهد و جایگزین مستندات قابلیت‌های V1 نیست.
+وضعیت: قرارداد بر پایه فناوری مصوب مالک، تأیید مشروط به بازبینی مستقل (DEC-069). کد محصول شروع نشده است. این سند فقط S00/S01 را پوشش می‌دهد و جایگزین مستندات قابلیت‌های V1 نیست.
 
 ## ۱. مرز ماژول‌ها
 - Identity & Access: حساب، ورود، OTP، نشست، MFA مدیر، نقش و مجوز.
@@ -31,10 +31,10 @@
 MOBILE_ENTRY → OTP_SENDING → OTP_ACTIVE → AUTHENTICATED. خطاها: OTP_WRONG؛ پس از سه تلاش OTP_LOCKED به مدت ۳۰ دقیقه؛ OTP_EXPIRED پس از ۱۲۰ ثانیه؛ OTP_SEND_FAILED برای خطای ارسال قطعی؛ UNKNOWN_ACCEPTANCE برای نتیجه مبهم. resend طبق محدودیت مستند و بدون دور زدن lock.
 
 ### نشست
-CREATED → ACTIVE → REVOKED | EXPIRED. مشتری حداکثر دو نشست؛ مدیر حداکثر یک نشست و 2FA. سیاست ورود مدیر دوم (ابطال نشست قبلی یا رد نشست جدید) در سند مالک باز است و بدون رفع ابهام پیاده‌سازی نشود.
+CREATED → ACTIVE → REVOKED | EXPIRED. مشتری حداکثر دو نشست؛ مدیر حداکثر یک نشست و TOTP. طبق CR-014، ورود موفق دوم مدیر پس از تکمیل احراز، نشست قبلی را باطل می‌کند. پیشنهاد اجرایی S01: ثبت و ابطال نشست‌ها اتمیک و با کنترل هم‌زمانی؛ هر درخواست مدیریتی اعتبار نشست جاری را در سرور بررسی کند.
 
 ### Outbox/Job
-READY → LEASED → PROCESSING → SUCCEEDED. خطای موقت با عدم پذیرش قطعی: RETRY_WAIT → READY؛ پذیرش مبهم: UNKNOWN_ACCEPTANCE؛ خطای دائمی: DEAD_LETTER. از دست رفتن Redis با بازپخش eventهای تکمیل‌نشده از PostgreSQL جبران می‌شود؛ duplicate delivery با claim/idempotency بی‌اثر است.
+READY → LEASED → PROCESSING → SUCCEEDED. خطای موقت با عدم پذیرش قطعی: RETRY_WAIT → READY؛ پذیرش مبهم: UNKNOWN_ACCEPTANCE؛ خطای دائمی: DEAD_LETTER. از دست رفتن Redis با بازپخش فقط کارهای مجاز به اجرای مجدد از PostgreSQL جبران می‌شود؛ UNKNOWN_ACCEPTANCE و وضعیت‌های قطعی مجدداً برای ارسال enqueue نشوند. پیشنهاد اجرایی برای اثبات CR-011/DEC-058 در S00: پیش از هر I/O خارجی، قصد ارسال و شماره attempt به‌صورت پایدار ثبت شود؛ اگر lease پس از این مرز بدون نتیجه منقضی شد، تا اثبات عدم پذیرش، فقط تطبیق/استعلام مجاز است. این پیشنهاد باید در بازبینی مستقل و تست crash/lease بررسی شود.
 
 ### Wallet و کمپین
 Ledger قطعی append-only است؛ reservation از debit قطعی جداست. state machine کمپین از مستندات رسمی 05/04/14 استفاده کند؛ approval، SLA، execution، acceptance، delivery و finance محورهای مستقل‌اند.
@@ -47,10 +47,10 @@ Ledger قطعی append-only است؛ reservation از debit قطعی جداست.
 - Sanctum به‌صورت stateful SPA session؛ Cookie امن، HttpOnly و Secure در HTTPS، CSRF برای درخواست‌های تغییردهنده، SameSite متناسب با topology نهایی.
 - هیچ access token/session id در URL یا localStorage نیست. URL filterها فقط داده غیرحساس را حمل می‌کنند.
 - مسیر Admin و Customer جدا؛ مجوز و tenant scope در Laravel Policy/Middleware و query scope enforce شود، نه فقط UI.
-- مدیر password + 2FA و حداکثر یک نشست؛ مشتری حداکثر دو نشست؛ revoke سمت سرور اعمال شود.
+- مدیر password + TOTP و حداکثر یک نشست؛ ورود موفق جدید، نشست قبلی را ابطال می‌کند (CR-014). مشتری حداکثر دو نشست؛ revoke سمت سرور اعمال شود.
 - Rate limit ورود/OTP، پیام خطای غیرنشت‌دهنده، جلوگیری enumeration، ممیزی تغییرات حساس؛ OTP/password/API key/کد ملی/تصویر مدرک در log ثبت نشود.
 - فایل خصوصی، authorization در هر دانلود؛ هیچ bucket/public disk.
-- allowlist IP مدیریت مطابق سند امنیت مدیران؛ وضعیت اولیه و IPهای شرکت داده نشده و حدس زده نشود.
+- allowlist IP مدیریت طبق CR-014 و BASE-008: فعال‌سازی پس از تأیید IP/CIDR شرکت و VPN؛ هیچ مدیر مستثنا نیست. مقادیر واقعی OPEN-014 باز است.
 
 ## ۶. زیرساخت و تست
 Docker Compose روی Linux، Nginx، Laravel API، PostgreSQL، Redis، Horizon، dispatcher، OTP worker و general worker به‌صورت process/service جدا؛ topology در build S00 اثبات شود. Audit PostgreSQL روی سرور جدا و runtime فقط INSERT؛ قطعی audit در OPEN-018 و بازیابی در OPEN-019 باز است.
@@ -58,4 +58,4 @@ Private disk با S3-compatible interface؛ MinIO کنار گذاشته شده؛
 میزبانی ایران ترجیحی است؛ IP و دسترسی قم SMS، Shahkar و درگاه باید از سرویس‌دهنده تأیید شود.
 
 ## ۷. موارد باز
-OPEN-012 تخصیص گردکردن؛ OPEN-018 semantics و fail behavior audit DB؛ OPEN-019 RPO/RTO و restore؛ سیاست ورود مدیر دوم؛ key management و نگهداری امن OTP؛ قرارداد IP و محدودیت سرویس‌دهنده‌ها. این سند هیچ‌یک را خودسرانه نمی‌بندد.
+OPEN-012 تخصیص گردکردن؛ OPEN-018 semantics و fail behavior audit DB؛ OPEN-019 RPO/RTO و restore؛ key management و نگهداری امن OTP؛ OPEN-014 قرارداد IP و محدودیت سرویس‌دهنده‌ها. سیاست ورود دوم مدیر در CR-014 تصویب شده است. این سند موارد باز را خودسرانه نمی‌بندد.

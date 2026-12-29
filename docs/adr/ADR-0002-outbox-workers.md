@@ -5,11 +5,11 @@
 
 ## تصمیم
 1. Outbox در همان تراکنش PostgreSQL با تغییر دامنه ثبت می‌شود.
-2. Dispatcher رکوردهای آماده/منقضی را به Redis می‌فرستد؛ Redis/Horizon transport و مدیریت صف‌اند، نه منبع حقیقت.
-3. Event تا ثبت نتیجه نهایی در PostgreSQL قابل بازیابی است؛ پس از از دست رفتن Redis، dispatcher eventهای تکمیل‌نشده را بازپخش می‌کند.
+2. Dispatcher فقط رکوردهای آماده یا منقضیِ مجاز به اجرای مجدد را به Redis می‌فرستد؛ Redis/Horizon transport و مدیریت صف‌اند، نه منبع حقیقت. UNKNOWN_ACCEPTANCE و وضعیت‌های قطعی از صف ارسال مجدد خارج‌اند.
+3. Event تا ثبت نتیجه نهایی در PostgreSQL قابل بازیابی است؛ پس از از دست رفتن Redis، dispatcher فقط eventهای دارای اجرای مجدد مجاز را بازپخش می‌کند. نتیجه مبهم برای تطبیق حفظ می‌شود، نه ارسال دوباره.
 4. هر event شناسه پایدار و idempotency key یکتا دارد؛ Worker وضعیت/lease را در PostgreSQL claim می‌کند؛ دریافت تکراری اثر داخلی دوم ندارد.
 5. Workerهای OTP از عمومی جدا هستند: queue و process/container مستقل، ظرفیت رزروشده و اولویت بالاتر. concurrency عددی با تست بار تعیین می‌شود.
-6. retry بیرونی فقط برای عدم پذیرش قطعی و خطای موقت طبق قرارداد provider مجاز است. timeout پس از ارسال یا crash بعد I/O = UNKNOWN_ACCEPTANCE؛ retry/refund خودکار ممنوع.
+6. retry بیرونی فقط برای عدم پذیرش قطعی و خطای موقت طبق قرارداد provider مجاز است. timeout پس از ارسال یا crash بعد I/O = UNKNOWN_ACCEPTANCE؛ retry/refund خودکار ممنوع. پیشنهاد اجرایی برای بازبینی: مرز آغاز I/O با attempt پایدار پیش از فراخوانی ثبت شود؛ lease منقضی بعد از این مرز بدون پاسخ قطعی، فقط به تطبیق/استعلام منجر شود. آزمون crash قبل/بعد مرز و worker هم‌زمان در S00 الزامی است؛ جزئیات پیاده‌سازی هنوز تأیید مستقل نشده است.
 7. attempt، correlation، lease، کد خطا و provider reference پالایش‌شده ثبت شود؛ اسرار و OTP در log/metric ممنوع.
 
 ## چرخه فنی
