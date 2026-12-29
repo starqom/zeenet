@@ -24,8 +24,8 @@
       "merged": false,
       "ci_runs": 0,
       "independent_review": null,
-      "head_sha_before_state_checkpoint": "68aa6afa967daaa1fbfa2835945857ec743c8dab",
-      "mergeable_rest_api": "clean"
+      "head_sha_before_state_checkpoint": "d721b510bf090b904dcd628073934c3e194e226a",
+      "mergeable_rest_api": "blocked (protection enabled; exact outstanding requirements not readable)"
     }
   ],
   "decision_register": {
@@ -45,13 +45,19 @@
   "repository_security": {
     "visibility": "public",
     "desired_visibility": "public for current Free plan; private deferred until eligible plan and owner decision",
-    "main_protected": false,
+    "main_protected": true,
     "rulesets_observed": [],
     "github_plan": "Free — owner reported 2026-12-29",
     "private_branch_protection_requirement": "Pro/Team/Enterprise according to official GitHub docs",
-    "branch_protection_api_read": "403 Resource not accessible by integration; not evidence of plan",
+    "branch_protection_api_read": "Branch API confirms protected=true. Detailed protection endpoint returns 403; individual options not independently verified.",
     "visibility_change": "none; public retained",
-    "public_branch_protection_available": true
+    "public_branch_protection_available": true,
+    "protection_observed_on": "2026-12-29",
+    "required_status_checks_observed": {
+      "enforcement_level": "off",
+      "contexts": [],
+      "checks": []
+    }
   },
   "review": {
     "independent_reviewer": "GitHub Copilot code review can be requested in the PR UI if enabled for the account; current connector did not submit a Copilot review",
@@ -62,7 +68,7 @@
   "blockers": [
     {
       "id": "ARCH-002",
-      "reason": "Owner confirmed Free and public; branch protection is supported. main is currently unprotected; repository settings write unavailable in connected tools; owner must configure branch protection, and CI must run before making its check required."
+      "reason": "main protection enabled by owner and verified via branch API; initial docs CI not created/run, required status checks currently off as planned. Detailed settings not readable with connector."
     },
     {
       "id": "ARCH-003",
@@ -373,9 +379,15 @@
         "test_run": null,
         "screenshots": [],
         "independent_review": null,
-        "owner_acceptance": null
+        "owner_acceptance": null,
+        "branch_protection": {
+          "verified": true,
+          "main_sha": "134ce221bccc30254ce627c09715085d8a1ecb57",
+          "date": "2026-12-29",
+          "detail": "Branch API protected=true; detailed options unavailable; required checks off."
+        }
       },
-      "blocked_reason": "Owner must configure main protection; initial CI has not run. Plan eligibility resolved (Free/Public)."
+      "blocked_reason": "main protection confirmed; initial docs CI and required status check remain outstanding; S00/S01 detailed contract awaits owner approval."
     },
     {
       "id": "S00-T04",
@@ -638,7 +650,7 @@
     "build": null,
     "note": "No executable product project exists; record commands after S00-T04 and S00-T12 are implemented and run."
   },
-  "next_step": "Owner reviews the S00/S01 contract and configures main protection; bootstrap docs CI after authorization; independent review and required CI must succeed before merge. No product implementation before owner acceptance.",
+  "next_step": "Owner reviews the S00/S01 contract and authorizes initial docs CI; run CI, make its check required, obtain independent review and owner acceptance before merge. No product implementation before owner acceptance.",
   "tools": {
     "graphify": "not found in current environment",
     "unslop": "not found in current environment",
@@ -662,6 +674,6 @@
       "docs/adr/ADR-0003-finance-audit-storage.md",
       "docs/architecture/S00-S01-Architecture-Contract.md"
     ],
-    "branch_head_before_state_checkpoint": "68aa6afa967daaa1fbfa2835945857ec743c8dab"
+    "branch_head_before_state_checkpoint": "d721b510bf090b904dcd628073934c3e194e226a"
   }
 }
