@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "baseline_version": "1.0",
+  "owner_reference": {
+    "decision_register": "docs/ZeeNet-Decision-Register-v1.md",
+    "revision": "1.7",
+    "source_commit": "37988676c12f43bd7a72d9ee10bee1cdefad19b4",
+    "governing_decisions": [
+      "DEC-069",
+      "DEC-070",
+      "DEC-071"
+    ]
+  },
+  "decision_ids": [
+    "BASE-001",
+    "BASE-002",
+    "BASE-003",
+    "BASE-004",
+    "BASE-005",
+    "BASE-006",
+    "BASE-007",
+    "BASE-008",
+    "BASE-009",
+    "BASE-010",
+    "BASE-011",
+    "BASE-012",
+    "BASE-013",
+    "BASE-014",
+    "BASE-015",
+    "BASE-016",
+    "BASE-017",
+    "BASE-018",
+    "BASE-019",
+    "BASE-020",
+    "BASE-021",
+    "BASE-022",
+    "BASE-023",
+    "BASE-024",
+    "BASE-025",
+    "BASE-026",
+    "CR-001",
+    "CR-002",
+    "CR-003",
+    "CR-004",
+    "CR-005",
+    "CR-006",
+    "CR-007",
+    "CR-008",
+    "CR-009",
+    "CR-010",
+    "CR-011",
+    "CR-012",
+    "CR-013",
+    "CR-014",
+    "CR-015",
+    "DEC-031",
+    "DEC-032",
+    "DEC-033",
+    "DEC-034",
+    "DEC-035",
+    "DEC-036",
+    "DEC-037",
+    "DEC-038",
+    "DEC-039",
+    "DEC-040",
+    "DEC-041",
+    "DEC-042",
+    "DEC-043",
+    "DEC-044",
+    "DEC-045",
+    "DEC-046",
+    "DEC-047",
+    "DEC-048",
+    "DEC-049",
+    "DEC-050",
+    "DEC-051",
+    "DEC-052",
+    "DEC-053",
+    "DEC-054",
+    "DEC-055",
+    "DEC-056",
+    "DEC-057",
+    "DEC-058",
+    "DEC-059",
+    "DEC-060",
+    "DEC-061",
+    "DEC-062",
+    "DEC-063",
+    "DEC-064",
+    "DEC-065",
+    "DEC-066",
+    "DEC-067",
+    "DEC-068",
+    "DEC-069",
+    "DEC-070",
+    "DEC-071",
+    "GATE-001",
+    "GATE-002",
+    "GATE-003",
+    "IM-016",
+    "IM-017",
+    "IM-018",
+    "IM-019",
+    "IM-020",
+    "IM-021",
+    "IM-022",
+    "IM-023",
+    "MI-024",
+    "MI-025",
+    "OPEN-001",
+    "OPEN-002",
+    "OPEN-003",
+    "OPEN-004",
+    "OPEN-005",
+    "OPEN-006",
+    "OPEN-007",
+    "OPEN-008",
+    "OPEN-009",
+    "OPEN-010",
+    "OPEN-011",
+    "OPEN-012",
+    "OPEN-013",
+    "OPEN-014",
+    "OPEN-015",
+    "OPEN-016",
+    "OPEN-017",
+    "OPEN-018",
+    "OPEN-019",
+    "OPEN-020",
+    "OPEN-021",
+    "OPEN-022",
+    "Q-26",
+    "Q-27",
+    "Q-28",
+    "Q-29",
+    "Q-30",
+    "SCP-001",
+    "SCP-002",
+    "SCP-003",
+    "SCP-004",
+    "SCP-005",
+    "SCP-006",
+    "SCP-007",
+    "SCP-008",
+    "SCP-009",
+    "SCP-010",
+    "TECH-001",
+    "TECH-002",
+    "TECH-003",
+    "TECH-004",
+    "TECH-005",
+    "TECH-006",
+    "TECH-007",
+    "TECH-008",
+    "TECH-009",
+    "TECH-010",
+    "TECH-011",
+    "TECH-012",
+    "TECH-013",
+    "TECH-014"
+  ],
+  "decision_count": 146,
+  "slices": {
+    "ids": [
+      "S00",
+      "S01",
+      "S02-A",
+      "S02",
+      "S03",
+      "S02-B",
+      "S03-A",
+      "S04",
+      "S05",
+      "S04-A",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14-A",
+      "S14",
+      "S15"
+    ],
+    "count": 21,
+    "dependencies": {
+      "S00": [],
+      "S01": [
+        "S00"
+      ],
+      "S02-A": [
+        "S00",
+        "S01"
+      ],
+      "S02": [
+        "S01",
+        "S02-A"
+      ],
+      "S03": [
+        "S01",
+        "S02"
+      ],
+      "S02-B": [
+        "S02",
+        "S02-A",
+        "S03"
+      ],
+      "S03-A": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "S04": [
+        "S01",
+        "S02"
+      ],
+      "S05": [
+        "S04"
+      ],
+      "S04-A": [
+        "S04",
+        "S05"
+      ],
+      "S06": [
+        "S01",
+        "S02-A"
+      ],
+      "S07": [
+        "S03",
+        "S06"
+      ],
+      "S08": [
+        "S07"
+      ],
+      "S09": [
+        "S07",
+        "S08"
+      ],
+      "S10": [
+        "S09"
+      ],
+      "S11": [
+        "S02-A",
+        "S07",
+        "S09",
+        "S10"
+      ],
+      "S12": [
+        "S04",
+        "S05",
+        "S04-A",
+        "S09",
+        "S10",
+        "S11"
+      ],
+      "S13": [
+        "S01",
+        "S02"
+      ],
+      "S14-A": [
+        "S00",
+        "S13"
+      ],
+      "S14": [
+        "S04",
+        "S05",
+        "S09",
+        "S10",
+        "S11",
+        "S14-A"
+      ],
+      "S15": [
+        "S00",
+        "S01",
+        "S02-A",
+        "S02",
+        "S03",
+        "S02-B",
+        "S03-A",
+        "S04",
+        "S05",
+        "S04-A",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14-A",
+        "S14"
+      ]
+    }
+  },
+  "s00_tasks": {
+    "ids": [
+      "S00-T01",
+      "S00-T02",
+      "S00-T03",
+      "S00-T04",
+      "S00-T05",
+      "S00-T06",
+      "S00-T07",
+      "S00-T08",
+      "S00-T09",
+      "S00-T10",
+      "S00-T11",
+      "S00-T12",
+      "S00-T13",
+      "S00-T14",
+      "S00-T15",
+      "S00-T16",
+      "S00-T17",
+      "S00-T18"
+    ],
+    "required_count": 18,
+    "progress_denominator": 18,
+    "dependencies": {
+      "S00-T01": {
+        "depends_on": [],
+        "acceptance_depends_on": [
+          "S00-T03"
+        ]
+      },
+      "S00-T02": {
+        "depends_on": [],
+        "acceptance_depends_on": []
+      },
+      "S00-T03": {
+        "depends_on": [
+          "S00-T02"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T04": {
+        "depends_on": [
+          "S00-T01",
+          "S00-T02"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T05": {
+        "depends_on": [
+          "S00-T01",
+          "S00-T02"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T06": {
+        "depends_on": [
+          "S00-T02",
+          "S00-T04"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T07": {
+        "depends_on": [
+          "S00-T02",
+          "S00-T04"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T08": {
+        "depends_on": [
+          "S00-T07"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T09": {
+        "depends_on": [
+          "S00-T07",
+          "S00-T08"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T10": {
+        "depends_on": [
+          "S00-T07",
+          "S00-T08"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T11": {
+        "depends_on": [
+          "S00-T07",
+          "S00-T08"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T12": {
+        "depends_on": [
+          "S00-T02",
+          "S00-T04"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T13": {
+        "depends_on": [
+          "S00-T12"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T14": {
+        "depends_on": [
+          "S00-T12"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T15": {
+        "depends_on": [
+          "S00-T12",
+          "S00-T14"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T16": {
+        "depends_on": [
+          "S00-T03",
+          "S00-T04",
+          "S00-T07",
+          "S00-T12"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T17": {
+        "depends_on": [
+          "S00-T06",
+          "S00-T08",
+          "S00-T09",
+          "S00-T10",
+          "S00-T11",
+          "S00-T13",
+          "S00-T14",
+          "S00-T15",
+          "S00-T16"
+        ],
+        "acceptance_depends_on": []
+      },
+      "S00-T18": {
+        "depends_on": [
+          "S00-T17"
+        ],
+        "acceptance_depends_on": []
+      }
+    }
+  },
+  "execution_scope": {
+    "authorized_slice": "S00",
+    "authorized_category": "A",
+    "authorized_category_label": "دسته الف",
+    "authorized_tasks": [
+      "S00-T01",
+      "S00-T02",
+      "S00-T03"
+    ],
+    "other_tasks_authorized": false,
+    "merge_authorized": false
+  },
+  "task_categories": {
+    "S00-T01": "A",
+    "S00-T02": "A",
+    "S00-T03": "A"
+  },
+  "references": {
+    "DEC-069": "docs/ZeeNet-Decision-Register-v1.md: owner authorization for S00 group A T01-T03 only.",
+    "DEC-070": "docs/ZeeNet-Decision-Register-v1.md: independent Codex/OpenCode review on PR with full Head SHA; FAIL blocks merge.",
+    "DEC-071": "docs/ZeeNet-Decision-Register-v1.md: separate execution/acceptance dependencies, owner permission, same-category Review with execution evidence, S00 acceptance requires all 18 tasks, T18, evidence and owner acceptance; versioned baseline changes need owner approval and independent review."
+  },
+  "limitations": "Structural consistency only. The validator does not authenticate reviewer identity, commit provenance, test-run ownership, or the authenticity of owner approval. Matching mutable documents against this tracked baseline cannot prove the baseline itself was not changed; baseline diffs require explicit owner approval and independent review. Validation must never rewrite this baseline."
+}
