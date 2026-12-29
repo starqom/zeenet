@@ -1,10 +1,62 @@
 """Regression tests for the documentation quality gate. Fixtures are temporary."""
 import json
 from pathlib import Path
+import re
+import shutil
 import tempfile
 import unittest
 
 from validate_docs import CHECKLIST, REGISTER, STATE, strict_json, validate
+
+BASELINE = "scripts/ci/approved_baseline.json"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+SHA = "a" * 40
+TEST_RUN = "https://github.com/starqom/zeenet/actions/runs/123"
+REVIEW_URL = "https://github.com/starqom/zeenet/pull/1#issuecomment-1"
+
+
+def fixture_baseline():
+    return {
+        "schema_version": 1,
+        "baseline_version": "test-1",
+        "owner_reference": {
+            "decision_register": REGISTER,
+            "revision": "1.7-test",
+            "source_commit": SHA,
+            "governing_decisions": ["DEC-069", "DEC-070", "DEC-071"],
+        },
+        "decision_ids": ["DEC-001", "DEC-069", "DEC-070", "DEC-071"],
+        "decision_count": 4,
+        "slices": {
+            "ids": ["S00", "S01"],
+            "count": 2,
+            "dependencies": {"S00": [], "S01": ["S00"]},
+        },
+        "s00_tasks": {
+            "ids": ["S00-T01", "S00-T02"],
+            "required_count": 2,
+            "progress_denominator": 2,
+            "dependencies": {
+                "S00-T01": {"depends_on": [], "acceptance_depends_on": []},
+                "S00-T02": {"depends_on": ["S00-T01"], "acceptance_depends_on": []},
+            },
+        },
+        "execution_scope": {
+            "authorized_slice": "S00",
+            "authorized_category": "A",
+            "authorized_category_label": "دسته الف",
+            "authorized_tasks": ["S00-T01", "S00-T02"],
+            "other_tasks_authorized": False,
+            "merge_authorized": False,
+        },
+        "task_categories": {"S00-T01": "A", "S00-T02": "A"},
+        "references": {
+            "DEC-069": "test scope",
+            "DEC-070": "test review",
+            "DEC-071": "test dependencies",
+        },
+        "limitations": "Structural test fixture; does not authenticate identities or approvals.",
+    }
 
 
 class DocsGateTests(unittest.TestCase):
@@ -13,25 +65,43 @@ class DocsGateTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.files = {
-            REGISTER: "| شناسه | شرح |\n|---|---|\n| DEC-001 | decision |\n",
+            REGISTER: (
+                "| شناسه | متن کوتاه | وضعیت | منبع | جایگزین/تکمیل |\n"
+                "|---|---|---|---|---|\n"
+                "| DEC-001 | decision | مصوب مالک | source | — |\n"
+                "| DEC-069 | scope | مصوب مالک | source | — |\n"
+                "| DEC-070 | review | مصوب مالک | source | — |\n"
+                "| DEC-071 | dependencies | مصوب مالک | source | — |\n"
+            ),
             CHECKLIST: (
-                "| شناسه | وظیفه | وابستگی | معیار | وضعیت |\n|---|---|---|---|---|\n"
+                "| شناسه | وظیفه | وابستگی | معیار | وضعیت |\n"
+                "|---|---|---|---|---|\n"
                 "| S00-T01 | plan | — | docs | Review |\n"
                 "| S00-T02 | test | T01 | CI | Todo |\n"
             ),
             STATE: json.dumps({
                 "current_slice": "S00",
                 "current_task": "S00-T01",
+                "execution_scope": {
+                    "authorized_slice": "S00",
+                    "authorized_category": "A",
+                    "authorized_tasks": ["S00-T01", "S00-T02"],
+                    "other_tasks_authorized": False,
+                    "merge_authorized": False,
+                },
                 "slices": [
                     {"id": "S00", "status": "Review", "depends_on": []},
                     {"id": "S01", "status": "Todo", "depends_on": ["S00"]},
                 ],
                 "s00_tasks": [
-                    {"id": "S00-T01", "status": "Review", "depends_on": []},
-                    {"id": "S00-T02", "status": "Todo", "depends_on": ["S00-T01"]},
+                    {"id": "S00-T01", "status": "Review", "depends_on": [],
+                     "acceptance_depends_on": []},
+                    {"id": "S00-T02", "status": "Todo", "depends_on": ["S00-T01"],
+                     "acceptance_depends_on": []},
                 ],
                 "progress": {"accepted": 0, "total": 2, "percent": 0},
             }),
+            BASELINE: json.dumps(fixture_baseline(), ensure_ascii=False),
             "docs/a.md": "# راهنما\n[section](b.md#مرحله-اول)\n[ref][guide]\n\n[guide]: b.md\n![pic](pic.png)\n[code example](https://example.com)\n\n" + chr(96)*3 + "\n[not a link](absent.md)\n" + chr(96)*3,
             "docs/b.md": "# مرحله اول\n# مرحله اول\n",
             "docs/pic.png": "",
@@ -125,6 +195,11 @@ class DocsGateTests(unittest.TestCase):
         self.files[STATE] = json.dumps(state)
         self.assertTrue(any("dependency mismatch" in e for e in self.check()))
         self.files[CHECKLIST] = self.files[CHECKLIST].replace("T01 | CI", "T01 برای پذیرش | CI")
+        baseline = json.loads(self.files[BASELINE])
+        baseline["s00_tasks"]["dependencies"]["S00-T02"] = {
+            "depends_on": [], "acceptance_depends_on": ["S00-T01"],
+        }
+        self.files[BASELINE] = json.dumps(baseline, ensure_ascii=False)
         self.assertEqual(self.check(), [])
 
     def test_mixed_cycle(self):
@@ -140,9 +215,9 @@ class DocsGateTests(unittest.TestCase):
             self.files[CHECKLIST] = self.files[CHECKLIST].replace(task["status"], "Accepted")
             task["status"] = "Accepted"
             task["evidence"] = {
-                "commit": "a" * 40, "test_run": "https://github.com/starqom/zeenet/actions/runs/123",
+                "commit": SHA, "test_run": TEST_RUN,
                 "independent_review": {"result": "PASS", "reviewer": "Codex",
-                                       "sha": "a" * 40, "url": "https://github.com/starqom/zeenet/pull/1#issuecomment-1"},
+                                       "sha": SHA, "url": REVIEW_URL},
                 "owner_acceptance": True,
             }
         state["progress"].update(accepted=len(indices), percent=50 * len(indices))
@@ -170,7 +245,7 @@ class DocsGateTests(unittest.TestCase):
         self.accept(0)
         state = json.loads(self.files[STATE])
         review = state["s00_tasks"][0]["evidence"]["independent_review"]
-        for result, sha in (("FAIL", "a" * 40), ("PASS", "b" * 40)):
+        for result, sha in (("FAIL", SHA), ("PASS", "b" * 40)):
             review.update(result=result, sha=sha)
             self.files[STATE] = json.dumps(state)
             self.assertTrue(any("evidence" in e for e in self.check()))
@@ -180,6 +255,412 @@ class DocsGateTests(unittest.TestCase):
         state["progress"]["accepted"] = 1
         self.files[STATE] = json.dumps(state)
         self.assertTrue(any("incorrect S00 progress" in x for x in self.check()))
+
+
+class RepositoryRegressionTests(unittest.TestCase):
+    """Regression tests against temporary copies of the real approved documents."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        shutil.copytree(REPO_ROOT, self.root, dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
+        self.paths = {p.relative_to(self.root).as_posix()
+                      for p in self.root.rglob("*") if p.is_file()}
+
+    def read(self, rel):
+        return (self.root / rel).read_text(encoding="utf-8")
+
+    def write(self, rel, text):
+        (self.root / rel).write_text(text, encoding="utf-8", newline="\n")
+
+    def validate(self):
+        return validate(self.root, self.paths)
+
+    def load_json(self, rel):
+        return json.loads(self.read(rel))
+
+    def save_json(self, rel, value):
+        self.write(rel, json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+
+    def load_state(self):
+        return self.load_json(STATE)
+
+    def save_state(self, state):
+        self.save_json(STATE, state)
+
+    def load_baseline(self):
+        return self.load_json(BASELINE)
+
+    def save_baseline(self, baseline):
+        self.save_json(BASELINE, baseline)
+
+    def checklist_lines(self):
+        return self.read(CHECKLIST).splitlines()
+
+    def update_checklist_row(self, task_id, status=None, deps=None):
+        lines = self.checklist_lines()
+        for index, line in enumerate(lines):
+            if line.startswith(f"| {task_id} |"):
+                parts = line.split("|")
+                if status is not None:
+                    parts[5] = f" {status} "
+                if deps is not None:
+                    parts[3] = f" {deps} "
+                lines[index] = "|".join(parts)
+                break
+        else:
+            raise AssertionError(f"checklist row not found: {task_id}")
+        self.write(CHECKLIST, "\n".join(lines) + "\n")
+
+    def remove_checklist_row(self, task_id):
+        lines = [line for line in self.checklist_lines()
+                 if not line.startswith(f"| {task_id} |")]
+        self.write(CHECKLIST, "\n".join(lines) + "\n")
+
+    def set_task_status(self, state, task_id, status):
+        task = next(t for t in state["s00_tasks"] if t["id"] == task_id)
+        task["status"] = status
+        self.update_checklist_row(task_id, status=status)
+
+    def set_task_dep(self, state, task_id, field, deps):
+        task = next(t for t in state["s00_tasks"] if t["id"] == task_id)
+        task[field] = list(deps)
+        if field == "depends_on":
+            cell = "—" if not deps else ",".join(d.removeprefix("S00-") for d in deps)
+        else:
+            cell = ", ".join(f"{d.removeprefix('S00-')} برای پذیرش" for d in deps) if deps else "—"
+        self.update_checklist_row(task_id, deps=cell)
+
+    def evidence(self, task_id="", sha=SHA):
+        evidence = {
+            "commit": sha,
+            "test_run": TEST_RUN,
+            "independent_review": {
+                "result": "PASS", "reviewer": "Codex",
+                "sha": sha, "url": REVIEW_URL,
+            },
+            "owner_acceptance": True,
+        }
+        if task_id in {"S00-T07", "S00-T08", "S00-T09", "S00-T10", "S00-T11", "S00-T17"}:
+            evidence["screenshots"] = [f"evidence/{task_id}.png"]
+        return evidence
+
+    def accept_group(self, state, task_ids):
+        for task_id in task_ids:
+            task = next(t for t in state["s00_tasks"] if t["id"] == task_id)
+            task["status"] = "Accepted"
+            task["evidence"] = self.evidence(task_id)
+            self.update_checklist_row(task_id, status="Accepted")
+        rows = state["s00_tasks"]
+        accepted = sum(t["status"] == "Accepted" for t in rows)
+        state["progress"].update(
+            accepted=accepted, total=len(rows),
+            percent=round(100 * accepted / len(rows), 2),
+        )
+
+    def replace_register_row(self, prefix, replacement):
+        lines = self.read(REGISTER).splitlines()
+        for index, line in enumerate(lines):
+            if line.startswith(prefix):
+                if replacement is None:
+                    del lines[index]
+                else:
+                    lines[index] = replacement
+                break
+        else:
+            raise AssertionError(f"register row not found: {prefix}")
+        self.write(REGISTER, "\n".join(lines) + "\n")
+
+    def authorize_all_s00_tasks(self):
+        baseline = self.load_baseline()
+        task_ids = baseline["s00_tasks"]["ids"]
+        baseline["execution_scope"]["authorized_tasks"] = list(task_ids)
+        baseline["task_categories"] = {task_id: "A" for task_id in task_ids}
+        self.save_baseline(baseline)
+
+    def accept_all_for_s00(self, state, skip=()):
+        for task in state["s00_tasks"]:
+            if task["id"] in skip:
+                continue
+            task["status"] = "Accepted"
+            task["evidence"] = self.evidence(task["id"])
+            self.update_checklist_row(task["id"], status="Accepted")
+        rows = state["s00_tasks"]
+        accepted = sum(t["status"] == "Accepted" for t in rows)
+        state["progress"].update(
+            accepted=accepted, total=len(rows),
+            percent=round(100 * accepted / len(rows), 2),
+        )
+        s00 = next(s for s in state["slices"] if s["id"] == "S00")
+        s00["status"] = "Accepted"
+        s00["evidence"] = self.evidence()
+
+    # --- Existing contract: baseline and full repository validity ---
+
+    def test_baseline_contract_counts(self):
+        baseline = self.load_baseline()
+        self.assertEqual(baseline["decision_count"], 146)
+        self.assertEqual(len(baseline["decision_ids"]), 146)
+        self.assertEqual(len(set(baseline["decision_ids"])), 146)
+        self.assertTrue({"DEC-069", "DEC-070", "DEC-071"} <= set(baseline["decision_ids"]))
+        self.assertEqual(baseline["slices"]["count"], 21)
+        self.assertEqual(len(baseline["slices"]["ids"]), 21)
+        self.assertEqual(baseline["s00_tasks"]["required_count"], 18)
+        self.assertEqual(baseline["s00_tasks"]["progress_denominator"], 18)
+        self.assertEqual(len(baseline["s00_tasks"]["ids"]), 18)
+        self.assertIn("S00-T18", baseline["s00_tasks"]["ids"])
+        self.assertEqual(baseline["s00_tasks"]["dependencies"]["S00-T01"]["acceptance_depends_on"],
+                         ["S00-T03"])
+        self.assertEqual(baseline["execution_scope"]["authorized_tasks"],
+                         ["S00-T01", "S00-T02", "S00-T03"])
+        self.assertEqual(baseline["execution_scope"]["authorized_category"], "A")
+
+    def test_repository_documents_validate(self):
+        self.assertEqual(self.validate(), [])
+
+    # --- ZN-REV-009 / ZN-REV-005: decision register structure ---
+
+    def test_register_incomplete_row(self):
+        self.replace_register_row("| DEC-070 |", "| DEC-070 |\n")
+        errors = self.validate()
+        self.assertTrue(any("incomplete" in e or "empty required column" in e for e in errors))
+
+    def test_register_broken_table_separator(self):
+        text = self.read(REGISTER).replace("|---|---|---|---|---|", "|---|---|", 1)
+        self.write(REGISTER, text)
+        errors = self.validate()
+        self.assertTrue(any("outside valid table" in e or "missing" in e for e in errors))
+
+    def test_register_missing_dec070(self):
+        self.replace_register_row("| DEC-070 |", None)
+        errors = self.validate()
+        self.assertTrue(any("DEC-070" in e and "missing" in e for e in errors))
+
+    def test_register_missing_dec071(self):
+        self.replace_register_row("| DEC-071 |", None)
+        errors = self.validate()
+        self.assertTrue(any("DEC-071" in e and "missing" in e for e in errors))
+
+    def test_register_same_count_id_substitution(self):
+        line = next(l for l in self.read(REGISTER).splitlines()
+                    if l.startswith("| DEC-036 |"))
+        self.replace_register_row("| DEC-036 |", line.replace("| DEC-036 |", "| DEC-999 |", 1))
+        errors = self.validate()
+        self.assertTrue(any("DEC-036" in e and "missing" in e for e in errors))
+        self.assertTrue(any("DEC-999" in e and "unexpected" in e for e in errors))
+
+    def test_register_extra_id_without_baseline_update(self):
+        text = self.read(REGISTER)
+        line = "| DEC-999 | extra | مصوب مالک | test | — |"
+        target = next(l for l in text.splitlines() if l.startswith("| DEC-071 |"))
+        self.write(REGISTER, text.replace(target, target + "\n" + line, 1))
+        errors = self.validate()
+        self.assertTrue(any("DEC-999" in e and "unexpected" in e for e in errors))
+
+    def test_register_missing_essential_column(self):
+        text = self.read(REGISTER)
+        header = "| شناسه | متن کوتاه | وضعیت | منبع | جایگزین/تکمیل |"
+        bad_header = "| شناسه | متن کوتاه | وضعیت | جایگزین/تکمیل |"
+        text = text.replace(header, bad_header, 1).replace("|---|---|---|---|---|", "|---|---|---|---|", 1)
+        self.write(REGISTER, text)
+        errors = self.validate()
+        self.assertTrue(any("required column" in e for e in errors))
+
+    def test_register_empty_required_cell(self):
+        text = self.read(REGISTER)
+        line = next(l for l in text.splitlines() if l.startswith("| DEC-070 |"))
+        parts = line.split("|")
+        parts[2] = " "
+        self.write(REGISTER, text.replace(line, "|".join(parts), 1))
+        errors = self.validate()
+        self.assertTrue(any("empty required column" in e for e in errors))
+
+    def test_register_row_escaped_table_structure(self):
+        text = self.read(REGISTER)
+        line = next(l for l in text.splitlines() if l.startswith("| DEC-070 |"))
+        self.write(REGISTER, text.replace(line, "\n" + line, 1))
+        errors = self.validate()
+        self.assertTrue(any("outside valid table" in e or "missing" in e for e in errors))
+
+    def test_register_code_block_examples_ignored(self):
+        fence = chr(96) * 3
+        self.write(REGISTER, self.read(REGISTER) + (
+            f"\n{fence}text\n| DEC-999 | sample |\n|---|---|\n"
+            f"| DEC-001 | duplicate sample |\n{fence}\n"
+        ))
+        self.assertEqual(self.validate(), [])
+
+    def test_register_markdown_formatting_valid(self):
+        self.replace_register_row(
+            "| DEC-070 |",
+            next(l for l in self.read(REGISTER).splitlines()
+                 if l.startswith("| DEC-070 |")).replace("| DEC-070 |", "| **DEC-070** |", 1),
+        )
+        self.assertEqual(self.validate(), [])
+
+    # --- ZN-REV-010 / ZN-REV-006: execution permission and dependencies ---
+
+    def test_start_t04_without_permission_and_todo_prerequisite(self):
+        state = self.load_state()
+        self.set_task_status(state, "S00-T01", "Todo")
+        self.set_task_status(state, "S00-T02", "Todo")
+        self.set_task_status(state, "S00-T04", "Doing")
+        self.save_state(state)
+        errors = self.validate()
+        self.assertTrue(any("S00-T04" in e and "not authorized" in e for e in errors))
+        self.assertTrue(any("S00-T04" in e and "S00-T01" in e and "does not permit start" in e
+                            for e in errors))
+
+    def test_start_t03_with_t02_todo(self):
+        state = self.load_state()
+        self.set_task_status(state, "S00-T02", "Todo")
+        self.save_state(state)
+        errors = self.validate()
+        self.assertTrue(any("S00-T03" in e and "S00-T02" in e and "does not permit start" in e
+                            for e in errors))
+
+    def test_start_t03_with_t02_doing(self):
+        state = self.load_state()
+        self.set_task_status(state, "S00-T02", "Doing")
+        self.save_state(state)
+        errors = self.validate()
+        self.assertTrue(any("S00-T03" in e and "S00-T02" in e and "does not permit start" in e
+                            for e in errors))
+
+    def test_start_t03_with_t02_review_same_category_valid_evidence(self):
+        state = self.load_state()
+        t02 = next(t for t in state["s00_tasks"] if t["id"] == "S00-T02")
+        t03 = next(t for t in state["s00_tasks"] if t["id"] == "S00-T03")
+        self.assertEqual(t02["status"], "Review")
+        self.assertEqual(t03["status"], "Review")
+        self.assertRegex(t02["evidence"]["commit"], r"^[a-f0-9]{40}$")
+        self.assertEqual(self.validate(), [])
+
+    def test_start_with_review_prerequisite_outside_category(self):
+        baseline = self.load_baseline()
+        baseline["task_categories"]["S00-T04"] = "B"
+        baseline["s00_tasks"]["dependencies"]["S00-T03"]["depends_on"] = ["S00-T04"]
+        self.save_baseline(baseline)
+        state = self.load_state()
+        self.set_task_dep(state, "S00-T03", "depends_on", ["S00-T04"])
+        t04 = next(t for t in state["s00_tasks"] if t["id"] == "S00-T04")
+        t04["status"] = "Review"
+        t04["evidence"] = self.evidence("S00-T04")
+        self.update_checklist_row("S00-T04", status="Review")
+        self.save_state(state)
+        errors = self.validate()
+        self.assertTrue(any("S00-T03" in e and "S00-T04" in e
+                            and "outside the approved category" in e for e in errors))
+
+    def test_start_with_review_prerequisite_without_execution_evidence(self):
+        state = self.load_state()
+        t02 = next(t for t in state["s00_tasks"] if t["id"] == "S00-T02")
+        t02.pop("evidence", None)
+        self.save_state(state)
+        errors = self.validate()
+        self.assertTrue(any("S00-T03" in e and "S00-T02" in e
+                            and "lacks execution completion evidence" in e for e in errors))
+
+    def test_start_without_permission_even_with_accepted_prerequisite(self):
+        state = self.load_state()
+        self.accept_group(state, ["S00-T01", "S00-T02", "S00-T03"])
+        self.set_task_status(state, "S00-T04", "Review")
+        self.save_state(state)
+        errors = self.validate()
+        self.assertTrue(any("S00-T04" in e and "not authorized" in e for e in errors))
+        self.assertFalse(any("S00-T04" in e and "does not permit start" in e for e in errors))
+
+    def test_group_acceptance_valid(self):
+        state = self.load_state()
+        self.accept_group(state, ["S00-T01", "S00-T02", "S00-T03"])
+        self.save_state(state)
+        self.assertEqual(self.validate(), [])
+
+    def test_group_acceptance_invalid(self):
+        state = self.load_state()
+        self.accept_group(state, ["S00-T01", "S00-T02"])
+        self.save_state(state)
+        errors = self.validate()
+        self.assertTrue(any("S00-T01" in e and "unaccepted dependency S00-T03" in e
+                            for e in errors))
+
+    # --- ZN-REV-011 / ZN-REV-007: task and slice acceptance ---
+
+    def test_accept_s00_with_zero_tasks(self):
+        state = self.load_state()
+        s00 = next(s for s in state["slices"] if s["id"] == "S00")
+        s00["status"] = "Accepted"
+        s00["evidence"] = self.evidence()
+        self.save_state(state)
+        errors = self.validate()
+        self.assertTrue(any("S00" in e and ("acceptance" in e or "Accepted" in e or "progress" in e)
+                            for e in errors))
+
+    def test_accept_s00_with_incomplete_progress(self):
+        self.authorize_all_s00_tasks()
+        state = self.load_state()
+        self.accept_all_for_s00(state, skip={"S00-T18"})
+        self.save_state(state)
+        errors = self.validate()
+        self.assertTrue(any("T18" in e or "100%" in e or "every approved S00 task" in e
+                            for e in errors))
+
+    def test_accept_s00_structural_valid_fixture(self):
+        self.authorize_all_s00_tasks()
+        state = self.load_state()
+        self.accept_all_for_s00(state)
+        self.save_state(state)
+        self.assertEqual(self.validate(), [])
+
+    def test_s00_acceptance_does_not_authorize_s01_start(self):
+        self.authorize_all_s00_tasks()
+        state = self.load_state()
+        self.accept_all_for_s00(state)
+        s01 = next(s for s in state["slices"] if s["id"] == "S01")
+        s01["status"] = "Doing"
+        self.save_state(state)
+        errors = self.validate()
+        self.assertTrue(any("S01" in e and "not authorized" in e for e in errors))
+
+    # --- ZN-REV-012: project structure baseline protection ---
+
+    def test_remove_t18_and_progress_denominator(self):
+        state = self.load_state()
+        state["s00_tasks"] = [t for t in state["s00_tasks"] if t["id"] != "S00-T18"]
+        state["progress"].update(accepted=0, total=17, percent=0)
+        self.save_state(state)
+        self.remove_checklist_row("S00-T18")
+        errors = self.validate()
+        self.assertTrue(any("S00-T18" in e and ("missing" in e or "baseline" in e)
+                            for e in errors))
+        self.assertTrue(any("denominator" in e or "progress" in e or "baseline" in e
+                            for e in errors))
+
+    def test_remove_t01_acceptance_condition_for_t03(self):
+        state = self.load_state()
+        self.set_task_dep(state, "S00-T01", "acceptance_depends_on", [])
+        self.save_state(state)
+        errors = self.validate()
+        self.assertTrue(any("S00-T01" in e and "acceptance_depends_on" in e
+                            and "baseline" in e for e in errors))
+
+    def test_remove_execution_dependency_from_both_documents(self):
+        state = self.load_state()
+        self.set_task_dep(state, "S00-T03", "depends_on", [])
+        self.save_state(state)
+        errors = self.validate()
+        self.assertTrue(any("S00-T03" in e and "depends_on" in e and "baseline" in e
+                            for e in errors))
+
+    def test_progress_denominator_change_rejected(self):
+        state = self.load_state()
+        state["progress"]["total"] = 17
+        self.save_state(state)
+        errors = self.validate()
+        self.assertTrue(any("denominator" in e or "incorrect S00 progress" in e
+                            for e in errors))
 
 
 if __name__ == "__main__":
