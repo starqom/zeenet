@@ -28,9 +28,9 @@
       "url": "https://github.com/starqom/zeenet/pull/1",
       "state": "open",
       "merged": false,
-      "ci_runs": 2,
+      "ci_runs": 3,
       "independent_review": null,
-      "head_sha_before_state_checkpoint": "43a2eeab027065af8f0dae216d77bcf66a3899e5",
+      "head_sha_before_state_checkpoint": "67c283b8351bbdbe9b7aef87451a141738198828",
       "mergeable_rest_api": "blocked"
     }
   ],
@@ -55,14 +55,21 @@
     "rulesets_observed": [],
     "github_plan": "Free — owner reported 2026-12-29",
     "private_branch_protection_requirement": "Pro/Team/Enterprise according to official GitHub docs",
-    "branch_protection_api_read": "Branch API confirms protected=true. Detailed protection endpoint returns 403; individual options not independently verified.",
+    "branch_protection_api_read": "Branch API confirms protected=true and docs-ci required with enforcement_level=everyone. Detailed protection endpoint returned 403 previously; owner screenshots show required PR, one approval, stale approval dismissal, conversation resolution, no bypass, and force push/deletion disabled. Exact current rule details not independently API-verified.",
     "visibility_change": "none; public retained",
     "public_branch_protection_available": true,
     "protection_observed_on": "2026-12-29",
     "required_status_checks_observed": {
-      "enforcement_level": "off",
-      "contexts": [],
-      "checks": []
+      "enforcement_level": "everyone",
+      "contexts": [
+        "docs-ci"
+      ],
+      "checks": [
+        {
+          "context": "docs-ci",
+          "app_id": 15368
+        }
+      ]
     }
   },
   "review": {
@@ -72,10 +79,6 @@
     "note": "Attempted REST request using copilot-pull-request-reviewer[bot]; follow-up PR response had no requested reviewers and no submitted reviews. Self-check A-REV-001/002 not independent."
   },
   "blockers": [
-    {
-      "id": "ARCH-002",
-      "reason": "main protection verified; detailed settings unavailable (403). Docs CI negative and corrected success verified. Owner must make docs-ci required and confirm three protection options."
-    },
     {
       "id": "ARCH-003",
       "reason": "Independent review required by DEC-069. Copilot review request via documented bot username attempted; no registered reviewer or submitted review observed. Owner must request from UI if entitled, or arrange separate qualified reviewer."
@@ -388,13 +391,13 @@
     {
       "id": "S00-T03",
       "title": "حفاظت main و CI اولیه مستندات",
-      "status": "Blocked",
+      "status": "Review",
       "depends_on": [
         "S00-T02"
       ],
       "evidence": {
-        "commit": "43a2eeab027065af8f0dae216d77bcf66a3899e5",
-        "test_run": "https://github.com/starqom/zeenet/actions/runs/52530720705",
+        "commit": "67c283b8351bbdbe9b7aef87451a141738198828",
+        "test_run": "https://github.com/starqom/zeenet/actions/runs/52530993148",
         "screenshots": [],
         "independent_review": null,
         "owner_acceptance": null,
@@ -402,7 +405,19 @@
           "verified": true,
           "main_sha": "134ce221bccc30254ce627c09715085d8a1ecb57",
           "date": "2026-12-29",
-          "detail": "Branch API protected=true; detailed options unavailable; required checks off."
+          "required_status_checks": {
+            "enforcement_level": "everyone",
+            "contexts": [
+              "docs-ci"
+            ],
+            "checks": [
+              {
+                "context": "docs-ci",
+                "app_id": 15368
+              }
+            ]
+          },
+          "detail": "Branch API confirms required docs-ci for everyone; owner screenshots show PR approval, no force push and no bypass. Detailed endpoint not accessible."
         },
         "negative_ci": {
           "commit": "634af9efc8a7af19f0e0bbc874fc9089da3aed23",
@@ -423,9 +438,17 @@
           "valid_json_files": 1,
           "validation_errors": 0,
           "secret_scan": "self-test detected synthetic token; history and snapshot no findings"
+        },
+        "latest_verified_ci": {
+          "commit": "67c283b8351bbdbe9b7aef87451a141738198828",
+          "run_id": 52530993148,
+          "conclusion": "success",
+          "regression_tests_passed": 13,
+          "validation_errors": 0,
+          "secret_scan": "no findings"
         }
       },
-      "blocked_reason": "Required docs-ci status check not enabled; independent review and final merge approval outstanding."
+      "blocked_reason": null
     },
     {
       "id": "S00-T04",
@@ -688,7 +711,7 @@
     "build": null,
     "note": "No executable product project exists; record commands after S00-T04 and S00-T12 are implemented and run."
   },
-  "next_step": "Verify final checkpoint CI; owner enables required docs-ci and confirms PR required/no force push/admin enforcement; independent review; report material findings; await explicit owner merge approval. No T04.",
+  "next_step": "Independent review of PR #1, report material findings to owner, await explicit merge authorization and required GitHub approval. Verify CI on final head. Do not start T04.",
   "tools": {
     "graphify": "not found in current environment",
     "unslop": "not found in current environment",
@@ -712,7 +735,7 @@
       "docs/adr/ADR-0003-finance-audit-storage.md",
       "docs/architecture/S00-S01-Architecture-Contract.md"
     ],
-    "branch_head_before_state_checkpoint": "43a2eeab027065af8f0dae216d77bcf66a3899e5"
+    "branch_head_before_state_checkpoint": "67c283b8351bbdbe9b7aef87451a141738198828"
   },
   "execution_scope": {
     "authorized_slice": "S00",
@@ -723,5 +746,12 @@
     ],
     "other_tasks_authorized": false,
     "merge_authorized": false
-  }
+  },
+  "resolved_blockers": [
+    {
+      "id": "ARCH-002",
+      "reason": "Main protected; required docs-ci confirmed by branch API for everyone; previous owner screenshots confirm other protection options; negative and positive CI runs verified.",
+      "resolved_on": "2026-12-29"
+    }
+  ]
 }
