@@ -41,7 +41,7 @@
 - [گزارش PASS مستقل](https://github.com/starqom/zeenet/pull/1#issuecomment-8198001565) و [CI موفق](https://github.com/starqom/zeenet/actions/runs/52597533253) روی `f23d7e86800b9f1e54d61bd0a0b44e8f6b93bd4e`.
 - [PASS نهایی پیش از ادغام](https://github.com/starqom/zeenet/pull/1#issuecomment-8198974808) روی Head نهایی `373da8fa170c6dfbce78725e0225f22ac3e7a5e4` و [CI نهایی PR #1](https://github.com/starqom/zeenet/actions/runs/52606917898) موفق بودند.
 - PR #1 در `2026-12-29T20:35:12Z` (به وقت ایران `2026-12-30 00:05:12 +03:30`) با merge commit `6bfd72119816d1350365bbce81f91fb5f4b8a8a1` ادغام شد؛ [CI پس از ادغام](https://github.com/starqom/zeenet/actions/runs/52608427088) موفق بود.
-- ادغام PR #1 مجوز شروع T04 تا T06 یا وظایف بعدی نیست؛ شروع مرحله بعد در انتظار مجوز صریح مالک است. پیشرفت همان ۳ از ۱۸ است.
+- ادغام PR #1 مجوز شروع T04 تا T06 یا وظایف بعدی نیست؛ در زمان ادغام PR #1 شروع مرحله بعد در انتظار مجوز صریح مالک بود. مجوز جدید در بخش بعد ثبت شده است. پیشرفت همان ۳ از ۱۸ است.
 
 ## مجوز مرحله‌ای دسته ب — ۳۰ دسامبر ۲۰۲۶
 - PR #2 با PASS مستقل [OpenCode](https://github.com/starqom/zeenet/pull/2#issuecomment-8200890468) و [CI موفق](https://github.com/starqom/zeenet/actions/runs/52619751125) به `86c198d2f6614c7c0f9d7e1abb17955e7ce7da29` ادغام شد؛ [CI بعد از ادغام](https://github.com/starqom/zeenet/actions/runs/52623619647) موفق است.

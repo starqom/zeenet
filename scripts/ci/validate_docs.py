@@ -652,7 +652,8 @@ def validate_baseline(baseline, errors):
                     or item.get("id") != tid or item.get("status") != "Accepted"
                     or not valid_evidence(item)):
                 errors.append(f"{label}: invalid historical acceptance {tid}")
-            if isinstance(scope, dict) and tid in (scope.get("authorized_tasks") or []):
+            if (isinstance(scope, dict) and isinstance(scope.get("authorized_tasks"), list)
+                    and tid in scope["authorized_tasks"]):
                 errors.append(f"{label}: historical acceptance {tid} overlaps active scope")
     if isinstance(scope, dict) and "planned_tasks" in scope:
         planned = scope["planned_tasks"]
@@ -661,6 +662,7 @@ def validate_baseline(baseline, errors):
                 or any(not isinstance(tid, str) or tid not in task_ids for tid in planned)
                 or len(set(planned)) != len(planned)
                 or not isinstance(active_tasks, list) or len(active_tasks) != 1
+                or any(not isinstance(tid, str) for tid in active_tasks)
                 or not set(active_tasks) <= set(planned)):
             errors.append(f"{label}: invalid staged execution plan")
     references = baseline.get("references")
