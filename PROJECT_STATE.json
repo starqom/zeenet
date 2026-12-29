@@ -24,7 +24,8 @@
       "merged": false,
       "ci_runs": 0,
       "independent_review": null,
-      "head_sha_before_state_checkpoint": "056e61c45774d2daf320bf124dbf989368293132"
+      "head_sha_before_state_checkpoint": "a14dc444ad8a14470e0cb39c346b50e82c9d26af",
+      "mergeable_rest_api": "clean"
     }
   ],
   "decision_register": {
@@ -52,10 +53,10 @@
     "visibility_change": "not performed pending plan confirmation; settings write unavailable in current connection"
   },
   "review": {
-    "independent_reviewer": "not available in current agent/tool environment",
+    "independent_reviewer": "GitHub Copilot code review can be requested in the PR UI if enabled for the account; current connector did not submit a Copilot review",
     "pr_reviews_submitted": 0,
     "requested_reviewers": [],
-    "note": "Only commit author observed so far is starqom; no self-review. Need independent agent or authorized reviewer."
+    "note": "No review is submitted yet. In GitHub UI open PR #1 → Reviewers → Copilot → Request (if available). Copilot's default review is Comment, not an approval."
   },
   "blockers": [
     {
@@ -659,6 +660,6 @@
       "docs/adr/ADR-0003-finance-audit-storage.md",
       "docs/architecture/S00-S01-Architecture-Contract.md"
     ],
-    "branch_head_before_state_checkpoint": "056e61c45774d2daf320bf124dbf989368293132"
+    "branch_head_before_state_checkpoint": "a14dc444ad8a14470e0cb39c346b50e82c9d26af"
   }
 }
