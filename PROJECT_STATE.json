@@ -3,9 +3,9 @@
   "draft": true,
   "project": "ZeeNet",
   "repository": "https://github.com/starqom/ZeeNet",
-  "phase": "s00_group_a_merged_awaiting_next_stage_authorization",
+  "phase": "s00_group_b_authorization_pending_merge",
   "current_slice": "S00",
-  "current_task": "S00-T03",
+  "current_task": "S00-T04",
   "architecture_approved": true,
   "implementation_started": false,
   "owner_architecture_approval": {
@@ -22,20 +22,10 @@
       "merged_at": "2026-12-29T20:35:12Z"
     }
   },
-  "last_accepted_commit": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
-  "observed_main_head": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
-  "working_branch": "slice/S00-post-merge-sync",
-  "open_prs": [
-    {
-      "number": 2,
-      "url": "https://github.com/starqom/zeenet/pull/2",
-      "state": "open",
-      "merged": false,
-      "purpose": "Post-merge documentation and state sync for ZN-REV-013, ZN-REV-014 and ZN-REV-015",
-      "independent_review": "pending",
-      "head_sha_before_state_checkpoint": "a1d60a12e0f2986d7af3e6730dccd0fdb5a57806"
-    }
-  ],
+  "last_accepted_commit": "86c198d2f6614c7c0f9d7e1abb17955e7ce7da29",
+  "observed_main_head": "86c198d2f6614c7c0f9d7e1abb17955e7ce7da29",
+  "working_branch": "slice/S00-group-b-authorization",
+  "open_prs": [],
   "merge_history": [
     {
       "number": 1,
@@ -79,6 +69,35 @@
         "validation_errors": 0,
         "secret_scan": "self-test detected synthetic credential; history and snapshot no findings"
       }
+    },
+    {
+      "number": 2,
+      "url": "https://github.com/starqom/zeenet/pull/2",
+      "state": "merged",
+      "merged": true,
+      "base_sha": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
+      "head_sha": "1d62f368596ac02b813b8a66ef786b0aae9873eb",
+      "merge_commit": "86c198d2f6614c7c0f9d7e1abb17955e7ce7da29",
+      "merged_at": "2026-12-29T22:04:21Z",
+      "merged_by": "starqom",
+      "final_review": {
+        "reviewer": "OpenCode",
+        "result": "PASS",
+        "sha": "1d62f368596ac02b813b8a66ef786b0aae9873eb",
+        "url": "https://github.com/starqom/zeenet/pull/2#issuecomment-8200890468"
+      },
+      "pre_merge_ci": {
+        "run_id": 52619751125,
+        "sha": "1d62f368596ac02b813b8a66ef786b0aae9873eb",
+        "conclusion": "success",
+        "url": "https://github.com/starqom/zeenet/actions/runs/52619751125"
+      },
+      "post_merge_ci": {
+        "run_id": 52623619647,
+        "sha": "86c198d2f6614c7c0f9d7e1abb17955e7ce7da29",
+        "conclusion": "success",
+        "url": "https://github.com/starqom/zeenet/actions/runs/52623619647"
+      }
     }
   ],
   "decision_register": {
@@ -86,7 +105,9 @@
     "main_revision": "1.7",
     "merged_in_pr": 1,
     "merged_commit": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
-    "merged_decisions": "DEC-043..DEC-071"
+    "merged_decisions": "DEC-043..DEC-071",
+    "pending_pr_revision": "1.8",
+    "pending_decisions": "DEC-072"
   },
   "template": {
     "repository": "https://github.com/satnaing/shadcn-admin",
@@ -138,7 +159,7 @@
       "sha": "373da8fa170c6dfbce78725e0225f22ac3e7a5e4",
       "url": "https://github.com/starqom/zeenet/pull/1#issuecomment-8198974808"
     },
-    "note": "Historical FAIL reports preserved. PASS recorded on reviewed implementation SHA and on final PR #1 head 373da8fa170c6dfbce78725e0225f22ac3e7a5e4 before merge. PR #1 merged as 6bfd72119816d1350365bbce81f91fb5f4b8a8a1 at 2026-12-29T20:35:12Z. Post-merge documentation sync requires independent review and merge authorization."
+    "note": "Historical FAIL reports preserved. PASS recorded on reviewed implementation SHA and on final PR #1 head 373da8fa170c6dfbce78725e0225f22ac3e7a5e4 before merge. PR #1 merged as 6bfd72119816d1350365bbce81f91fb5f4b8a8a1 at 2026-12-29T20:35:12Z. Post-merge documentation sync requires independent review and merge authorization. PR #2 completed with OpenCode PASS, successful CI and owner-authorized merge; evidence in merge_history. Group B authorization PR requires separate review and owner merge approval."
   },
   "blockers": [
     {
@@ -849,7 +870,7 @@
     "build": null,
     "note": "No executable product project exists; record commands after S00-T04 and S00-T12 are implemented and run."
   },
-  "next_step": "Await explicit owner permission for the next stage; group A is merged and T04 must not start.",
+  "next_step": "Independent review and CI of group B authorization PR; explicit owner merge approval; only then implement T04. T05/T06 remain unauthorized.",
   "tools": {
     "graphify": "not found in current environment",
     "unslop": "not found in current environment",
@@ -862,7 +883,7 @@
     "ui_screenshots": [],
     "token_usage": null,
     "cost": null,
-    "main_head": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
+    "main_head": "86c198d2f6614c7c0f9d7e1abb17955e7ce7da29",
     "measurement_note": "در دسترس نیست",
     "pending_files": [],
     "merged_files": [
@@ -897,18 +918,36 @@
       "merged": true,
       "merge_commit": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
       "merged_at": "2026-12-29T20:35:12Z"
+    },
+    "owner_group_b_authorization": {
+      "statement": "ادغام PR شماره ۲ را پس از کنترل مجدد شواهد تأیید می‌کنم. هماهنگ‌کننده دائمی ZeeNet V0.2 را آماده کن و مجوز اجرایی دسته ب شامل T04 تا T06 را با پذیرش مرحله‌به‌مرحله مالک ثبت کن. ابتدا فقط T04 اجرا شود.",
+      "date": "2026-12-30",
+      "planned_tasks": [
+        "S00-T04",
+        "S00-T05",
+        "S00-T06"
+      ],
+      "authorized_tasks": [
+        "S00-T04"
+      ],
+      "merge_authorized": false,
+      "condition": "Authorization baseline must be independently reviewed, CI green and merged after separate explicit owner approval before T04 implementation. T05/T06 require separate owner authorization."
     }
   },
   "execution_scope": {
     "authorized_slice": "S00",
+    "authorized_category": "B",
+    "authorized_category_label": "دسته ب",
     "authorized_tasks": [
-      "S00-T01",
-      "S00-T02",
-      "S00-T03"
+      "S00-T04"
+    ],
+    "planned_tasks": [
+      "S00-T04",
+      "S00-T05",
+      "S00-T06"
     ],
     "other_tasks_authorized": false,
-    "merge_authorized": false,
-    "note": "merge_authorized=false applies to the current post-merge documentation sync branch; PR #1 merge completion is recorded in merge_history."
+    "merge_authorized": false
   },
   "resolved_blockers": [
     {
