@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "draft": true,
+  "project": "ZeeNet",
+  "repository": "https://github.com/starqom/ZeeNet",
+  "phase": "pre_s00_owner_review",
+  "current_slice": "S00",
+  "current_task": "S00-T01",
+  "architecture_approved": true,
+  "implementation_started": false,
+  "owner_architecture_approval": {
+    "date": "2026-12-29",
+    "scope": "approved stack and modular monolith; detailed S00/S01 contract awaiting review",
+    "summary": "Laravel modular monolith, separate workers, PostgreSQL Outbox, Redis/Horizon, BIGINT Rial ledger, separate append-only PostgreSQL audit, private S3-compatible storage interface, Nginx/Docker Compose, Pest/Vitest/Playwright, GitHub Actions, self-hosted Sentry, Prometheus/Grafana."
+  },
+  "last_accepted_commit": "134ce221bccc30254ce627c09715085d8a1ecb57",
+  "observed_main_head": "134ce221bccc30254ce627c09715085d8a1ecb57",
+  "working_branch": "slice/S00-owner-decisions",
+  "open_prs": [
+    {
+      "number": 1,
+      "url": "https://github.com/starqom/zeenet/pull/1",
+      "state": "open",
+      "merged": false,
+      "ci_runs": 0,
+      "independent_review": null,
+      "head_sha_before_state_checkpoint": "056e61c45774d2daf320bf124dbf989368293132"
+    }
+  ],
+  "decision_register": {
+    "path": "docs/ZeeNet-Decision-Register-v1.md",
+    "main_revision": "1.1",
+    "pending_pr_revision": "1.3",
+    "pending_decisions": "DEC-043..DEC-067"
+  },
+  "template": {
+    "repository": "https://github.com/satnaing/shadcn-admin",
+    "approved_version": "2.2.1",
+    "approved_commit": "6cef976363b88a997c375f40c2a029d8a8006bba",
+    "installed": false,
+    "build_verified": false,
+    "persian_calendar": "@daypicker/persian; build and compatibility test required"
+  },
+  "repository_security": {
+    "visibility": "public",
+    "desired_visibility": "private",
+    "main_protected": false,
+    "rulesets_observed": [],
+    "github_plan": "not exposed by connected profile",
+    "private_branch_protection_requirement": "Pro/Team/Enterprise according to official GitHub docs",
+    "branch_protection_api_read": "403 Resource not accessible by integration; not evidence of plan",
+    "visibility_change": "not performed pending plan confirmation; settings write unavailable in current connection"
+  },
+  "review": {
+    "independent_reviewer": "not available in current agent/tool environment",
+    "pr_reviews_submitted": 0,
+    "requested_reviewers": [],
+    "note": "Only commit author observed so far is starqom; no self-review. Need independent agent or authorized reviewer."
+  },
+  "blockers": [
+    {
+      "id": "ARCH-002",
+      "reason": "main unprotected; GitHub plan not visible in connected profile; private branch protection requires Pro/Team/Enterprise; repo settings cannot be changed through current connection."
+    },
+    {
+      "id": "ARCH-003",
+      "reason": "No independent reviewer agent available in this session; PR #1 has no submitted reviews."
+    },
+    {
+      "id": "OPEN-018",
+      "reason": "Audit PostgreSQL selected, but delivery semantics and failure policy remain open."
+    },
+    {
+      "id": "OPEN-019",
+      "reason": "RPO/RTO, backup/restore and no-duplicate restore test remain open."
+    },
+    {
+      "id": "OPEN-012",
+      "reason": "Allocation of aggregate rounding difference and partial refund remains open."
+    },
+    {
+      "id": "OPEN-001",
+      "reason": "Qom SMS provider contract and constraints."
+    },
+    {
+      "id": "OPEN-006",
+      "reason": "API.ir contract and constraints."
+    },
+    {
+      "id": "OPEN-007",
+      "reason": "Payment gateway contract and constraints."
+    },
+    {
+      "id": "DEPLOY-IR-001",
+      "reason": "Iran region/IP and access to Shahkar, payment gateway and providers require direct confirmation."
+    }
+  ],
+  "slices": [
+    {
+      "id": "S00",
+      "title": "آماده‌سازی",
+      "depends_on": [],
+      "status": "Blocked",
+      "tasks_defined": true
+    },
+    {
+      "id": "S01",
+      "title": "ورود امن مدیر و پوسته shadcn-admin",
+      "depends_on": [
+        "S00"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S02-A",
+      "title": "ارسال سیستمی حداقلی",
+      "depends_on": [
+        "S00",
+        "S01"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S02",
+      "title": "ثبت‌نام و OTP",
+      "depends_on": [
+        "S01",
+        "S02-A"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S03",
+      "title": "احراز هویت",
+      "depends_on": [
+        "S01",
+        "S02"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S02-B",
+      "title": "رمز و بازیابی",
+      "depends_on": [
+        "S02",
+        "S02-A",
+        "S03"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S03-A",
+      "title": "مدیریت مشتری",
+      "depends_on": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S04",
+      "title": "پرداخت بانکی و فاکتور",
+      "depends_on": [
+        "S01",
+        "S02"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S05",
+      "title": "پرداخت آنلاین",
+      "depends_on": [
+        "S04"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S04-A",
+      "title": "حسابداری و مؤدیان",
+      "depends_on": [
+        "S04",
+        "S05"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S06",
+      "title": "گیت‌وی، خط و تعرفه",
+      "depends_on": [
+        "S01",
+        "S02-A"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S07",
+      "title": "ثبت ارسال تکی",
+      "depends_on": [
+        "S03",
+        "S06"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S08",
+      "title": "ارسال گروهی و فایل",
+      "depends_on": [
+        "S07"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S09",
+      "title": "تأیید و پردازش",
+      "depends_on": [
+        "S07",
+        "S08"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S10",
+      "title": "دلیوری و تسویه",
+      "depends_on": [
+        "S09"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S11",
+      "title": "لغو دریافت",
+      "depends_on": [
+        "S02-A",
+        "S07",
+        "S09",
+        "S10"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S12",
+      "title": "گزارشات",
+      "depends_on": [
+        "S04",
+        "S05",
+        "S04-A",
+        "S09",
+        "S10",
+        "S11"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S13",
+      "title": "پشتیبانی و اعلان",
+      "depends_on": [
+        "S01",
+        "S02"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S14-A",
+      "title": "پایش",
+      "depends_on": [
+        "S00",
+        "S13"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S14",
+      "title": "بازیابی",
+      "depends_on": [
+        "S04",
+        "S05",
+        "S09",
+        "S10",
+        "S11",
+        "S14-A"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    },
+    {
+      "id": "S15",
+      "title": "آزمون واقعی و انتشار",
+      "depends_on": [
+        "S00",
+        "S01",
+        "S02-A",
+        "S02",
+        "S03",
+        "S02-B",
+        "S03-A",
+        "S04",
+        "S05",
+        "S04-A",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14-A",
+        "S14"
+      ],
+      "status": "Todo",
+      "tasks_defined": false
+    }
+  ],
+  "s00_tasks": [
+    {
+      "id": "S00-T01",
+      "title": "ثبت مصوبات",
+      "status": "Review",
+      "depends_on": [
+        "S00-T03"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T02",
+      "title": "قرارداد معماری و ADRهای S00/S01",
+      "status": "Review",
+      "depends_on": [],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T03",
+      "title": "حفاظت main و CI اولیه مستندات",
+      "status": "Blocked",
+      "depends_on": [
+        "S00-T02"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T04",
+      "title": "محیط تکرارپذیر",
+      "status": "Todo",
+      "depends_on": [
+        "S00-T01",
+        "S00-T02"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T05",
+      "title": "AGENTS، CLAUDE، state و گزارش HTML",
+      "status": "Review",
+      "depends_on": [
+        "S00-T01",
+        "S00-T02"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T06",
+      "title": "Graphify، unslop و enforcer",
+      "status": "Todo",
+      "depends_on": [
+        "S00-T02",
+        "S00-T04"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T07",
+      "title": "ورود سورس ثابت shadcn-admin",
+      "status": "Todo",
+      "depends_on": [
+        "S00-T02",
+        "S00-T04"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T08",
+      "title": "فارسی‌سازی و تفکیک پنل‌ها",
+      "status": "Todo",
+      "depends_on": [
+        "S00-T07"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T09",
+      "title": "MoneyInput مشترک",
+      "status": "Todo",
+      "depends_on": [
+        "S00-T07",
+        "S00-T08"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T10",
+      "title": "JalaliDatePicker مشترک",
+      "status": "Todo",
+      "depends_on": [
+        "S00-T07",
+        "S00-T08"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T11",
+      "title": "ServerDataTable مشترک",
+      "status": "Todo",
+      "depends_on": [
+        "S00-T07",
+        "S00-T08"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T12",
+      "title": "اسکلت Laravel API و مرز ماژول‌ها",
+      "status": "Todo",
+      "depends_on": [
+        "S00-T02",
+        "S00-T04"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T13",
+      "title": "Outbox، Workerها و Adapter آزمایشی",
+      "status": "Todo",
+      "depends_on": [
+        "S00-T12"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T14",
+      "title": "دفترکل مالی BIGINT",
+      "status": "Todo",
+      "depends_on": [
+        "S00-T12"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T15",
+      "title": "PostgreSQL مستقل ممیزی",
+      "status": "Todo",
+      "depends_on": [
+        "S00-T12",
+        "S00-T14"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T16",
+      "title": "CI، امنیت و پایش",
+      "status": "Todo",
+      "depends_on": [
+        "S00-T03",
+        "S00-T04",
+        "S00-T07",
+        "S00-T12"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T17",
+      "title": "Preview و بازبینی مستقل",
+      "status": "Blocked",
+      "depends_on": [
+        "S00-T06",
+        "S00-T08",
+        "S00-T09",
+        "S00-T10",
+        "S00-T11",
+        "S00-T13",
+        "S00-T14",
+        "S00-T15",
+        "S00-T16"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    },
+    {
+      "id": "S00-T18",
+      "title": "پذیرش S00 و تداوم کار",
+      "status": "Todo",
+      "depends_on": [
+        "S00-T17"
+      ],
+      "evidence": {
+        "commit": null,
+        "test_run": null,
+        "screenshots": [],
+        "independent_review": null,
+        "owner_acceptance": null
+      }
+    }
+  ],
+  "progress": {
+    "scope": "S00 only; total product tasks not yet decomposed",
+    "accepted": 0,
+    "total": 18,
+    "percent": 0,
+    "product_percent": null
+  },
+  "commands": {
+    "setup": null,
+    "start": null,
+    "test": null,
+    "lint": null,
+    "build": null,
+    "note": "No executable product project exists; record commands after S00-T04 and S00-T12 are implemented and run."
+  },
+  "next_step": "Independent review of PR #1 and S00/S01 architecture contract; confirm GitHub plan and private branch-protection availability; then execute S00 tasks sequentially after owner acceptance.",
+  "tools": {
+    "graphify": "not found in current environment",
+    "unslop": "not found in current environment",
+    "zn_shadcn_admin_enforcer": "not found in current environment",
+    "independent_reviewer_agent": "not available in current environment"
+  },
+  "evidence": {
+    "repository_inventory": "321 blobs on observed main; no product source",
+    "baseline_tests": "not run; no runnable application",
+    "ui_screenshots": [],
+    "token_usage": null,
+    "cost": null,
+    "main_head": "134ce221bccc30254ce627c09715085d8a1ecb57",
+    "measurement_note": "در دسترس نیست",
+    "pending_files": [
+      "AGENTS.md",
+      "PROJECT_STATE.json",
+      "docs/slices/S00-Checklist.md",
+      "docs/adr/ADR-0001-modular-monolith.md",
+      "docs/adr/ADR-0002-outbox-workers.md",
+      "docs/adr/ADR-0003-finance-audit-storage.md",
+      "docs/architecture/S00-S01-Architecture-Contract.md"
+    ],
+    "branch_head_before_state_checkpoint": "056e61c45774d2daf320bf124dbf989368293132"
+  }
+}
