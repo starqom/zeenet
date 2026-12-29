@@ -379,6 +379,9 @@ class RepositoryRegressionTests(unittest.TestCase):
         baseline["execution_scope"]["authorized_tasks"] = list(task_ids)
         baseline["task_categories"] = {task_id: "A" for task_id in task_ids}
         self.save_baseline(baseline)
+        state = self.load_state()
+        state["execution_scope"]["authorized_tasks"] = list(task_ids)
+        self.save_state(state)
 
     def accept_all_for_s00(self, state, skip=()):
         for task in state["s00_tasks"]:
