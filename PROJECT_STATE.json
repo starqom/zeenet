@@ -25,7 +25,17 @@
   "last_accepted_commit": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
   "observed_main_head": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
   "working_branch": "slice/S00-post-merge-sync",
-  "open_prs": [],
+  "open_prs": [
+    {
+      "number": 2,
+      "url": "https://github.com/starqom/zeenet/pull/2",
+      "state": "open",
+      "merged": false,
+      "purpose": "Post-merge documentation and state sync for ZN-REV-013, ZN-REV-014 and ZN-REV-015",
+      "independent_review": "pending",
+      "head_sha_before_state_checkpoint": "a1d60a12e0f2986d7af3e6730dccd0fdb5a57806"
+    }
+  ],
   "merge_history": [
     {
       "number": 1,
