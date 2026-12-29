@@ -3,7 +3,7 @@
   "draft": true,
   "project": "ZeeNet",
   "repository": "https://github.com/starqom/ZeeNet",
-  "phase": "s00_group_a_accepted_pending_merge",
+  "phase": "s00_group_a_merged_awaiting_next_stage_authorization",
   "current_slice": "S00",
   "current_task": "S00-T03",
   "architecture_approved": true,
@@ -14,29 +14,69 @@
     "summary": "Laravel modular monolith, separate workers, PostgreSQL Outbox, Redis/Horizon, BIGINT Rial ledger, separate append-only PostgreSQL audit, private S3-compatible storage interface, Nginx/Docker Compose, Pest/Vitest/Playwright, GitHub Actions, self-hosted Sentry, Prometheus/Grafana.",
     "detailed_contract": {
       "status": "accepted",
-      "source": "Owner explicit group A acceptance 2026-12-29; independent PASS https://github.com/starqom/zeenet/pull/1#issuecomment-8198001565",
+      "source": "Owner explicit group A acceptance 2026-12-29; independent PASS https://github.com/starqom/zeenet/pull/1#issuecomment-8198001565; final pre-merge PASS https://github.com/starqom/zeenet/pull/1#issuecomment-8198974808",
       "independent_review_required": true,
-      "merge_authorized": false
+      "merge_authorized": true,
+      "merge_completed": true,
+      "merge_commit": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
+      "merged_at": "2026-12-29T20:35:12Z"
     }
   },
-  "last_accepted_commit": "134ce221bccc30254ce627c09715085d8a1ecb57",
-  "observed_main_head": "134ce221bccc30254ce627c09715085d8a1ecb57",
-  "working_branch": "slice/S00-owner-decisions",
-  "open_prs": [
+  "last_accepted_commit": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
+  "observed_main_head": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
+  "working_branch": "slice/S00-post-merge-sync",
+  "open_prs": [],
+  "merge_history": [
     {
       "number": 1,
       "url": "https://github.com/starqom/zeenet/pull/1",
-      "state": "open",
-      "merged": false,
-      "independent_review": "PASS on f23d7e86800b9f1e54d61bd0a0b44e8f6b93bd4e; acceptance checkpoint review pending",
-      "head_sha_before_state_checkpoint": "02183667de9704eeb7b826107bb38f0611277778"
+      "title": "S00-T01/T02 — مصوبات مالک و قرارداد معماری S00/S01",
+      "state": "merged",
+      "merged": true,
+      "base_branch": "main",
+      "base_sha": "134ce221bccc30254ce627c09715085d8a1ecb57",
+      "head_branch": "slice/S00-owner-decisions",
+      "head_sha": "373da8fa170c6dfbce78725e0225f22ac3e7a5e4",
+      "merge_commit": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
+      "merged_at": "2026-12-29T20:35:12Z",
+      "merged_at_iran": "2026-12-30T00:05:12+03:30",
+      "merged_by": "starqom",
+      "final_review": {
+        "reviewer": "Codex",
+        "result": "PASS",
+        "sha": "373da8fa170c6dfbce78725e0225f22ac3e7a5e4",
+        "url": "https://github.com/starqom/zeenet/pull/1#issuecomment-8198974808"
+      },
+      "pre_merge_ci": {
+        "run_id": 52606917898,
+        "url": "https://github.com/starqom/zeenet/actions/runs/52606917898",
+        "sha": "373da8fa170c6dfbce78725e0225f22ac3e7a5e4",
+        "conclusion": "success",
+        "tests_passed": 54,
+        "tracked_files": 334,
+        "validation_errors": 0
+      },
+      "post_merge_ci": {
+        "run_id": 52608427088,
+        "url": "https://github.com/starqom/zeenet/actions/runs/52608427088",
+        "sha": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
+        "conclusion": "success",
+        "completed_at": "2026-12-29T20:35:38Z",
+        "tests_passed": 54,
+        "tracked_files": 334,
+        "markdown_files": 323,
+        "valid_json_files": 2,
+        "validation_errors": 0,
+        "secret_scan": "self-test detected synthetic credential; history and snapshot no findings"
+      }
     }
   ],
   "decision_register": {
     "path": "docs/ZeeNet-Decision-Register-v1.md",
-    "main_revision": "1.1",
-    "pending_pr_revision": "1.7",
-    "pending_decisions": "DEC-043..DEC-071"
+    "main_revision": "1.7",
+    "merged_in_pr": 1,
+    "merged_commit": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
+    "merged_decisions": "DEC-043..DEC-071"
   },
   "template": {
     "repository": "https://github.com/satnaing/shadcn-admin",
@@ -76,19 +116,21 @@
     "previous_result": "FAIL",
     "reviewed_sha": "8b8e5e4441c9c3c0197fed3a0d944562d1469bf8",
     "findings": "All 12 findings resolved per independent PASS.",
-    "final_head_review": {
+    "implementation_review": {
       "reviewer": "Codex",
       "result": "PASS",
       "sha": "f23d7e86800b9f1e54d61bd0a0b44e8f6b93bd4e",
       "url": "https://github.com/starqom/zeenet/pull/1#issuecomment-8198001565"
     },
-    "note": "Historical FAIL reports preserved; PASS on reviewed implementation SHA. Acceptance-only checkpoint requires independent delta review and CI before merge."
+    "final_head_review": {
+      "reviewer": "Codex",
+      "result": "PASS",
+      "sha": "373da8fa170c6dfbce78725e0225f22ac3e7a5e4",
+      "url": "https://github.com/starqom/zeenet/pull/1#issuecomment-8198974808"
+    },
+    "note": "Historical FAIL reports preserved. PASS recorded on reviewed implementation SHA and on final PR #1 head 373da8fa170c6dfbce78725e0225f22ac3e7a5e4 before merge. PR #1 merged as 6bfd72119816d1350365bbce81f91fb5f4b8a8a1 at 2026-12-29T20:35:12Z. Post-merge documentation sync requires independent review and merge authorization."
   },
   "blockers": [
-    {
-      "id": "ARCH-003",
-      "reason": "Acceptance checkpoint requires CI, independent review of new Head and explicit merge authorization."
-    },
     {
       "id": "OPEN-018",
       "reason": "Audit PostgreSQL selected, but delivery semantics and failure policy remain open."
@@ -797,7 +839,7 @@
     "build": null,
     "note": "No executable product project exists; record commands after S00-T04 and S00-T12 are implemented and run."
   },
-  "next_step": "Verify acceptance-only checkpoint CI and independent review of exact new Head; await explicit merge authorization. Do not start T04.",
+  "next_step": "Await explicit owner permission for the next stage; group A is merged and T04 must not start.",
   "tools": {
     "graphify": "not found in current environment",
     "unslop": "not found in current environment",
@@ -805,14 +847,15 @@
     "independent_reviewer_agent": "not available in current environment"
   },
   "evidence": {
-    "repository_inventory": "321 blobs on observed main; no product source",
-    "baseline_tests": "Docs CI negative and corrected positive runs verified. No runnable product.",
+    "repository_inventory": "334 tracked files on main at the PR #1 merge commit; no product source",
+    "baseline_tests": "Docs CI negative and corrected positive runs verified; post-merge docs-ci passed 54 tests on 6bfd72119816d1350365bbce81f91fb5f4b8a8a1. No runnable product.",
     "ui_screenshots": [],
     "token_usage": null,
     "cost": null,
-    "main_head": "134ce221bccc30254ce627c09715085d8a1ecb57",
+    "main_head": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
     "measurement_note": "در دسترس نیست",
-    "pending_files": [
+    "pending_files": [],
+    "merged_files": [
       "AGENTS.md",
       "PROJECT_STATE.json",
       "docs/slices/S00-Checklist.md",
@@ -832,7 +875,11 @@
       ],
       "statement": "پذیرش رسمی دسته الف شامل S00-T01 تا S00-T03 را تأیید می‌کنم. شواهد پذیرش را در GitHub ثبت کن و کنترل‌های لازم پیش از ادغام PR شماره ۱ را انجام بده.",
       "reviewed_sha": "f23d7e86800b9f1e54d61bd0a0b44e8f6b93bd4e",
-      "merge_authorized": false
+      "final_reviewed_sha": "373da8fa170c6dfbce78725e0225f22ac3e7a5e4",
+      "merge_authorized": true,
+      "merged": true,
+      "merge_commit": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
+      "merged_at": "2026-12-29T20:35:12Z"
     }
   },
   "execution_scope": {
@@ -843,12 +890,18 @@
       "S00-T03"
     ],
     "other_tasks_authorized": false,
-    "merge_authorized": false
+    "merge_authorized": false,
+    "note": "merge_authorized=false applies to the current post-merge documentation sync branch; PR #1 merge completion is recorded in merge_history."
   },
   "resolved_blockers": [
     {
       "id": "ARCH-002",
       "reason": "Main protection verified by API under DEC-070; independent review remains separately blocked under ARCH-003.",
+      "resolved_on": "2026-12-29"
+    },
+    {
+      "id": "ARCH-003",
+      "reason": "PR #1 acceptance checkpoint completed: final PASS on 373da8fa170c6dfbce78725e0225f22ac3e7a5e4 and CI succeeded; owner merged as 6bfd72119816d1350365bbce81f91fb5f4b8a8a1 at 2026-12-29T20:35:12Z.",
       "resolved_on": "2026-12-29"
     }
   ]
