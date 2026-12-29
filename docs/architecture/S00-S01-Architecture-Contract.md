@@ -17,7 +17,7 @@
 | AuthSession | account/admin، شناسه نشست، device metadata حداقلی، created/last_seen/expires/revoked | Identity |
 | OtpChallenge | موبایل، purpose، code hash، expires_at، attempts، locked_until، consumed_at، provider status | Identity |
 | Wallet | customer_id یکتا، balance_rial BIGINT، reserved_rial BIGINT، debt_limit_rial BIGINT، version | Finance |
-| WalletLedgerEntry | wallet، signed delta_rial BIGINT، balance_after، type/reference، idempotency_key یکتا، actor/reason، posted_at | Finance |
+| WalletLedgerEntry | wallet، signed delta_rial BIGINT، balance_after، type/reference، idempotency_key در محدوده هویت عملیات، محتوای نرمال‌شده و نتیجه، actor/reason، posted_at | Finance |
 | WalletReservation | مرجع عملیات، مبلغ ریالی، status، created/consumed/released timestamps | Finance |
 | PaymentOrder/Attempt | مبلغ BIGINT ریال، مرجع داخلی، وضعیت، attempt و provider reference؛ callback تا verify معتبر نیست | Finance |
 | OutboxEvent | event_id، aggregate، type، payload حداقلی، idempotency_key یکتا، priority، status، available_at، lease، attempts | Platform |
@@ -31,16 +31,19 @@
 MOBILE_ENTRY → OTP_SENDING → OTP_ACTIVE → AUTHENTICATED. خطاها: OTP_WRONG؛ پس از سه تلاش OTP_LOCKED به مدت ۳۰ دقیقه؛ OTP_EXPIRED پس از ۱۲۰ ثانیه؛ OTP_SEND_FAILED برای خطای ارسال قطعی؛ UNKNOWN_ACCEPTANCE برای نتیجه مبهم. resend طبق محدودیت مستند و بدون دور زدن lock.
 
 ### نشست
-CREATED → ACTIVE → REVOKED | EXPIRED. مشتری حداکثر دو نشست؛ مدیر حداکثر یک نشست و TOTP. طبق CR-014، ورود موفق دوم مدیر پس از تکمیل احراز، نشست قبلی را باطل می‌کند. پیشنهاد اجرایی S01: ثبت و ابطال نشست‌ها اتمیک و با کنترل هم‌زمانی؛ هر درخواست مدیریتی اعتبار نشست جاری را در سرور بررسی کند.
+CREATED → ACTIVE → REVOKED | EXPIRED. مشتری حداکثر دو نشست؛ مدیر حداکثر یک نشست و TOTP. طبق CR-014، ورود موفق دوم مدیر پس از تکمیل احراز، نشست قبلی را باطل می‌کند.
+- پس از موفقیت همه عوامل لازم، ثبت و ابطال نشست‌ها در یک تراکنش با سری‌سازی به ازای حساب انجام شود. ورود ناموفق یا TOTP ناموفق هیچ نشست معتبر قبلی را باطل نمی‌کند. رفتار نشست سوم مشتری تابع سیاست مصوب موجود است. سرور در هر درخواست احرازشده اعتبار، مالکیت، انقضا و ابطال نشست را بررسی و نشست نامعتبر را رد می‌کند.
+- معیار پذیرش S01: ورودهای موازی روی یک حساب مدیر و مشتری هرگز سقف یک و دو نشست معتبر را نقض نکنند. ورود ناموفق و TOTP ناموفق نشست قبلی را حفظ کنند؛ پس از ورود موفق دوم مدیر، درخواست با نشست قبلی رد شود. رفتار مصوب نشست سوم مشتری نیز آزمون شود.
 
 ### Outbox/Job
-READY → LEASED → PROCESSING → SUCCEEDED. خطای موقت با عدم پذیرش قطعی: RETRY_WAIT → READY؛ پذیرش مبهم: UNKNOWN_ACCEPTANCE؛ خطای دائمی: DEAD_LETTER. از دست رفتن Redis با بازپخش فقط کارهای مجاز به اجرای مجدد از PostgreSQL جبران می‌شود؛ UNKNOWN_ACCEPTANCE و وضعیت‌های قطعی مجدداً برای ارسال enqueue نشوند. پیشنهاد اجرایی برای اثبات CR-011/DEC-058 در S00: پیش از هر I/O خارجی، قصد ارسال و شماره attempt به‌صورت پایدار ثبت شود؛ اگر lease پس از این مرز بدون نتیجه منقضی شد، تا اثبات عدم پذیرش، فقط تطبیق/استعلام مجاز است. این پیشنهاد باید در بازبینی مستقل و تست crash/lease بررسی شود.
+READY → LEASED → PROCESSING → SUCCEEDED. خطای موقت با عدم پذیرش قطعی: RETRY_WAIT → READY؛ پذیرش مبهم: UNKNOWN_ACCEPTANCE؛ خطای دائمی: DEAD_LETTER. از دست رفتن Redis با بازپخش فقط کارهای مجاز به اجرای مجدد از PostgreSQL جبران می‌شود؛ UNKNOWN_ACCEPTANCE و وضعیت‌های قطعی مجدداً برای ارسال enqueue نشوند.
+ثبت و commit پایدار آغاز تلاش پیش از تماس خارجی، کنترل مالک و نسل و اعتبار lease در آغاز و ثبت نتیجه الزامی است. پس از این مرز، فقدان پاسخ قطعی در قطع ارتباط، توقف یا انقضا فقط به استعلام و سپس بررسی دستی طبق CR-011 منجر شود. ارسال و عودت خودکار در ابهام ممنوع است. [قیود و آزمون‌های الزامی ADR-0002](../adr/ADR-0002-outbox-workers.md) شامل توقف دو سوی مرز، رقابت، قطع ارتباط، حذف Redis و lease منقضی است؛ OPEN-001 باز است.
 
 ### Wallet و کمپین
 Ledger قطعی append-only است؛ reservation از debit قطعی جداست. state machine کمپین از مستندات رسمی 05/04/14 استفاده کند؛ approval، SLA، execution، acceptance، delivery و finance محورهای مستقل‌اند.
 
 ## ۴. تراکنش مالی و Outbox
-در عملیات مالی: DB transaction → lock wallet row → validate/idempotency → insert ledger → update balance projection/reservation → insert OutboxEvent در همان transaction → commit. هر شکست، کل transaction را rollback می‌کند. درخواست تکراری با همان idempotency key اثر مالی دوم ندارد.
+در تراکنش PostgreSQL پس از احراز مجوز، یکتایی کلید در محدوده tenant، آغازگر مجاز و نوع عملیات کنترل شود. محتوای نرمال‌شده یکسان نتیجه قبلی را می‌گیرد؛ اختلاف محتوا رد شود. برای عملیات تازه: قفل ردیف کیف پول → اعتبارسنجی → درج ledger → تغییر projection/reservation → درج OutboxEvent و ذخیره نتیجه کلید → commit. هر شکست کل تراکنش را rollback می‌کند. پرداخت تأییدشده حتی با چند کلید حداکثر یک اثر قطعی دارد. [قرارداد و آزمون‌های رقابت ADR-0003](../adr/ADR-0003-finance-audit-storage.md) الزامی است؛ OPEN-012 باز است.
 ارسال بیرونی پس از commit و توسط worker است. timeout مبهم به معنی عدم پذیرش نیست و نباید retry کور ایجاد کند. تست رقابت با PostgreSQL واقعی و چند connection الزامی است.
 
 ## ۵. امنیت S01
