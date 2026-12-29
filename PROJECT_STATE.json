@@ -352,7 +352,8 @@
       "id": "S00-T01",
       "title": "ثبت مصوبات",
       "status": "Review",
-      "depends_on": [
+      "depends_on": [],
+      "acceptance_depends_on": [
         "S00-T03"
       ],
       "evidence": {
