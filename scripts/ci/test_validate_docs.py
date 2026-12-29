@@ -360,6 +360,18 @@ class RepositoryRegressionTests(unittest.TestCase):
             percent=round(100 * accepted / len(rows), 2),
         )
 
+    def reset_group_a_review(self, state):
+        """Construct the pre-acceptance scenario in the temporary copy only."""
+        for task in state["s00_tasks"]:
+            if task["id"] in {"S00-T01", "S00-T02", "S00-T03"}:
+                self.set_task_status(state, task["id"], "Review")
+                task["evidence"] = {"commit": SHA}
+        rows = state["s00_tasks"]
+        accepted = sum(t["status"] == "Accepted" for t in rows)
+        state["progress"].update(accepted=accepted, total=len(rows),
+                                 percent=round(100 * accepted / len(rows), 2))
+        self.save_state(state)
+
     def replace_register_row(self, prefix, replacement):
         lines = self.read(REGISTER).splitlines()
         for index, line in enumerate(lines):
@@ -507,6 +519,7 @@ class RepositoryRegressionTests(unittest.TestCase):
 
     def test_start_t04_without_permission_and_todo_prerequisite(self):
         state = self.load_state()
+        self.reset_group_a_review(state)
         self.set_task_status(state, "S00-T01", "Todo")
         self.set_task_status(state, "S00-T02", "Todo")
         self.set_task_status(state, "S00-T04", "Doing")
@@ -518,6 +531,7 @@ class RepositoryRegressionTests(unittest.TestCase):
 
     def test_start_t03_with_t02_todo(self):
         state = self.load_state()
+        self.reset_group_a_review(state)
         self.set_task_status(state, "S00-T02", "Todo")
         self.save_state(state)
         errors = self.validate()
@@ -526,6 +540,7 @@ class RepositoryRegressionTests(unittest.TestCase):
 
     def test_start_t03_with_t02_doing(self):
         state = self.load_state()
+        self.reset_group_a_review(state)
         self.set_task_status(state, "S00-T02", "Doing")
         self.save_state(state)
         errors = self.validate()
@@ -534,6 +549,7 @@ class RepositoryRegressionTests(unittest.TestCase):
 
     def test_start_t03_with_t02_review_same_category_valid_evidence(self):
         state = self.load_state()
+        self.reset_group_a_review(state)
         t02 = next(t for t in state["s00_tasks"] if t["id"] == "S00-T02")
         t03 = next(t for t in state["s00_tasks"] if t["id"] == "S00-T03")
         self.assertEqual(t02["status"], "Review")
@@ -547,6 +563,7 @@ class RepositoryRegressionTests(unittest.TestCase):
         baseline["s00_tasks"]["dependencies"]["S00-T03"]["depends_on"] = ["S00-T04"]
         self.save_baseline(baseline)
         state = self.load_state()
+        self.reset_group_a_review(state)
         self.set_task_dep(state, "S00-T03", "depends_on", ["S00-T04"])
         t04 = next(t for t in state["s00_tasks"] if t["id"] == "S00-T04")
         t04["status"] = "Review"
@@ -559,6 +576,7 @@ class RepositoryRegressionTests(unittest.TestCase):
 
     def test_start_with_review_prerequisite_without_execution_evidence(self):
         state = self.load_state()
+        self.reset_group_a_review(state)
         t02 = next(t for t in state["s00_tasks"] if t["id"] == "S00-T02")
         t02.pop("evidence", None)
         self.save_state(state)
@@ -577,12 +595,14 @@ class RepositoryRegressionTests(unittest.TestCase):
 
     def test_group_acceptance_valid(self):
         state = self.load_state()
+        self.reset_group_a_review(state)
         self.accept_group(state, ["S00-T01", "S00-T02", "S00-T03"])
         self.save_state(state)
         self.assertEqual(self.validate(), [])
 
     def test_group_acceptance_invalid(self):
         state = self.load_state()
+        self.reset_group_a_review(state)
         self.accept_group(state, ["S00-T01", "S00-T02"])
         self.save_state(state)
         errors = self.validate()
@@ -593,6 +613,7 @@ class RepositoryRegressionTests(unittest.TestCase):
 
     def test_accept_s00_with_zero_tasks(self):
         state = self.load_state()
+        self.reset_group_a_review(state)
         s00 = next(s for s in state["slices"] if s["id"] == "S00")
         s00["status"] = "Accepted"
         s00["evidence"] = self.evidence()
