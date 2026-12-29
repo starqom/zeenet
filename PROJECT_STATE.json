@@ -28,10 +28,10 @@
       "url": "https://github.com/starqom/zeenet/pull/1",
       "state": "open",
       "merged": false,
-      "ci_runs": 1,
+      "ci_runs": 2,
       "independent_review": null,
-      "head_sha_before_state_checkpoint": "634af9efc8a7af19f0e0bbc874fc9089da3aed23",
-      "mergeable_rest_api": "blocked (protection enabled; exact outstanding requirements not readable)"
+      "head_sha_before_state_checkpoint": "43a2eeab027065af8f0dae216d77bcf66a3899e5",
+      "mergeable_rest_api": "blocked"
     }
   ],
   "decision_register": {
@@ -66,19 +66,19 @@
     }
   },
   "review": {
-    "independent_reviewer": "GitHub Copilot code review can be requested in the PR UI if enabled for the account; current connector did not submit a Copilot review",
+    "independent_reviewer": "not confirmed; documented Copilot reviewer request attempted",
     "pr_reviews_submitted": 0,
     "requested_reviewers": [],
-    "note": "No review is submitted yet. In GitHub UI open PR #1 → Reviewers → Copilot → Request (if available). Copilot's default review is Comment, not an approval."
+    "note": "Attempted REST request using copilot-pull-request-reviewer[bot]; follow-up PR response had no requested reviewers and no submitted reviews. Self-check A-REV-001/002 not independent."
   },
   "blockers": [
     {
       "id": "ARCH-002",
-      "reason": "main protection verified; detailed settings unavailable (403). Negative docs CI ran and detected intentional invalid JSON; corrected CI and required status check pending."
+      "reason": "main protection verified; detailed settings unavailable (403). Docs CI negative and corrected success verified. Owner must make docs-ci required and confirm three protection options."
     },
     {
       "id": "ARCH-003",
-      "reason": "Independent review required by DEC-069; no submitted review observed yet."
+      "reason": "Independent review required by DEC-069. Copilot review request via documented bot username attempted; no registered reviewer or submitted review observed. Owner must request from UI if entitled, or arrange separate qualified reviewer."
     },
     {
       "id": "OPEN-018",
@@ -393,8 +393,8 @@
         "S00-T02"
       ],
       "evidence": {
-        "commit": null,
-        "test_run": null,
+        "commit": "43a2eeab027065af8f0dae216d77bcf66a3899e5",
+        "test_run": "https://github.com/starqom/zeenet/actions/runs/52530720705",
         "screenshots": [],
         "independent_review": null,
         "owner_acceptance": null,
@@ -412,9 +412,20 @@
           "expected_error": "intentional-failure.json invalid JSON at line 1 column 26",
           "regression_tests_passed": 13,
           "secret_scan": "self-test detected synthetic token; history and snapshot no findings"
+        },
+        "positive_ci": {
+          "commit": "43a2eeab027065af8f0dae216d77bcf66a3899e5",
+          "run_id": 52530720705,
+          "conclusion": "success",
+          "regression_tests_passed": 13,
+          "tracked_files": 333,
+          "markdown_files": 323,
+          "valid_json_files": 1,
+          "validation_errors": 0,
+          "secret_scan": "self-test detected synthetic token; history and snapshot no findings"
         }
       },
-      "blocked_reason": "Corrected CI run, required status check and independent review remain outstanding."
+      "blocked_reason": "Required docs-ci status check not enabled; independent review and final merge approval outstanding."
     },
     {
       "id": "S00-T04",
@@ -677,7 +688,7 @@
     "build": null,
     "note": "No executable product project exists; record commands after S00-T04 and S00-T12 are implemented and run."
   },
-  "next_step": "Verify corrected Docs CI on PR head; owner makes docs-ci required; independent review and report findings; await explicit owner merge approval. Do not start S00-T04.",
+  "next_step": "Verify final checkpoint CI; owner enables required docs-ci and confirms PR required/no force push/admin enforcement; independent review; report material findings; await explicit owner merge approval. No T04.",
   "tools": {
     "graphify": "not found in current environment",
     "unslop": "not found in current environment",
@@ -686,7 +697,7 @@
   },
   "evidence": {
     "repository_inventory": "321 blobs on observed main; no product source",
-    "baseline_tests": "Docs CI negative run verified; no runnable product exists.",
+    "baseline_tests": "Docs CI negative and corrected positive runs verified. No runnable product.",
     "ui_screenshots": [],
     "token_usage": null,
     "cost": null,
@@ -701,7 +712,7 @@
       "docs/adr/ADR-0003-finance-audit-storage.md",
       "docs/architecture/S00-S01-Architecture-Contract.md"
     ],
-    "branch_head_before_state_checkpoint": "634af9efc8a7af19f0e0bbc874fc9089da3aed23"
+    "branch_head_before_state_checkpoint": "43a2eeab027065af8f0dae216d77bcf66a3899e5"
   },
   "execution_scope": {
     "authorized_slice": "S00",
