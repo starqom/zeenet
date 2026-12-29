@@ -4,7 +4,7 @@
 
 | شناسه | وظیفه | وابستگی | معیار پذیرش و شواهد | وضعیت |
 |---|---|---|---|---|
-| S00-T01 | ثبت مصوبات | T03 برای پذیرش | DEC-043..071 و شناسه یکتا؛ PR، CI، بازبینی مستقل، تأیید مالک و merge | Accepted — پذیرش مالک؛ ادغام در انتظار |
+| S00-T01 | ثبت مصوبات | T03 برای پذیرش | DEC-043..071 و شناسه یکتا؛ PR، CI، بازبینی مستقل، تأیید مالک و merge | Accepted — پذیرش مالک؛ PR #1 ادغام شد |
 | S00-T02 | قرارداد معماری و ADRهای S00/S01 | — | مرز ماژول، مدل داده مفهومی، state machineهای OTP/Job/Session، تراکنش مالی، Outbox، امنیت S01 و گزینه‌های ردشده؛ بازبینی مستقل و تأیید مالک | Accepted — PASS مستقل و تأیید مالک |
 | S00-T03 | حفاظت main و CI اولیه مستندات | T02 | الزام PR و docs-ci، منع force/direct push و bypass؛ کنترل شناسه، وابستگی، وضعیت، پذیرش و شواهد؛ بازبینی مستقل طبق DEC-070 | Accepted — PASS مستقل و CI موفق |
 | S00-T04 | محیط تکرارپذیر | T01,T02 | Linux + Docker Compose، Nginx، نسخه‌های دقیق، lockfile، README/.env.example؛ محل ایران فقط پس از تأیید کتبی provider | Todo |
@@ -20,13 +20,13 @@
 | S00-T14 | دفترکل مالی BIGINT | T12 | BIGINT ریال، ledger append-only، قفل ردیف، idempotency، projection اتمیک و rollback؛ تست همزمانی واقعی PostgreSQL؛ OPEN-012 حل نشود | Todo |
 | S00-T15 | PostgreSQL مستقل ممیزی | T12,T14 | سرور جدا، runtime فقط INSERT، شواهد عدم UPDATE/DELETE، correlation و redaction؛ OPEN-018/019 باز | Todo |
 | S00-T16 | CI، امنیت و پایش | T03,T04,T07,T12 | GitHub Actions lint/type/test/build/secret/dependency scan؛ Pest/Vitest/Playwright؛ Sentry، Prometheus/Grafana؛ gate واقعی | Todo |
-| S00-T17 | Preview و بازبینی مستقل | T06,T08,T09,T10,T11,T13,T14,T15,T16 | داده مصنوعی، تصاویر desktop/mobile روشن/تیره، بازبینی کد/ظاهر مستقل، unslop در صورت نصب، گزارش ناظر و هزینه/توکن واقعی | Blocked — بازبین مستقل مشخص نیست |
+| S00-T17 | Preview و بازبینی مستقل | T06,T08,T09,T10,T11,T13,T14,T15,T16 | داده مصنوعی، تصاویر desktop/mobile روشن/تیره، بازبینی کد/ظاهر مستقل، unslop در صورت نصب، گزارش ناظر و هزینه/توکن واقعی | Blocked — وابستگی‌های اجرایی T06 و T08 تا T16 تکمیل نشده و شواهد بازبینی مستقل T17 هنوز موجود نیست؛ ثبت OpenCode به‌عنوان بازبین مستقل به‌معنای تکمیل بازبینی T17 نیست |
 | S00-T18 | پذیرش S00 و تداوم کار | T17 | CI موفق، بازبینی مستقل، تأیید مالک، merge از PR، state و گراف به‌روز، راه‌اندازی README؛ سپس S01 | Todo |
 
 ## موانع و قیود فعلی
 - طبق DEC-068 مخزن عمومی می‌ماند. بررسی API حفاظت main در ۲۰۲۶-۱۲-۲۹: PR الزامی، docs-ci برای everyone با strict فعال، enforce_admins و حل گفتگوها فعال، force push و حذف غیرفعال، صفر Approval الزامی و بدون ruleset مکمل. منع bypass و تأیید صریح مالک برقرار است. تنظیمات تغییر نکرد.
-- طبق DEC-070 گزارش Codex یا OpenCode در نشست مستقل از سازنده روی PR با SHA کامل Head لازم است. Approval حساب دوم و Copilot الزامی نیستند. گزارش‌های FAIL تاریخی محفوظ‌اند؛ PASS مستقل روی `f23d7e86800b9f1e54d61bd0a0b44e8f6b93bd4e` ثبت شد. بازبینی تغییرات ثبت پذیرش و CI نسخه جدید پیش از ادغام الزامی است.
-- [قرمز اولیه](https://github.com/starqom/zeenet/actions/runs/52530214217) و [سبز اولیه](https://github.com/starqom/zeenet/actions/runs/52530720705) مربوط به ۱۳ آزمون پایه‌اند. در اصلاحات ZN-REV-005 تا 007، اجرای محلی ۲۴ تست در `269769c` قرمز و در `e0c795d` سبز شد. در اصلاحات نهایی ZN-REV-005/006/007/009/010/011/012، ۵۴ آزمون در `5adf97b` با ۲۱ شکست قرمز و در `56e6d0d` سبز شد. نتیجه CI آخرین Head در PR ثبت شود.
+- طبق DEC-070 گزارش Codex یا OpenCode در نشست مستقل از سازنده روی PR با SHA کامل Head لازم است. Approval حساب دوم و Copilot الزامی نیستند. گزارش‌های FAIL تاریخی محفوظ‌اند؛ PASS مستقل روی `f23d7e86800b9f1e54d61bd0a0b44e8f6b93bd4e` و [PASS نهایی پیش از ادغام](https://github.com/starqom/zeenet/pull/1#issuecomment-8198974808) روی `373da8fa170c6dfbce78725e0225f22ac3e7a5e4` ثبت شد.
+- [قرمز اولیه](https://github.com/starqom/zeenet/actions/runs/52530214217) و [سبز اولیه](https://github.com/starqom/zeenet/actions/runs/52530720705) مربوط به ۱۳ آزمون پایه‌اند. در اصلاحات ZN-REV-005 تا 007، اجرای محلی ۲۴ تست در `269769c` قرمز و در `e0c795d` سبز شد. در اصلاحات نهایی ZN-REV-005/006/007/009/010/011/012، ۵۴ آزمون در `5adf97b` با ۲۱ شکست قرمز و در `56e6d0d` سبز شد. [CI نهایی PR #1](https://github.com/starqom/zeenet/actions/runs/52606917898) روی `373da8fa170c6dfbce78725e0225f22ac3e7a5e4` و [CI پس از ادغام](https://github.com/starqom/zeenet/actions/runs/52608427088) روی `6bfd72119816d1350365bbce81f91fb5f4b8a8a1` موفق بودند.
 - وابستگی بدون پسوند برای اجرا و پذیرش است؛ پسوند «برای پذیرش» فقط شرط پذیرش است. هر دو در گراف بررسی می‌شوند. پذیرش گروهی در یک نسخه از state با شواهد هر وظیفه ممکن است. طبق DEC-071 شروع وظیفه فقط با مجوز مالک و پیش‌نیاز اجرایی Accepted یا Review در همان دسته مصوب با شواهد تکمیل اجرا مجاز است؛ Todo و Doing پیش‌نیاز مجاز نیستند و وابستگی پذیرش مانع شروع نیست.
 - طبق DEC-071 مبنای سبک نسخه‌دار `scripts/ci/approved_baseline.json` (نسخه ۱٫۰، دفتر ۱٫۷) شامل ۱۴۶ شناسه مصوبه، ۲۱ برش، ۱۸ وظیفه S00، تفکیک وابستگی اجرا/پذیرش و مجوز فعلی فقط T01 تا T03 در دسته الف است. CI این مبنا را هرگز بازنویسی نمی‌کند؛ تغییر مبنا نیازمند تأیید صریح مالک و بازبینی مستقل است. اعتبارسنج فقط سازگاری ساختاری را می‌سنجد و اصالت تأیید مالک، بازبین، commit یا test_run را اثبات نمی‌کند.
 - برای Accepted، در evidence هر وظیفه commit کامل نسخه بررسی‌شده، پیوند test_run موفق، owner_acceptance برابر true پس از تأیید صریح و independent_review با reviewer، result برابر PASS، sha همان commit و url گزارش PR ثبت شود. برای UI تصاویر نیز لازم‌اند. اعتبار واقعی شواهد در بازبینی بررسی شود.
@@ -39,4 +39,6 @@
 ## پذیرش دسته الف — 2026-12-29
 - مالک صریحاً T01 تا T03 را پذیرفت؛ پیشرفت ۳ از ۱۸ (۱۶٫۷٪).
 - [گزارش PASS مستقل](https://github.com/starqom/zeenet/pull/1#issuecomment-8198001565) و [CI موفق](https://github.com/starqom/zeenet/actions/runs/52597533253) روی `f23d7e86800b9f1e54d61bd0a0b44e8f6b93bd4e`.
-- این ثبت پذیرش مجوز merge یا شروع T04 نیست. ادغام پس از CI و بازبینی مستقل Head جدید و مجوز صریح مالک.
+- [PASS نهایی پیش از ادغام](https://github.com/starqom/zeenet/pull/1#issuecomment-8198974808) روی Head نهایی `373da8fa170c6dfbce78725e0225f22ac3e7a5e4` و [CI نهایی PR #1](https://github.com/starqom/zeenet/actions/runs/52606917898) موفق بودند.
+- PR #1 در `2026-12-29T20:35:12Z` (به وقت ایران `2026-12-30 00:05:12 +03:30`) با merge commit `6bfd72119816d1350365bbce81f91fb5f4b8a8a1` ادغام شد؛ [CI پس از ادغام](https://github.com/starqom/zeenet/actions/runs/52608427088) موفق بود.
+- ادغام PR #1 مجوز شروع T04 تا T06 یا وظایف بعدی نیست؛ شروع مرحله بعد در انتظار مجوز صریح مالک است. پیشرفت همان ۳ از ۱۸ است.
