@@ -1,0 +1,73 @@
+{
+  "services": {
+    "php": {
+      "from_lines": [
+        "FROM composer:2.11.4@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS composer",
+        "FROM php:8.4.29-fpm-alpine3.25@sha256:d17ceb771c11fd5d5afa8c5a520224a0dc21fa9ed86800e5d7d0b5dd53305a8f AS runtime"
+      ]
+    },
+    "nginx": {
+      "image": "nginx:1.30.9-alpine3.24@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce"
+    },
+    "postgres": {
+      "image": "postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325"
+    },
+    "redis": {
+      "image": "redis:8.8.6-alpine3.23@sha256:4b830f6ad71812b89ad3b7763b41db50258020b466deed3be33cfd60b40a0180"
+    },
+    "node": {
+      "image": "node:26.15.1-alpine3.25@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33"
+    }
+  },
+  "tools": {
+    "php": {
+      "version": "8.4.29",
+      "platform": "linux/amd64",
+      "observed_at": "2026-12-30T00:12:10Z",
+      "provenance": "Official Docker Hub tag php:8.4.29-fpm-alpine3.25; OCI index digest verified via registry-1.docker.io Docker-Content-Digest; image config Env PHP_VERSION=8.4.29; layer /etc/alpine-release=3.25.1. Index also lists linux/arm64; metadata inspected for linux/amd64."
+    },
+    "composer": {
+      "version": "2.11.4",
+      "platform": "linux/amd64",
+      "observed_at": "2026-12-30T00:12:10Z",
+      "provenance": "Official Docker Hub tag composer:2.11.4; OCI index digest verified via registry-1.docker.io Docker-Content-Digest; image config Env COMPOSER_VERSION=2.11.4; /usr/bin/composer present in image layers. Index also lists linux/arm64; metadata inspected for linux/amd64."
+    },
+    "nginx": {
+      "version": "1.30.9",
+      "platform": "linux/amd64",
+      "observed_at": "2026-12-30T00:12:10Z",
+      "provenance": "Official Docker Hub tag nginx:1.30.9-alpine3.24; OCI index digest verified via registry-1.docker.io Docker-Content-Digest; image config Env NGINX_VERSION=1.30.9. Index also lists linux/arm64; metadata inspected for linux/amd64."
+    },
+    "postgres": {
+      "version": "17.12",
+      "platform": "linux/amd64",
+      "observed_at": "2026-12-30T00:12:10Z",
+      "provenance": "Official Docker Hub tag postgres:17.12-alpine3.25; OCI index digest verified via registry-1.docker.io Docker-Content-Digest; image config Env PG_VERSION=17.12. Index also lists linux/arm64; metadata inspected for linux/amd64."
+    },
+    "redis": {
+      "version": "8.8.6",
+      "platform": "linux/amd64",
+      "observed_at": "2026-12-30T00:12:10Z",
+      "provenance": "Official Docker Hub tag redis:8.8.6-alpine3.23; OCI index digest verified via registry-1.docker.io Docker-Content-Digest; image config Env REDIS_VERSION=8.8.6. Index also lists linux/arm64; metadata inspected for linux/amd64."
+    },
+    "node": {
+      "version": "26.15.1",
+      "platform": "linux/amd64",
+      "observed_at": "2026-12-30T00:12:10Z",
+      "provenance": "Official Docker Hub tag node:26.15.1-alpine3.25; OCI index digest verified via registry-1.docker.io Docker-Content-Digest; image config Env NODE_VERSION=26.15.1; layer /etc/alpine-release=3.25.1. Index also lists linux/arm64; metadata inspected for linux/amd64."
+    },
+    "npm": {
+      "version": "11.21.3",
+      "platform": "linux/amd64",
+      "observed_at": "2026-12-30T00:12:10Z",
+      "provenance": "Bundled in official node:26.15.1-alpine3.25 image; read from /usr/local/lib/node_modules/npm/package.json in image layer metadata without starting a container."
+    },
+    "alpine_packages": {
+      "libpq": "19.0-r1",
+      "libpq-dev": "19.0-r1",
+      "platform": "linux/amd64",
+      "observed_at": "2026-12-30T00:12:10Z",
+      "provenance": "Alpine v3.25 main repository index https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/APKINDEX.tar.gz; pinned explicitly in infra/dev/php/Dockerfile."
+    }
+  }
+}

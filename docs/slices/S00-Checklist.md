@@ -7,7 +7,7 @@
 | S00-T01 | ثبت مصوبات | T03 برای پذیرش | DEC-043..071 و شناسه یکتا؛ PR، CI، بازبینی مستقل، تأیید مالک و merge | Accepted — پذیرش مالک؛ PR #1 ادغام شد |
 | S00-T02 | قرارداد معماری و ADRهای S00/S01 | — | مرز ماژول، مدل داده مفهومی، state machineهای OTP/Job/Session، تراکنش مالی، Outbox، امنیت S01 و گزینه‌های ردشده؛ بازبینی مستقل و تأیید مالک | Accepted — PASS مستقل و تأیید مالک |
 | S00-T03 | حفاظت main و CI اولیه مستندات | T02 | الزام PR و docs-ci، منع force/direct push و bypass؛ کنترل شناسه، وابستگی، وضعیت، پذیرش و شواهد؛ بازبینی مستقل طبق DEC-070 | Accepted — PASS مستقل و CI موفق |
-| S00-T04 | محیط تکرارپذیر | T01,T02 | Linux + Docker Compose، Nginx، نسخه‌های دقیق، lockfile، README/.env.example؛ محل ایران فقط پس از تأیید کتبی provider | Todo |
+| S00-T04 | محیط تکرارپذیر | T01,T02 | Linux + Docker Compose، Nginx، نسخه‌های دقیق، lockfile، README/.env.example؛ محل ایران فقط پس از تأیید کتبی provider | Review — شواهد اجرای واقعی و بازبینی در PR؛ پذیرش مالک هنوز صادر نشده |
 | S00-T05 | AGENTS، CLAUDE، state و گزارش HTML | T01,T02 | AGENTS کوتاه، CLAUDE فقط ارجاع، PROJECT_STATE معتبر، محاسبه Accepted/total و گزارش HTML چاپ‌پذیر؛ state بدون داده محرمانه | Todo — پیش‌نویس‌های کمکی پیشرفت رسمی نیستند |
 | S00-T06 | Graphify، unslop و enforcer | T02,T04 | نسخه/منبع/مجوز، گراف اولیه و به‌روزرسانی، exclude اسرار، بررسی روابط در کد، اسکیل اختصاصی در صورت نبود | Todo |
 | S00-T07 | ورود سورس ثابت shadcn-admin | T02,T04 | commit 6cef976363b88a997c375f40c2a029d8a8006bba، حفظ MIT و upstream metadata؛ build/lint/test واقعی | Todo |
@@ -47,3 +47,7 @@
 - PR #2 با PASS مستقل [OpenCode](https://github.com/starqom/zeenet/pull/2#issuecomment-8200890468) و [CI موفق](https://github.com/starqom/zeenet/actions/runs/52619751125) به `86c198d2f6614c7c0f9d7e1abb17955e7ce7da29` ادغام شد؛ [CI بعد از ادغام](https://github.com/starqom/zeenet/actions/runs/52623619647) موفق است.
 - طبق DEC-072 برنامه دسته ب T04 تا T06 است؛ فقط T04 پس از بازبینی و ادغام مبنای ۱٫۱ با تأیید مالک مجاز به اجراست. T05/T06 تا مجوز جداگانه Todo هستند. همه ۱۸ وظیفه و پذیرش‌های قبلی بدون تغییر باقی‌اند.
 - مبنای ۱٫۰ و شمار ۱۴۶ شناسه در بخش پیشین تاریخی است؛ مبنای پیشنهادی ۱٫۱ شامل ۱۴۷ شناسه و همان ۲۱ برش و ۱۸ وظیفه است. پذیرش‌های تاریخی به‌طور کامل پین شده‌اند.
+
+## اجرای T04 پس از ادغام مجوز دسته ب
+- PR #3 در `ee1bd86cfc12b2c0c590e9a27f0706af31910380` ادغام شد؛ گزارش بازبینی مستقل: https://github.com/starqom/zeenet/pull/3#issuecomment-8202494754؛ CI پیش و پس از ادغام: https://github.com/starqom/zeenet/actions/runs/52626165023/job/162852712235 و https://github.com/starqom/zeenet/actions/runs/52641383002/job/162903782006.
+- فقط T04 در وضعیت Review نامزد پذیرش است؛ شواهد و تأیید مالک پس از بازبینی Head نهایی ثبت می‌شوند. T05/T06 همچنان Todo و فاقد مجوز اجرا هستند.
