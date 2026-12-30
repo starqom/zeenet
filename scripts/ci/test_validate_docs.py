@@ -379,6 +379,15 @@ class RepositoryRegressionTests(unittest.TestCase):
             if task["id"] in {"S00-T01", "S00-T02", "S00-T03"}:
                 self.set_task_status(state, task["id"], "Review")
                 task["evidence"] = {"commit": SHA}
+            elif task["id"] == "S00-T04":
+                self.set_task_status(state, task["id"], "Todo")
+                task["evidence"] = {
+                    "commit": None,
+                    "test_run": None,
+                    "screenshots": [],
+                    "independent_review": None,
+                    "owner_acceptance": None,
+                }
         rows = state["s00_tasks"]
         accepted = sum(t["status"] == "Accepted" for t in rows)
         state["progress"].update(accepted=accepted, total=len(rows),
