@@ -1,0 +1,4 @@
+# Local environment: only the placeholder template is tracked.
+.env
+.env.*
+!.env.example
