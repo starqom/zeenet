@@ -32,7 +32,33 @@ REPORT_PATH = ROOT / "docs" / "status-report.html"
 SKILLS_DIR = ROOT / ".opencode" / "skills"
 ATTRIBUTION_PATH = SKILLS_DIR / "ATTRIBUTION.md"
 MANIFEST_PATH = SKILLS_DIR / "MANIFEST.json"
-UPSTREAM_ROOT = Path(r"E:\project\zeenet-runner\work\t05-upstream-5f0a59a4")
+# SHA-256 (LF-normalized) of every upstream file referenced by MANIFEST.json,
+# pinned from the fixed read-only snapshot of
+# https://github.com/google-labs-code/stitch-skills
+# @ 5f0a59a4b58fd4e1eac60b95447bfb8005412902
+# (controller-provided checkout at
+# E:\project\zeenet-runner\work\t05-upstream-5f0a59a4, verified once locally).
+# CI and reviewer checkouts have no upstream tree, so the tests compare the
+# manifest against these pinned constants instead of reading that path.
+UPSTREAM_SHA256 = {
+    "LICENSE": "b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42",
+    "plugins/stitch-build/skills/react-components/SKILL.md": "40f321c73f9604a449d696f4d8893939d260eb83f9f405d1893a432f279f844c",
+    "plugins/stitch-build/skills/react-components/examples/gold-standard-card.tsx": "c7b168b1ad6e81dbdb06a5a1cc9e4598f14c97abfbb0d15cfe36b3f4152ac4b2",
+    "plugins/stitch-build/skills/react-components/resources/architecture-checklist.md": "55c3407f307d557d3bd35eb3d653a18c6b2977f38efc71f6c33192ce37159c32",
+    "plugins/stitch-build/skills/react-components/resources/component-template.tsx": "9d6edbca16724ebe83084ea8bb4ef0c03cace3c1773ee1b693412ac4efc30579",
+    "plugins/stitch-build/skills/react-components/resources/stitch-api-reference.md": "b4651ff5ea8be22ebe79ebba213c87fc119cf9a0d397bbe4295240226325340b",
+    "plugins/stitch-build/skills/shadcn-ui/SKILL.md": "847e0801f0b1c1e537b07185efb4ab38ea2c4c9cbc0c1f91818796b11f394f80",
+    "plugins/stitch-design/skills/generate-design/SKILL.md": "caabe2724b9e1b3187e1482b5982e4f46724017c8ebe90855f0fceeae6e011b0",
+    "plugins/stitch-design/skills/generate-design/examples/enhanced-prompt.md": "8ca345151e70d6067bd460fc63fcbd455d60cc87f066e7c70160e3f277f857f5",
+    "plugins/stitch-design/skills/generate-design/references/design-mappings.md": "add62a31b8507d7ce22f345f0104725962f0c62a484d4ff975821cefb28ad10b",
+    "plugins/stitch-design/skills/generate-design/references/prompt-keywords.md": "8ca5c0cf251a6801d0bdccf5cf59271be172f7c2fd83b298c54d9b3ceb498fdf",
+    "plugins/stitch-design/skills/manage-design-system/SKILL.md": "aa062c0f36079fc845ebf0ca651c13f7fdc601172064c4d8d02947f033785eb7",
+    "plugins/stitch-design/skills/manage-design-system/examples/metadata.json": "4d93c7d897caa26a3b0f26e7b0312017555b2d8beb997c4edd1a3f6e478e8c90",
+    "plugins/stitch-design/skills/manage-design-system/reference/tool-schema.md": "5bb94ed3b5e6c8bcb13dc54425a41712b2f408b5e0e25390ec169ea331c70be7",
+    "plugins/stitch-utilities/skills/design-md/SKILL.md": "e152f827e350308f8fe3288229b4bdb059c1fb3079aca20b3d92e0d94c589a62",
+    "plugins/stitch-utilities/skills/enhance-prompt/SKILL.md": "ccb200c798072438b642b1fa6a5c515563159e2fab3d56e813d76d8afa9a7ce6",
+    "plugins/stitch-utilities/skills/enhance-prompt/references/KEYWORDS.md": "b837324b0a51bed4521f2b55c860a4dd729a45e597fe569bc576dba95dd3bbb8",
+}
 
 SKILL_NAMES = (
     "design-md",
@@ -469,9 +495,13 @@ class SkillPayloadTests(unittest.TestCase):
             self.assertIn("ZeeNet compatibility", self.texts[f"{name}/SKILL.md"], name)
 
     def test_license_is_apache_verbatim(self):
+        # Installed LICENSE must be byte-identical (LF-normalized) to the
+        # upstream Apache-2.0 LICENSE pinned for the fixed snapshot.
         installed = lf_bytes(SKILLS_DIR / "LICENSE")
-        upstream = lf_bytes(UPSTREAM_ROOT / "LICENSE")
-        self.assertEqual(installed, upstream)
+        self.assertEqual(
+            hashlib.sha256(installed).hexdigest(),
+            UPSTREAM_SHA256["LICENSE"],
+        )
         self.assertTrue(installed.decode("utf-8").lstrip().startswith("Apache License"))
 
     def test_no_trailing_whitespace_or_lone_cr(self):
@@ -524,16 +554,20 @@ class SkillManifestTests(unittest.TestCase):
             self.assertEqual(item["sha256"], sha256_lf(path), path)
 
     def test_unchanged_files_match_upstream_hashes(self):
+        # For files copied unchanged, the manifest's recorded upstream hash
+        # must equal the pinned hash of the fixed upstream snapshot, and the
+        # installed content must equal both.
+        checked = 0
         for entry in self.manifest["skills"]:
             for item in entry["files"]:
                 if item["adapted"]:
                     continue
-                upstream = UPSTREAM_ROOT / item["upstream_path"]
-                self.assertTrue(upstream.is_file(), upstream)
-                self.assertEqual(
-                    item["upstream_sha256"], sha256_lf(upstream), item["upstream_path"]
-                )
-                self.assertEqual(item["sha256"], item["upstream_sha256"], item["path"])
+                checked += 1
+                pinned = UPSTREAM_SHA256.get(item["upstream_path"])
+                self.assertIsNotNone(pinned, item["upstream_path"])
+                self.assertEqual(item["upstream_sha256"], pinned, item["upstream_path"])
+                self.assertEqual(item["sha256"], pinned, item["path"])
+        self.assertGreaterEqual(checked, 5)
 
     def test_adapted_files_differ_from_upstream_and_document_changes(self):
         adapted_count = 0
@@ -543,12 +577,10 @@ class SkillManifestTests(unittest.TestCase):
                     continue
                 adapted_count += 1
                 self.assertTrue(item["changes"], item["path"])
-                upstream = UPSTREAM_ROOT / item["upstream_path"]
-                self.assertTrue(upstream.is_file(), upstream)
-                self.assertEqual(
-                    item["upstream_sha256"], sha256_lf(upstream), item["path"]
-                )
-                self.assertNotEqual(item["sha256"], item["upstream_sha256"], item["path"])
+                pinned = UPSTREAM_SHA256.get(item["upstream_path"])
+                self.assertIsNotNone(pinned, item["upstream_path"])
+                self.assertEqual(item["upstream_sha256"], pinned, item["path"])
+                self.assertNotEqual(item["sha256"], pinned, item["path"])
         self.assertGreaterEqual(adapted_count, 8)
 
     def test_manifest_json_normalized_and_reproducible(self):
