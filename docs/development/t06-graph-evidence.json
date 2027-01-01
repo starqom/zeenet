@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "task": "S00-T06",
+  "status": "candidate evidence for review; no acceptance claimed",
+  "captured_on": "2027-01-01",
+  "repository": "https://github.com/starqom/zeenet",
+  "main_head_at_start": "4857cc7f48830afed37cefd9aacce54d456d3508",
+  "working_branch": "slice/S00-T06-graphify-tooling",
+  "tools": {
+    "graphify": {
+      "package": "graphifyy",
+      "version": "0.9.112",
+      "cli_version": "0.9.112",
+      "cli": "graphify",
+      "installed_via": "uv tool",
+      "source": "https://github.com/Graphify-Labs/graphify",
+      "homepage": "https://graphify.com",
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "LICENSE",
+        "LICENSE-MIT",
+        "NOTICE"
+      ],
+      "available": true,
+      "executed": true,
+      "execution_scope": "code-only local AST extraction, local clustering and update; no LLM extraction or labeling"
+    },
+    "unslop": {
+      "available": false,
+      "executed": false,
+      "version": null,
+      "source": null,
+      "license": null,
+      "status": "not found in current environment; no run, version or license claimed"
+    },
+    "zn-shadcn-admin-enforcer": {
+      "available": false,
+      "executed": false,
+      "version": null,
+      "source": null,
+      "license": null,
+      "dedicated_skill": ".agents/skills/zn-shadcn-admin-enforcer/SKILL.md",
+      "status": "external tool absent; dedicated local project skill created for future authorized UI work"
+    }
+  },
+  "ignore_policy": {
+    "file": ".graphifyignore",
+    "gitignore_output": "graphify-out/",
+    "secret_exclusion_probes": [
+      ".env",
+      ".env.production",
+      "deploy/server.key",
+      "certs/public.pem",
+      "home/.ssh/id_rsa",
+      ".opencode/skills/probe/SKILL.md",
+      "ui/zeenet-v3/probe.js"
+    ],
+    "non_code_roots_excluded": [
+      ".opencode/skills/",
+      "ui/zeenet-v3/",
+      "graphify-out/",
+      "docs/status-report.html",
+      "zeenet-comprehensive-wbs.html"
+    ]
+  },
+  "graphify_runs": {
+    "initial": {
+      "when": "before adding scripts/ci/test_t06_graphify_tools.py",
+      "command": "python scripts/development/graphify_workflow.py initial",
+      "extract_command": "graphify extract . --code-only --force --no-cluster",
+      "cluster_command": "graphify cluster-only . --no-viz --no-label",
+      "nodes": 443,
+      "links": 947,
+      "manifest_files": 11,
+      "communities": 19,
+      "source_files": [
+        ".github/workflows/docs-ci.yml",
+        "compose.yaml",
+        "scripts/ci/scan_secrets.sh",
+        "scripts/ci/test_t05_docs_report.py",
+        "scripts/ci/test_validate_docs.py",
+        "scripts/ci/validate_docs.py",
+        "scripts/development/graphify_workflow.py",
+        "scripts/reports/generate_project_report.py"
+      ],
+      "token_cost": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "forbidden_paths": [],
+      "checked_paths": 11,
+      "ignored_pattern_count": 38
+    },
+    "update": {
+      "when": "after adding T06 regression tests and T06 documentation",
+      "command": "python scripts/development/graphify_workflow.py update",
+      "update_command": "graphify update . --force --no-cluster",
+      "cluster_command": "graphify cluster-only . --no-viz --no-label",
+      "nodes": 475,
+      "links": 997,
+      "manifest_files": 344,
+      "communities": 21,
+      "source_files": [
+        ".github/workflows/docs-ci.yml",
+        "compose.yaml",
+        "scripts/ci/scan_secrets.sh",
+        "scripts/ci/test_t05_docs_report.py",
+        "scripts/ci/test_t06_graphify_tools.py",
+        "scripts/ci/test_validate_docs.py",
+        "scripts/ci/validate_docs.py",
+        "scripts/development/graphify_workflow.py",
+        "scripts/reports/generate_project_report.py"
+      ],
+      "token_cost": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "forbidden_paths": [],
+      "checked_paths": 344,
+      "ignored_pattern_count": 38
+    }
+  },
+  "secret_exclusion_probe": {
+    "scope": "temporary synthetic copy only; no repository secret stored",
+    "marker_found": false,
+    "nodes": 475,
+    "links": 997,
+    "manifest_files": 12,
+    "token_cost": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "forbidden_paths": [],
+    "result": "synthetic markers in excluded env/key/skill/UI probe files were absent from graph.json, manifest.json and GRAPH_REPORT.md"
+  },
+  "cost": {
+    "currency": null,
+    "amount": null,
+    "status": "در دسترس نیست",
+    "note": "No monetary billing measurement was available; Graphify code-only token report was measured as zero.",
+    "token_usage": {
+      "graphify_input_tokens": 0,
+      "graphify_output_tokens": 0,
+      "note": "code-only AST extraction and local no-label clustering; no LLM call"
+    }
+  },
+  "relationship_review": {
+    "evidence": "docs/development/t06-code-relationships.md",
+    "workflow": "scripts/development/graphify_workflow.py",
+    "dedicated_skill": ".agents/skills/zn-shadcn-admin-enforcer/SKILL.md",
+    "queries": [
+      {
+        "command": "graphify path \"test_validate_docs.py\" \"validate_docs.py\" --graph graphify-out/graph.json",
+        "finding": "One hop imports_from (EXTRACTED) from test_validate_docs.py to validate_docs.py, matching the actual import."
+      },
+      {
+        "command": "graphify path \"test_t05_docs_report.py\" \"generate_project_report.py\" --graph graphify-out/graph.json",
+        "finding": "One hop imports (EXTRACTED) from test_t05_docs_report.py to generate_project_report.py, matching the test import."
+      },
+      {
+        "command": "graphify explain \"validate_docs.py\" --graph graphify-out/graph.json",
+        "finding": "Validator file node has degree 43, contains validation functions and is imported by test_validate_docs.py."
+      },
+      {
+        "command": "graphify explain \"test_t06_graphify_tools.py\" --graph graphify-out/graph.json",
+        "finding": "T06 test file imports graphify_workflow.py and contains the five T06 test classes."
+      },
+      {
+        "command": "graphify query \"test_validate_docs validate_docs approved_baseline\" --graph graphify-out/graph.json --depth 1 --budget 700",
+        "finding": "Returned validator/test nodes plus an unrelated compose.yaml healthcheck node named test; keyword noise was excluded from dependency conclusions."
+      }
+    ],
+    "inferred_links_reviewed": [
+      {
+        "source": "scripts_ci_validate_docs_strict_json",
+        "target": "scripts_ci_validate_docs_strict_json_pairs",
+        "relation": "indirect_call",
+        "confidence": "INFERRED",
+        "confidence_score": 0.85,
+        "source_location": "scripts/ci/validate_docs.py:L57",
+        "assessment": "Verified pairs is passed as object_pairs_hook to json.loads; real internal callback, not an external dependency."
+      },
+      {
+        "source": "scripts_ci_validate_docs_strict_json",
+        "target": "scripts_ci_validate_docs_strict_json_reject_constant",
+        "relation": "indirect_call",
+        "confidence": "INFERRED",
+        "confidence_score": 0.85,
+        "source_location": "scripts/ci/validate_docs.py:L57",
+        "assessment": "Verified reject_constant is passed as parse_constant to json.loads; real internal callback, not an external dependency."
+      },
+      {
+        "source": "scripts_reports_generate_project_report_strict_json",
+        "target": "scripts_reports_generate_project_report_strict_json_pairs",
+        "relation": "indirect_call",
+        "confidence": "INFERRED",
+        "confidence_score": 0.85,
+        "source_location": "scripts/reports/generate_project_report.py:L188",
+        "assessment": "Verified pairs is passed as object_pairs_hook to json.loads; real internal callback, not an external dependency."
+      },
+      {
+        "source": "scripts_reports_generate_project_report_strict_json",
+        "target": "scripts_reports_generate_project_report_strict_json_reject_constant",
+        "relation": "indirect_call",
+        "confidence": "INFERRED",
+        "confidence_score": 0.85,
+        "source_location": "scripts/reports/generate_project_report.py:L188",
+        "assessment": "Verified reject_constant is passed as parse_constant to json.loads; real internal callback, not an external dependency."
+      }
+    ],
+    "ci_yaml_limit": "Graphify extracted only top-level YAML contains edges for docs-ci.yml; workflow step commands were reviewed directly in .github/workflows/docs-ci.yml."
+  },
+  "documents": [
+    "docs/development/graphify-and-tools.md",
+    "docs/development/t06-code-relationships.md",
+    "docs/development/t06-graph-evidence.json",
+    "scripts/development/graphify_workflow.py",
+    "scripts/ci/test_t06_graphify_tools.py",
+    ".agents/skills/zn-shadcn-admin-enforcer/SKILL.md"
+  ]
+}

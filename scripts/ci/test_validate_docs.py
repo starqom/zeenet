@@ -371,7 +371,7 @@ class RepositoryRegressionTests(unittest.TestCase):
         self.save_baseline(baseline)
         state["execution_scope"] = dict(scope)
         # Reconstruct the historical scenario, regardless of later task progress.
-        self.reset_fixture_tasks(state, ("S00-T04", "S00-T05"))
+        self.reset_fixture_tasks(state, ("S00-T04", "S00-T05", "S00-T06"))
         self.save_state(state)
 
     def reset_fixture_tasks(self, state, task_ids):
@@ -394,7 +394,7 @@ class RepositoryRegressionTests(unittest.TestCase):
         baseline["historical_acceptances"].pop("S00-T05", None)
         baseline["execution_scope"]["authorized_tasks"] = ["S00-T04"]
         state["execution_scope"] = dict(baseline["execution_scope"])
-        self.reset_fixture_tasks(state, ("S00-T04", "S00-T05"))
+        self.reset_fixture_tasks(state, ("S00-T04", "S00-T05", "S00-T06"))
         self.save_baseline(baseline)
         self.save_state(state)
 
@@ -404,7 +404,7 @@ class RepositoryRegressionTests(unittest.TestCase):
         baseline["historical_acceptances"].pop("S00-T05", None)
         baseline["execution_scope"]["authorized_tasks"] = ["S00-T05"]
         state["execution_scope"] = dict(baseline["execution_scope"])
-        self.reset_fixture_tasks(state, ("S00-T05",))
+        self.reset_fixture_tasks(state, ("S00-T05", "S00-T06"))
         self.save_baseline(baseline)
         self.save_state(state)
 
