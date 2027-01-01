@@ -111,6 +111,40 @@ EXPECTED_FILES = {
     "shadcn-ui/SKILL.md",
 }
 
+# The 29-file T05 payload accepted and merged in PR #8; pinned here so later
+# state edits cannot silently shrink the LF/whitespace coverage.
+T05_PAYLOAD_FILES = (
+    ".opencode/skills/ATTRIBUTION.md",
+    ".opencode/skills/LICENSE",
+    ".opencode/skills/MANIFEST.json",
+    ".opencode/skills/design-md/SKILL.md",
+    ".opencode/skills/enhance-prompt/SKILL.md",
+    ".opencode/skills/enhance-prompt/references/KEYWORDS.md",
+    ".opencode/skills/generate-design/SKILL.md",
+    ".opencode/skills/generate-design/examples/enhanced-prompt.md",
+    ".opencode/skills/generate-design/references/design-mappings.md",
+    ".opencode/skills/generate-design/references/prompt-keywords.md",
+    ".opencode/skills/manage-design-system/SKILL.md",
+    ".opencode/skills/manage-design-system/examples/metadata.json",
+    ".opencode/skills/manage-design-system/reference/tool-schema.md",
+    ".opencode/skills/react-components/SKILL.md",
+    ".opencode/skills/react-components/examples/gold-standard-card.tsx",
+    ".opencode/skills/react-components/resources/architecture-checklist.md",
+    ".opencode/skills/react-components/resources/component-template.tsx",
+    ".opencode/skills/react-components/resources/stitch-api-reference.md",
+    ".opencode/skills/shadcn-ui/SKILL.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "PROJECT_STATE.json",
+    "README.md",
+    "docs/development/project-report.md",
+    "docs/development/stitch-skills.md",
+    "docs/slices/S00-Checklist.md",
+    "docs/status-report.html",
+    "scripts/ci/test_t05_docs_report.py",
+    "scripts/reports/generate_project_report.py",
+)
+
 FORBIDDEN_TOKENS = (
     "stitch::",
     "npx shadcn@latest",
@@ -389,7 +423,7 @@ class GeneratorAcceptanceTests(GeneratorSandboxMixin, unittest.TestCase):
         self.assertFalse((self.sandbox / "docs" / "status-report.html").exists())
 
     def test_progress_accepted_count_mismatch_rejected(self):
-        self.state["progress"]["accepted"] = 5
+        self.state["progress"]["accepted"] = 6
         self.write_state()
         code, _, err = self.generate()
         self.assertEqual(code, 1)
@@ -767,9 +801,10 @@ class LineEndingTests(unittest.TestCase):
     A fresh checkout in the controlled Windows environment materializes CRLF
     working-tree files (``core.autocrlf=true``), so raw working-tree bytes
     cannot prove repository content.  The git index is the authority: every
-    T05 payload file from ``evidence.pending_files`` must be stored with LF.
+    pinned T05 payload file and every file pending in the current PR must be
+    stored with LF.
 
-    Before the controller stages the new T05 payload those files have no index
+    Before the controller stages new payload files those files have no index
     entry yet, so they are asserted to already be LF in the working tree --
     which is exactly what ``git add`` stores, whatever ``core.autocrlf`` says.
     As soon as a file is staged the index assertion below takes over, and in
@@ -799,7 +834,9 @@ class LineEndingTests(unittest.TestCase):
         return records
 
     def test_git_stores_lf_line_endings_for_t05_payload(self):
-        paths = sorted(load_state()["evidence"]["pending_files"])
+        paths = sorted(
+            set(T05_PAYLOAD_FILES) | set(load_state()["evidence"]["pending_files"])
+        )
         self.assertGreaterEqual(len(paths), 29)
         tracked = self._eol_records(paths)
         untracked = self._eol_records(paths, "--others", "--exclude-standard")
@@ -893,7 +930,8 @@ class DocumentationTests(unittest.TestCase):
             "docs/development/project-report.md",
             "docs/status-report.html",
             "generate_project_report.py",
-            "Review",
+            "Accepted",
+            "DEC-074",
         ):
             self.assertIn(marker, self.readme, marker)
 
@@ -923,46 +961,51 @@ class StateContractTests(unittest.TestCase):
             self.state["progress"]["percent"], round(100 * accepted / len(tasks), 2)
         )
 
-    def test_t05_stays_review_and_unaccepted(self):
+    def test_t05_is_accepted_with_reviewed_evidence(self):
+        reviewed = "72d9406472cf522dc5ee6afa3e5581028e32caa5"
         t05 = next(t for t in self.state["s00_tasks"] if t["id"] == "S00-T05")
-        self.assertEqual(t05["status"], "Review")
-        self.assertIsNone(t05["evidence"]["commit"])
-        self.assertIsNone(t05["evidence"]["test_run"])
-        self.assertIsNone(t05["evidence"]["independent_review"])
-        self.assertIsNone(t05["evidence"]["owner_acceptance"])
+        self.assertEqual(t05["status"], "Accepted")
+        self.assertEqual(t05["evidence"]["commit"], reviewed)
+        self.assertEqual(
+            t05["evidence"]["test_run"],
+            "https://github.com/starqom/zeenet/actions/runs/53140448323",
+        )
+        self.assertEqual(
+            t05["evidence"]["independent_review"],
+            {
+                "reviewer": "OpenCode",
+                "result": "PASS",
+                "sha": reviewed,
+                "url": (
+                    "https://github.com/starqom/zeenet/pull/8#issuecomment-8281540147"
+                ),
+            },
+        )
+        self.assertIs(t05["evidence"]["owner_acceptance"], True)
+        self.assertEqual(t05["evidence"]["screenshots"], [])
 
     def test_pending_files_match_expected_scope(self):
         expected = sorted(
             [
-                ".opencode/skills/ATTRIBUTION.md",
-                ".opencode/skills/LICENSE",
-                ".opencode/skills/MANIFEST.json",
-                *[f".opencode/skills/{n}/SKILL.md" for n in SKILL_NAMES],
-                ".opencode/skills/enhance-prompt/references/KEYWORDS.md",
-                ".opencode/skills/generate-design/examples/enhanced-prompt.md",
-                ".opencode/skills/generate-design/references/design-mappings.md",
-                ".opencode/skills/generate-design/references/prompt-keywords.md",
-                ".opencode/skills/manage-design-system/examples/metadata.json",
-                ".opencode/skills/manage-design-system/reference/tool-schema.md",
-                ".opencode/skills/react-components/examples/gold-standard-card.tsx",
-                ".opencode/skills/react-components/resources/architecture-checklist.md",
-                ".opencode/skills/react-components/resources/component-template.tsx",
-                ".opencode/skills/react-components/resources/stitch-api-reference.md",
-                "AGENTS.md",
-                "CLAUDE.md",
                 "PROJECT_STATE.json",
                 "README.md",
-                "docs/development/project-report.md",
-                "docs/development/stitch-skills.md",
+                "docs/ZeeNet-Decision-Register-v1.md",
                 "docs/slices/S00-Checklist.md",
                 "docs/status-report.html",
+                "scripts/ci/approved_baseline.json",
                 "scripts/ci/test_t05_docs_report.py",
-                "scripts/reports/generate_project_report.py",
+                "scripts/ci/test_validate_docs.py",
             ]
         )
         self.assertEqual(sorted(self.state["evidence"]["pending_files"]), expected)
-        # the pending scope and this suite's file set agree
-        self.assertEqual(len(expected), 29)
+        self.assertEqual(len(expected), 8)
+
+    def test_t05_payload_files_are_recorded_as_merged(self):
+        self.assertEqual(len(T05_PAYLOAD_FILES), 29)
+        self.assertEqual(len(set(T05_PAYLOAD_FILES)), 29)
+        self.assertTrue(
+            set(T05_PAYLOAD_FILES) <= set(self.state["evidence"]["merged_files"])
+        )
 
     def test_stitch_tool_flags_stay_false(self):
         flags = self.state["tools"]["stitch_skills"]
@@ -970,13 +1013,14 @@ class StateContractTests(unittest.TestCase):
         self.assertIs(flags["live_use_verified"], False)
         self.assertEqual(sorted(flags["installed_skills"]), sorted(SKILL_NAMES))
 
-    def test_t06_stays_todo_and_only_t05_is_authorized(self):
+    def test_t06_stays_todo_and_only_t06_is_authorized(self):
         t06 = next(t for t in self.state["s00_tasks"] if t["id"] == "S00-T06")
         self.assertEqual(t06["status"], "Todo")
         self.assertIsNone(t06["evidence"]["commit"])
         self.assertIsNone(t06["evidence"]["owner_acceptance"])
         scope = self.state["execution_scope"]
-        self.assertEqual(scope["authorized_tasks"], ["S00-T05"])
+        self.assertEqual(scope["authorized_tasks"], ["S00-T06"])
+        self.assertEqual(scope["planned_tasks"], ["S00-T04", "S00-T05", "S00-T06"])
         self.assertIs(scope["other_tasks_authorized"], False)
         self.assertIs(scope["merge_authorized"], False)
 
@@ -989,17 +1033,43 @@ class StateContractTests(unittest.TestCase):
             "a74b67a3363f62f3137201c89779387bc6d9a1f0",
         )
         self.assertEqual(pr6["final_review"]["result"], "PASS")
-        self.assertEqual(
-            self.state["last_accepted_commit"],
-            "a74b67a3363f62f3137201c89779387bc6d9a1f0",
-        )
-        self.assertEqual(
-            self.state["observed_main_head"],
-            "a74b67a3363f62f3137201c89779387bc6d9a1f0",
-        )
         register = self.state["decision_register"]
         self.assertEqual(register["main_revision"], "1.9")
         self.assertEqual(register["revision_1_9"]["decisions"], "DEC-073")
+        self.assertEqual(register["pending_pr_revision"], "2.0")
+        self.assertEqual(register["pending_decisions"], "DEC-074")
+
+    def test_pr8_merge_and_t05_acceptance_are_recorded(self):
+        reviewed = "72d9406472cf522dc5ee6afa3e5581028e32caa5"
+        merged = "5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1"
+        pr8 = next(
+            entry for entry in self.state["merge_history"] if entry["number"] == 8
+        )
+        self.assertEqual(pr8["state"], "merged")
+        self.assertIs(pr8["merged"], True)
+        self.assertEqual(pr8["base_sha"], "a74b67a3363f62f3137201c89779387bc6d9a1f0")
+        self.assertEqual(pr8["head_sha"], reviewed)
+        self.assertEqual(pr8["merge_commit"], merged)
+        self.assertEqual(pr8["merged_at"], "2027-01-01T13:03:45Z")
+        self.assertEqual(pr8["final_review"]["reviewer"], "OpenCode")
+        self.assertEqual(pr8["final_review"]["result"], "PASS")
+        self.assertEqual(pr8["final_review"]["sha"], reviewed)
+        self.assertEqual(pr8["pre_merge_ci"]["run_id"], 53140448323)
+        self.assertEqual(pr8["pre_merge_ci"]["sha"], reviewed)
+        self.assertEqual(pr8["pre_merge_ci"]["conclusion"], "success")
+        self.assertEqual(pr8["post_merge_ci"]["run_id"], 53142352744)
+        self.assertEqual(pr8["post_merge_ci"]["sha"], merged)
+        self.assertEqual(pr8["post_merge_ci"]["conclusion"], "success")
+        self.assertEqual(self.state["last_accepted_commit"], merged)
+        self.assertEqual(self.state["observed_main_head"], merged)
+        owner = self.state["evidence"]["owner_t05_acceptance_t06_authorization"]
+        self.assertEqual(owner["statement"], "t05 تائید است برو بعدی")
+        self.assertEqual(owner["date"], "2027-01-01")
+        self.assertEqual(owner["accepted_task"], "S00-T05")
+        self.assertEqual(owner["reviewed_sha"], reviewed)
+        self.assertEqual(owner["merge_commit"], merged)
+        self.assertEqual(owner["authorized_tasks"], ["S00-T06"])
+        self.assertIs(owner["merge_authorized"], False)
 
 
 class CliProcessTests(GeneratorSandboxMixin, unittest.TestCase):

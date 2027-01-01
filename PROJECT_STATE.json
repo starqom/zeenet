@@ -3,9 +3,9 @@
   "draft": true,
   "project": "ZeeNet",
   "repository": "https://github.com/starqom/ZeeNet",
-  "phase": "s00_t05_review_pending",
+  "phase": "s00_t05_accepted_t06_authorization_pending_merge",
   "current_slice": "S00",
-  "current_task": "S00-T05",
+  "current_task": "S00-T06",
   "architecture_approved": true,
   "implementation_started": false,
   "owner_architecture_approval": {
@@ -22,9 +22,9 @@
       "merged_at": "2026-12-29T20:35:12Z"
     }
   },
-  "last_accepted_commit": "a74b67a3363f62f3137201c89779387bc6d9a1f0",
-  "observed_main_head": "a74b67a3363f62f3137201c89779387bc6d9a1f0",
-  "working_branch": "slice/S00-T05-docs-report",
+  "last_accepted_commit": "5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1",
+  "observed_main_head": "5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1",
+  "working_branch": "slice/S00-T06-authorization",
   "open_prs": [],
   "merge_history": [
     {
@@ -188,6 +188,38 @@
         "url": "https://github.com/starqom/zeenet/actions/runs/52962745765/job/163979353122",
         "id": 163979353122
       }
+    },
+    {
+      "number": 8,
+      "url": "https://github.com/starqom/zeenet/pull/8",
+      "title": "S00-T05: documentation, status report and pinned Stitch Skills",
+      "state": "merged",
+      "merged": true,
+      "base_branch": "main",
+      "base_sha": "a74b67a3363f62f3137201c89779387bc6d9a1f0",
+      "head_branch": "slice/S00-T05-docs-report",
+      "head_sha": "72d9406472cf522dc5ee6afa3e5581028e32caa5",
+      "merge_commit": "5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1",
+      "merged_at": "2027-01-01T13:03:45Z",
+      "merged_by": "starqom",
+      "final_review": {
+        "reviewer": "OpenCode",
+        "result": "PASS",
+        "sha": "72d9406472cf522dc5ee6afa3e5581028e32caa5",
+        "url": "https://github.com/starqom/zeenet/pull/8#issuecomment-8281540147"
+      },
+      "pre_merge_ci": {
+        "run_id": 53140448323,
+        "sha": "72d9406472cf522dc5ee6afa3e5581028e32caa5",
+        "conclusion": "success",
+        "url": "https://github.com/starqom/zeenet/actions/runs/53140448323"
+      },
+      "post_merge_ci": {
+        "run_id": 53142352744,
+        "sha": "5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1",
+        "conclusion": "success",
+        "url": "https://github.com/starqom/zeenet/actions/runs/53142352744"
+      }
     }
   ],
   "decision_register": {
@@ -202,7 +234,9 @@
       "decisions": "DEC-073",
       "merged_in_pr": 6,
       "merge_commit": "a74b67a3363f62f3137201c89779387bc6d9a1f0"
-    }
+    },
+    "pending_pr_revision": "2.0",
+    "pending_decisions": "DEC-074"
   },
   "template": {
     "repository": "https://github.com/satnaing/shadcn-admin",
@@ -254,7 +288,7 @@
       "sha": "373da8fa170c6dfbce78725e0225f22ac3e7a5e4",
       "url": "https://github.com/starqom/zeenet/pull/1#issuecomment-8198974808"
     },
-    "note": "Historical FAIL reports preserved. PASS recorded on reviewed implementation SHA and on final PR #1 head 373da8fa170c6dfbce78725e0225f22ac3e7a5e4 before merge. PR #1 merged as 6bfd72119816d1350365bbce81f91fb5f4b8a8a1 at 2026-12-29T20:35:12Z. Post-merge documentation sync requires independent review and merge authorization. PR #2 completed with OpenCode PASS, successful CI and owner-authorized merge; evidence in merge_history. Group B authorization PR requires separate review and owner merge approval. PR #3 authorization merged; T04 candidate requires exact-Head independent review and owner acceptance. Current candidate PR is tracked by controller; no acceptance evidence claimed. PR #4 merged with explicit owner acceptance of T04, exact-head OpenCode PASS and pre/post-merge CI success. DEC-073 and the next-stage authorization require independent review and separate owner merge approval. PR #6 merged by owner at 2026-12-31T12:14:49Z as a74b67a3363f62f3137201c89779387bc6d9a1f0; exact-Head OpenCode PASS and pre/post-merge CI succeeded. T05 candidate requires exact-Head independent review, CI and owner acceptance; T06 remains Todo and unauthorized."
+    "note": "Historical FAIL reports preserved. PASS recorded on reviewed implementation SHA and on final PR #1 head 373da8fa170c6dfbce78725e0225f22ac3e7a5e4 before merge. PR #1 merged as 6bfd72119816d1350365bbce81f91fb5f4b8a8a1 at 2026-12-29T20:35:12Z. Post-merge documentation sync requires independent review and merge authorization. PR #2 completed with OpenCode PASS, successful CI and owner-authorized merge; evidence in merge_history. Group B authorization PR requires separate review and owner merge approval. PR #3 authorization merged; T04 candidate requires exact-Head independent review and owner acceptance. Current candidate PR is tracked by controller; no acceptance evidence claimed. PR #4 merged with explicit owner acceptance of T04, exact-head OpenCode PASS and pre/post-merge CI success. DEC-073 and the next-stage authorization require independent review and separate owner merge approval. PR #6 merged by owner at 2026-12-31T12:14:49Z as a74b67a3363f62f3137201c89779387bc6d9a1f0; exact-Head OpenCode PASS and pre/post-merge CI succeeded. T05 candidate requires exact-Head independent review, CI and owner acceptance; T06 remains Todo and unauthorized. PR #8 merged by owner at 2027-01-01T13:03:45Z as 5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1; exact-Head OpenCode PASS and pre/post-merge CI succeeded. Owner accepted T05 on 2027-01-01; DEC-074 and this staged T06 authorization require independent review and separate owner merge approval; T07 and later tasks remain Todo and unauthorized."
   },
   "blockers": [
     {
@@ -728,17 +762,22 @@
     {
       "id": "S00-T05",
       "title": "AGENTS، CLAUDE، state و گزارش HTML",
-      "status": "Review",
+      "status": "Accepted",
       "depends_on": [
         "S00-T01",
         "S00-T02"
       ],
       "evidence": {
-        "commit": null,
-        "test_run": null,
+        "commit": "72d9406472cf522dc5ee6afa3e5581028e32caa5",
+        "test_run": "https://github.com/starqom/zeenet/actions/runs/53140448323",
         "screenshots": [],
-        "independent_review": null,
-        "owner_acceptance": null
+        "independent_review": {
+          "reviewer": "OpenCode",
+          "result": "PASS",
+          "sha": "72d9406472cf522dc5ee6afa3e5581028e32caa5",
+          "url": "https://github.com/starqom/zeenet/pull/8#issuecomment-8281540147"
+        },
+        "owner_acceptance": true
       }
     },
     {
@@ -957,9 +996,9 @@
   ],
   "progress": {
     "scope": "S00 only; total product tasks not yet decomposed",
-    "accepted": 4,
+    "accepted": 5,
     "total": 18,
-    "percent": 22.22,
+    "percent": 27.78,
     "product_percent": null
   },
   "commands": {
@@ -970,9 +1009,9 @@
     "build": null,
     "note": "No executable product project exists; record commands after S00-T04 and S00-T12 are implemented and run."
   },
-  "next_step": "Exact-Head independent review and CI of T05 candidate, then explicit owner acceptance and merge. T06 remains Todo and unauthorized; no product UI or Stitch page generation.",
+  "next_step": "Independent review and CI of T05 acceptance/T06 authorization PR; explicit owner merge approval; only then T06. T07 and later tasks remain Todo and unauthorized; no product UI or Stitch page generation.",
   "tools": {
-    "graphify": "not found in current environment",
+    "graphify": "v0.9.112 observed via --version in the controller environment; source/license verification and graph workflow remain S00-T06 after authorization merge",
     "unslop": "not found in current environment",
     "zn_shadcn_admin_enforcer": "not found in current environment",
     "independent_reviewer_agent": "OpenCode — selected by owner as independent reviewer in a separate session during temporary Codex limitation; appointment does not imply T17 review is complete",
@@ -1002,9 +1041,22 @@
     "ui_screenshots": [],
     "token_usage": null,
     "cost": null,
-    "main_head": "a74b67a3363f62f3137201c89779387bc6d9a1f0",
+    "main_head": "5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1",
     "measurement_note": "در دسترس نیست",
     "pending_files": [
+      "PROJECT_STATE.json",
+      "README.md",
+      "docs/ZeeNet-Decision-Register-v1.md",
+      "docs/slices/S00-Checklist.md",
+      "docs/status-report.html",
+      "scripts/ci/approved_baseline.json",
+      "scripts/ci/test_t05_docs_report.py",
+      "scripts/ci/test_validate_docs.py"
+    ],
+    "merged_files": [
+      ".env.example",
+      ".github/workflows/docs-ci.yml",
+      ".gitignore",
       ".opencode/skills/ATTRIBUTION.md",
       ".opencode/skills/LICENSE",
       ".opencode/skills/MANIFEST.json",
@@ -1028,20 +1080,6 @@
       "CLAUDE.md",
       "PROJECT_STATE.json",
       "README.md",
-      "docs/development/project-report.md",
-      "docs/development/stitch-skills.md",
-      "docs/slices/S00-Checklist.md",
-      "docs/status-report.html",
-      "scripts/ci/test_t05_docs_report.py",
-      "scripts/reports/generate_project_report.py"
-    ],
-    "merged_files": [
-      ".env.example",
-      ".github/workflows/docs-ci.yml",
-      ".gitignore",
-      "AGENTS.md",
-      "PROJECT_STATE.json",
-      "README.md",
       "compose.yaml",
       "docs/ZeeNet-Decision-Register-v1.md",
       "docs/adr/ADR-0001-modular-monolith.md",
@@ -1049,15 +1087,20 @@
       "docs/adr/ADR-0003-finance-audit-storage.md",
       "docs/architecture/S00-S01-Architecture-Contract.md",
       "docs/development/local-environment.md",
+      "docs/development/project-report.md",
+      "docs/development/stitch-skills.md",
       "docs/slices/S00-Checklist.md",
+      "docs/status-report.html",
       "infra/dev/nginx/default.conf",
       "infra/dev/php/Dockerfile",
       "infra/dev/versions.lock.json",
       "scripts/ci/approved_baseline.json",
       "scripts/ci/requirements.txt",
       "scripts/ci/scan_secrets.sh",
+      "scripts/ci/test_t05_docs_report.py",
       "scripts/ci/test_validate_docs.py",
-      "scripts/ci/validate_docs.py"
+      "scripts/ci/validate_docs.py",
+      "scripts/reports/generate_project_report.py"
     ],
     "branch_head_before_state_checkpoint": "4d0c5541d3e8096eba9ff01558cfbe8c64e4cbd9",
     "auxiliary_drafts": "AGENTS.md and PROJECT_STATE.json support T01..T03. No tracked CLAUDE.md at 02183667. No T05 progress.",
@@ -1107,6 +1150,23 @@
       "merge_authorized": false,
       "condition": "New staged authorization requires independent PASS, successful CI and explicit owner approval of this PR before T05 implementation. T06 requires separate authorization.",
       "stitch_issue": "https://github.com/starqom/zeenet/issues/5"
+    },
+    "owner_t05_acceptance_t06_authorization": {
+      "statement": "t05 تائید است برو بعدی",
+      "date": "2027-01-01",
+      "accepted_task": "S00-T05",
+      "reviewed_sha": "72d9406472cf522dc5ee6afa3e5581028e32caa5",
+      "merge_commit": "5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1",
+      "authorized_tasks": [
+        "S00-T06"
+      ],
+      "planned_tasks": [
+        "S00-T04",
+        "S00-T05",
+        "S00-T06"
+      ],
+      "merge_authorized": false,
+      "condition": "New staged authorization requires independent PASS, successful CI and explicit owner approval of this PR before T06 implementation. T07 and later tasks remain unauthorized; no automatic merge or next-task start."
     }
   },
   "execution_scope": {
@@ -1114,7 +1174,7 @@
     "authorized_category": "B",
     "authorized_category_label": "دسته ب",
     "authorized_tasks": [
-      "S00-T05"
+      "S00-T06"
     ],
     "planned_tasks": [
       "S00-T04",
