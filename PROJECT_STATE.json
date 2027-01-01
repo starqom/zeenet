@@ -3,7 +3,7 @@
   "draft": true,
   "project": "ZeeNet",
   "repository": "https://github.com/starqom/ZeeNet",
-  "phase": "s00_t04_accepted_t05_authorization_pending_merge",
+  "phase": "s00_t05_review_pending",
   "current_slice": "S00",
   "current_task": "S00-T05",
   "architecture_approved": true,
@@ -22,9 +22,9 @@
       "merged_at": "2026-12-29T20:35:12Z"
     }
   },
-  "last_accepted_commit": "eb3b4d20296ec87803be095a3cda2211fd733deb",
-  "observed_main_head": "eb3b4d20296ec87803be095a3cda2211fd733deb",
-  "working_branch": "slice/S00-T05-authorization",
+  "last_accepted_commit": "a74b67a3363f62f3137201c89779387bc6d9a1f0",
+  "observed_main_head": "a74b67a3363f62f3137201c89779387bc6d9a1f0",
+  "working_branch": "slice/S00-T05-docs-report",
   "open_prs": [],
   "merge_history": [
     {
@@ -156,18 +156,53 @@
         "conclusion": "success",
         "url": "https://github.com/starqom/zeenet/actions/runs/52740135343"
       }
+    },
+    {
+      "number": 6,
+      "url": "https://github.com/starqom/zeenet/pull/6",
+      "title": "S00: DEC-073 — پذیرش T04، مجوز T05 و سیاست Stitch Skills",
+      "state": "merged",
+      "merged": true,
+      "base_branch": "main",
+      "base_sha": "eb3b4d20296ec87803be095a3cda2211fd733deb",
+      "head_branch": "slice/S00-T05-authorization",
+      "head_sha": "de41328bb12642cec95b6af02a2b67fd015b459e",
+      "merge_commit": "a74b67a3363f62f3137201c89779387bc6d9a1f0",
+      "merged_at": "2026-12-31T12:14:49Z",
+      "merged_by": "starqom",
+      "final_review": {
+        "reviewer": "OpenCode",
+        "result": "PASS",
+        "sha": "de41328bb12642cec95b6af02a2b67fd015b459e",
+        "url": "https://github.com/starqom/zeenet/pull/6#issuecomment-8220400102"
+      },
+      "pre_merge_ci": {
+        "success": true,
+        "conclusion": "success",
+        "url": "https://github.com/starqom/zeenet/actions/runs/52741044930/job/163234061483",
+        "id": 163234061483
+      },
+      "post_merge_ci": {
+        "success": true,
+        "conclusion": "success",
+        "url": "https://github.com/starqom/zeenet/actions/runs/52962745765/job/163979353122",
+        "id": 163979353122
+      }
     }
   ],
   "decision_register": {
     "path": "docs/ZeeNet-Decision-Register-v1.md",
-    "main_revision": "1.8",
+    "main_revision": "1.9",
     "merged_in_pr": 1,
     "merged_commit": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
     "merged_decisions": "DEC-043..DEC-071",
     "authorization_merged_in_pr": 3,
     "authorization_merge_commit": "ee1bd86cfc12b2c0c590e9a27f0706af31910380",
-    "pending_pr_revision": "1.9",
-    "pending_decisions": "DEC-073"
+    "revision_1_9": {
+      "decisions": "DEC-073",
+      "merged_in_pr": 6,
+      "merge_commit": "a74b67a3363f62f3137201c89779387bc6d9a1f0"
+    }
   },
   "template": {
     "repository": "https://github.com/satnaing/shadcn-admin",
@@ -219,7 +254,7 @@
       "sha": "373da8fa170c6dfbce78725e0225f22ac3e7a5e4",
       "url": "https://github.com/starqom/zeenet/pull/1#issuecomment-8198974808"
     },
-    "note": "Historical FAIL reports preserved. PASS recorded on reviewed implementation SHA and on final PR #1 head 373da8fa170c6dfbce78725e0225f22ac3e7a5e4 before merge. PR #1 merged as 6bfd72119816d1350365bbce81f91fb5f4b8a8a1 at 2026-12-29T20:35:12Z. Post-merge documentation sync requires independent review and merge authorization. PR #2 completed with OpenCode PASS, successful CI and owner-authorized merge; evidence in merge_history. Group B authorization PR requires separate review and owner merge approval. PR #3 authorization merged; T04 candidate requires exact-Head independent review and owner acceptance. Current candidate PR is tracked by controller; no acceptance evidence claimed. PR #4 merged with explicit owner acceptance of T04, exact-head OpenCode PASS and pre/post-merge CI success. DEC-073 and the next-stage authorization require independent review and separate owner merge approval."
+    "note": "Historical FAIL reports preserved. PASS recorded on reviewed implementation SHA and on final PR #1 head 373da8fa170c6dfbce78725e0225f22ac3e7a5e4 before merge. PR #1 merged as 6bfd72119816d1350365bbce81f91fb5f4b8a8a1 at 2026-12-29T20:35:12Z. Post-merge documentation sync requires independent review and merge authorization. PR #2 completed with OpenCode PASS, successful CI and owner-authorized merge; evidence in merge_history. Group B authorization PR requires separate review and owner merge approval. PR #3 authorization merged; T04 candidate requires exact-Head independent review and owner acceptance. Current candidate PR is tracked by controller; no acceptance evidence claimed. PR #4 merged with explicit owner acceptance of T04, exact-head OpenCode PASS and pre/post-merge CI success. DEC-073 and the next-stage authorization require independent review and separate owner merge approval. PR #6 merged by owner at 2026-12-31T12:14:49Z as a74b67a3363f62f3137201c89779387bc6d9a1f0; exact-Head OpenCode PASS and pre/post-merge CI succeeded. T05 candidate requires exact-Head independent review, CI and owner acceptance; T06 remains Todo and unauthorized."
   },
   "blockers": [
     {
@@ -693,7 +728,7 @@
     {
       "id": "S00-T05",
       "title": "AGENTS، CLAUDE، state و گزارش HTML",
-      "status": "Todo",
+      "status": "Review",
       "depends_on": [
         "S00-T01",
         "S00-T02"
@@ -935,7 +970,7 @@
     "build": null,
     "note": "No executable product project exists; record commands after S00-T04 and S00-T12 are implemented and run."
   },
-  "next_step": "Independent review and CI of T04 acceptance/T05 authorization PR; explicit owner merge approval; only then T05. T06 remains Todo and unauthorized.",
+  "next_step": "Exact-Head independent review and CI of T05 candidate, then explicit owner acceptance and merge. T06 remains Todo and unauthorized; no product UI or Stitch page generation.",
   "tools": {
     "graphify": "not found in current environment",
     "unslop": "not found in current environment",
@@ -946,7 +981,19 @@
       "reviewed_ref": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
       "issue": "https://github.com/starqom/zeenet/issues/5",
       "policy": "docs/development/stitch-skills.md",
-      "status": "policy proposed; local installation, MCP authentication and real use not verified; T05 preparation only after authorization merge; UI tasks separately authorized"
+      "status": "installed locally in .opencode/skills from pinned SHA; six selected skills adapted with license, attribution and manifest; MCP authentication, quota/cost and live design generation unverified",
+      "installed_skills": [
+        "generate-design",
+        "manage-design-system",
+        "enhance-prompt",
+        "design-md",
+        "react-components",
+        "shadcn-ui"
+      ],
+      "manifest": ".opencode/skills/MANIFEST.json",
+      "license": "Apache-2.0",
+      "mcp_verified": false,
+      "live_use_verified": false
     }
   },
   "evidence": {
@@ -955,16 +1002,38 @@
     "ui_screenshots": [],
     "token_usage": null,
     "cost": null,
-    "main_head": "eb3b4d20296ec87803be095a3cda2211fd733deb",
+    "main_head": "a74b67a3363f62f3137201c89779387bc6d9a1f0",
     "measurement_note": "در دسترس نیست",
     "pending_files": [
-      "PROJECT_STATE.json",
-      "scripts/ci/approved_baseline.json",
-      "docs/ZeeNet-Decision-Register-v1.md",
-      "docs/slices/S00-Checklist.md",
-      "scripts/ci/test_validate_docs.py",
+      ".opencode/skills/ATTRIBUTION.md",
+      ".opencode/skills/LICENSE",
+      ".opencode/skills/MANIFEST.json",
+      ".opencode/skills/design-md/SKILL.md",
+      ".opencode/skills/enhance-prompt/SKILL.md",
+      ".opencode/skills/enhance-prompt/references/KEYWORDS.md",
+      ".opencode/skills/generate-design/SKILL.md",
+      ".opencode/skills/generate-design/examples/enhanced-prompt.md",
+      ".opencode/skills/generate-design/references/design-mappings.md",
+      ".opencode/skills/generate-design/references/prompt-keywords.md",
+      ".opencode/skills/manage-design-system/SKILL.md",
+      ".opencode/skills/manage-design-system/examples/metadata.json",
+      ".opencode/skills/manage-design-system/reference/tool-schema.md",
+      ".opencode/skills/react-components/SKILL.md",
+      ".opencode/skills/react-components/examples/gold-standard-card.tsx",
+      ".opencode/skills/react-components/resources/architecture-checklist.md",
+      ".opencode/skills/react-components/resources/component-template.tsx",
+      ".opencode/skills/react-components/resources/stitch-api-reference.md",
+      ".opencode/skills/shadcn-ui/SKILL.md",
       "AGENTS.md",
-      "docs/development/stitch-skills.md"
+      "CLAUDE.md",
+      "PROJECT_STATE.json",
+      "README.md",
+      "docs/development/project-report.md",
+      "docs/development/stitch-skills.md",
+      "docs/slices/S00-Checklist.md",
+      "docs/status-report.html",
+      "scripts/ci/test_t05_docs_report.py",
+      "scripts/reports/generate_project_report.py"
     ],
     "merged_files": [
       ".env.example",

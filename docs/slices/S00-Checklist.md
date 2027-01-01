@@ -8,7 +8,7 @@
 | S00-T02 | قرارداد معماری و ADRهای S00/S01 | — | مرز ماژول، مدل داده مفهومی، state machineهای OTP/Job/Session، تراکنش مالی، Outbox، امنیت S01 و گزینه‌های ردشده؛ بازبینی مستقل و تأیید مالک | Accepted — PASS مستقل و تأیید مالک |
 | S00-T03 | حفاظت main و CI اولیه مستندات | T02 | الزام PR و docs-ci، منع force/direct push و bypass؛ کنترل شناسه، وابستگی، وضعیت، پذیرش و شواهد؛ بازبینی مستقل طبق DEC-070 | Accepted — PASS مستقل و CI موفق |
 | S00-T04 | محیط تکرارپذیر | T01,T02 | Linux + Docker Compose، Nginx، نسخه‌های دقیق، lockfile، README/.env.example؛ محل ایران فقط پس از تأیید کتبی provider | Accepted — پذیرش مالک و ادغام PR #4 |
-| S00-T05 | AGENTS، CLAUDE، state و گزارش HTML | T01,T02 | AGENTS کوتاه، CLAUDE فقط ارجاع، PROJECT_STATE معتبر، محاسبه Accepted/total و گزارش HTML چاپ‌پذیر؛ state بدون داده محرمانه | Todo — پیش‌نویس‌های کمکی پیشرفت رسمی نیستند |
+| S00-T05 | AGENTS، CLAUDE، state و گزارش HTML | T01,T02 | AGENTS کوتاه، CLAUDE فقط ارجاع، PROJECT_STATE معتبر، محاسبه Accepted/total و گزارش HTML چاپ‌پذیر؛ state بدون داده محرمانه | Review — شواهد اجرای واقعی و بازبینی مستقل در PR؛ پذیرش مالک هنوز صادر نشده |
 | S00-T06 | Graphify، unslop و enforcer | T02,T04 | نسخه/منبع/مجوز، گراف اولیه و به‌روزرسانی، exclude اسرار، بررسی روابط در کد، اسکیل اختصاصی در صورت نبود | Todo |
 | S00-T07 | ورود سورس ثابت shadcn-admin | T02,T04 | commit 6cef976363b88a997c375f40c2a029d8a8006bba، حفظ MIT و upstream metadata؛ build/lint/test واقعی | Todo |
 | S00-T08 | فارسی‌سازی و تفکیک پنل‌ها | T07 | RTL، وزیرمتن داخلی، روشن/تیره، موبایل، دسترس‌پذیری، حذف صفحات نمونه جایگزین‌شده، مجوز سروری؛ تصویر واقعی | Todo |
@@ -56,3 +56,7 @@
 - مالک T04 و ادغام PR #4 را صریحاً تأیید کرد؛ [PASS مستقل](https://github.com/starqom/zeenet/pull/4#issuecomment-8218748905) و [CI موفق](https://github.com/starqom/zeenet/actions/runs/52735159547) روی `90c57d00d0b4d1852500072b8d997dbe617fad86`، ادغام `eb3b4d20296ec87803be095a3cda2211fd733deb` و [CI بعد از ادغام](https://github.com/starqom/zeenet/actions/runs/52740135343) موفق. پیشرفت پس از ثبت پذیرش ۴ از ۱۸ (۲۲٫۲۲٪) است.
 - طبق مصوبه DEC-073، مبنای پیشنهادی ۱٫۲: ۱۴۸ شناسه، ۲۱ برش، ۱۸ وظیفه؛ T01 تا T04 Accepted پین‌شده؛ فقط T05 پس از CI و PASS مستقل و ادغام PR مجوز با تأیید مالک فعال می‌شود. T05 و T06 هنوز Todo؛ T06 بدون مجوز جداگانه شروع نمی‌شود.
 - Stitch Skills طبق [Issue #5](https://github.com/starqom/zeenet/issues/5) و [قواعد پروژه](../development/stitch-skills.md) ابزار مکمل UI است؛ نصب و کنترل واقعی در محدوده T05 پس از مجوز فعال، تولید صفحه فقط در مراحل UI مجاز. بخش‌های تاریخی بالا مجوز جاری نیستند.
+
+## اجرای T05 پس از ادغام مجوز و Stitch
+- PR #6 در `a74b67a3363f62f3137201c89779387bc6d9a1f0` ادغام شد؛ بازبینی مستقل OpenCode با SHA کامل Head در https://github.com/starqom/zeenet/pull/6#issuecomment-8220400102 و CI پیش/پس از ادغام موفق بودند.
+- فقط T05 در وضعیت Review نامزد پذیرش است؛ Stitch Skills نسخه‌ثابت محلی نصب و مستند شده‌اند؛ MCP، سهمیه/هزینه و استفاده زنده تأیید نشده است. T06 همچنان Todo و فاقد مجوز است.
