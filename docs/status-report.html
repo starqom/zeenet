@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش وضعیت ZeeNet — S00-T05</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #16181d;
+  --muted: #5b6472;
+  --border: #d7dce3;
+  --card: #f5f7fa;
+  --accent: #0b4fd6;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 0 1rem 4rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Vazirmatn, "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.75;
+}
+a { color: var(--accent); }
+.skip {
+  position: absolute;
+  right: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.skip:focus { right: 1rem; top: 1rem; }
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+header.site {
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 0 1rem;
+  margin-bottom: 1.5rem;
+}
+h1 { font-size: 1.6rem; margin: 0 0 0.4rem; }
+h2 { font-size: 1.2rem; margin: 2rem 0 0.75rem; }
+.lede, .muted { color: var(--muted); }
+.notice {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin: 1rem 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+.card dt { color: var(--muted); font-size: 0.85rem; margin: 0; }
+.card dd { margin: 0.25rem 0 0; font-weight: 600; word-break: break-all; }
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0 1.5rem;
+  font-size: 0.95rem;
+}
+caption {
+  text-align: start;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.6rem;
+  text-align: start;
+  vertical-align: top;
+}
+th { background: var(--card); }
+td.id, td.status { white-space: nowrap; }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85em;
+  word-break: break-all;
+}
+ul.ev { margin: 0; padding-inline-start: 1.1rem; }
+ul.ev li { margin: 0 0 0.2rem; }
+ul.deps { margin: 0; padding-inline-start: 1.1rem; }
+.pill {
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 0.6rem;
+  font-size: 0.85rem;
+  background: var(--bg);
+}
+footer.site {
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+@media (max-width: 720px) {
+  body { padding: 0 0.5rem 3rem; }
+  table { font-size: 0.85rem; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101318;
+    --fg: #e8eaee;
+    --muted: #a2abb8;
+    --border: #2b313b;
+    --card: #191d24;
+    --accent: #7aa2ff;
+  }
+}
+@media print {
+  @page { size: A4; margin: 16mm; }
+  :root {
+    --bg: #ffffff;
+    --fg: #000000;
+    --muted: #333333;
+    --border: #666666;
+    --card: #f2f2f2;
+    --accent: #000000;
+  }
+  body { background: #ffffff; color: #000000; padding: 0; font-size: 11pt; }
+  a { color: #000000; text-decoration: none; }
+  h2 { break-after: avoid; }
+  table, tr, .card { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .skip { display: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">پرش به محتوای اصلی</a>
+<header class="site">
+<h1>گزارش وضعیت ZeeNet — S00-T05</h1>
+<p class="lede">گزارش ایستای چاپ‌پذیر از وضعیت مصوب پروژه؛ مرجع رسمی و منبع حقیقت همچنان فایل وضعیت است.</p>
+</header>
+<main id="main">
+<section aria-labelledby="notice-heading">
+<h2 id="notice-heading">منبع این گزارش</h2>
+<p class="notice">این سند به‌صورت خودکار و قطعی از فایل <code>PROJECT_STATE.json</code> با اسکریپت <code>scripts/reports/generate_project_report.py</code> تولید شده است؛ زمان تولید ثبت نمی‌شود و هیچ داده‌ای از سرویس بیرونی خوانده نمی‌شود. در صورت اختلاف، فایل وضعیت مقدم است.</p>
+</section>
+<section aria-labelledby="summary-heading">
+<h2 id="summary-heading">خلاصه وضعیت</h2>
+<dl class="grid">
+<div class="card"><dt>فاز جاری</dt><dd>s00_t05_review_pending</dd></div>
+<div class="card"><dt>برش جاری</dt><dd>S00</dd></div>
+<div class="card"><dt>وظیفه جاری</dt><dd>S00-T05</dd></div>
+<div class="card"><dt>Head مشاهده‌شدهٔ main</dt><dd>a74b67a3363f62f3137201c89779387bc6d9a1f0</dd></div>
+<div class="card"><dt>آخرین commit پذیرفته‌شده</dt><dd>a74b67a3363f62f3137201c89779387bc6d9a1f0</dd></div>
+<div class="card"><dt>پیشرفت</dt><dd>4 از 18</dd></div>
+<div class="card"><dt>درصد پیشرفت</dt><dd>22.22٪</dd></div>
+</dl>
+</section>
+<section aria-labelledby="tasks-heading">
+<h2 id="tasks-heading">وظایف S00 (18 مورد)</h2>
+<div class="table-wrap"><table>
+<caption>همهٔ وظایف S00 با وابستگی‌ها، وضعیت و خلاصهٔ شواهد مجاز</caption>
+<thead><tr><th scope="col">شناسه</th><th scope="col">عنوان</th><th scope="col">وابستگی‌ها</th><th scope="col">وضعیت</th><th scope="col">شواهد</th></tr></thead>
+<tbody>
+<tr><td class="id"><code>S00-T01</code></td><td>ثبت مصوبات</td><td><ul class="deps"><li>S00-T03 <span class="muted">(برای پذیرش)</span></li></ul></td><td class="status"><span class="pill">Accepted</span></td><td><ul class="ev"><li><span class="muted">commit:</span> <code>f23d7e86800b9f1e54d61bd0a0b44e8f6b93bd4e</code></li><li><span class="muted">test_run:</span> <code>https://github.com/starqom/zeenet/actions/runs/52597533253</code></li><li><span class="muted">independent_review.reviewer:</span> <code>Codex</code></li><li><span class="muted">independent_review.result:</span> <code>PASS</code></li><li><span class="muted">independent_review.sha:</span> <code>f23d7e86800b9f1e54d61bd0a0b44e8f6b93bd4e</code></li><li><span class="muted">independent_review.url:</span> <code>https://github.com/starqom/zeenet/pull/1#issuecomment-8198001565</code></li><li><span class="muted">owner_acceptance:</span> <code>true</code></li></ul></td></tr>
+<tr><td class="id"><code>S00-T02</code></td><td>قرارداد معماری و ADRهای S00/S01</td><td><span class="muted">—</span></td><td class="status"><span class="pill">Accepted</span></td><td><ul class="ev"><li><span class="muted">commit:</span> <code>f23d7e86800b9f1e54d61bd0a0b44e8f6b93bd4e</code></li><li><span class="muted">test_run:</span> <code>https://github.com/starqom/zeenet/actions/runs/52597533253</code></li><li><span class="muted">independent_review.reviewer:</span> <code>Codex</code></li><li><span class="muted">independent_review.result:</span> <code>PASS</code></li><li><span class="muted">independent_review.sha:</span> <code>f23d7e86800b9f1e54d61bd0a0b44e8f6b93bd4e</code></li><li><span class="muted">independent_review.url:</span> <code>https://github.com/starqom/zeenet/pull/1#issuecomment-8198001565</code></li><li><span class="muted">owner_acceptance:</span> <code>true</code></li></ul></td></tr>
+<tr><td class="id"><code>S00-T03</code></td><td>حفاظت main و CI اولیه مستندات</td><td><ul class="deps"><li>S00-T02</li></ul></td><td class="status"><span class="pill">Accepted</span></td><td><ul class="ev"><li><span class="muted">commit:</span> <code>f23d7e86800b9f1e54d61bd0a0b44e8f6b93bd4e</code></li><li><span class="muted">test_run:</span> <code>https://github.com/starqom/zeenet/actions/runs/52597533253</code></li><li><span class="muted">independent_review.reviewer:</span> <code>Codex</code></li><li><span class="muted">independent_review.result:</span> <code>PASS</code></li><li><span class="muted">independent_review.sha:</span> <code>f23d7e86800b9f1e54d61bd0a0b44e8f6b93bd4e</code></li><li><span class="muted">independent_review.url:</span> <code>https://github.com/starqom/zeenet/pull/1#issuecomment-8198001565</code></li><li><span class="muted">owner_acceptance:</span> <code>true</code></li></ul></td></tr>
+<tr><td class="id"><code>S00-T04</code></td><td>محیط تکرارپذیر</td><td><ul class="deps"><li>S00-T01</li><li>S00-T02</li></ul></td><td class="status"><span class="pill">Accepted</span></td><td><ul class="ev"><li><span class="muted">commit:</span> <code>90c57d00d0b4d1852500072b8d997dbe617fad86</code></li><li><span class="muted">test_run:</span> <code>https://github.com/starqom/zeenet/actions/runs/52735159547</code></li><li><span class="muted">independent_review.reviewer:</span> <code>OpenCode</code></li><li><span class="muted">independent_review.result:</span> <code>PASS</code></li><li><span class="muted">independent_review.sha:</span> <code>90c57d00d0b4d1852500072b8d997dbe617fad86</code></li><li><span class="muted">independent_review.url:</span> <code>https://github.com/starqom/zeenet/pull/4#issuecomment-8218748905</code></li><li><span class="muted">owner_acceptance:</span> <code>true</code></li></ul></td></tr>
+<tr><td class="id"><code>S00-T05</code></td><td>AGENTS، CLAUDE، state و گزارش HTML</td><td><ul class="deps"><li>S00-T01</li><li>S00-T02</li></ul></td><td class="status"><span class="pill">Review</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+<tr><td class="id"><code>S00-T06</code></td><td>Graphify، unslop و enforcer</td><td><ul class="deps"><li>S00-T02</li><li>S00-T04</li></ul></td><td class="status"><span class="pill">Todo</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+<tr><td class="id"><code>S00-T07</code></td><td>ورود سورس ثابت shadcn-admin</td><td><ul class="deps"><li>S00-T02</li><li>S00-T04</li></ul></td><td class="status"><span class="pill">Todo</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+<tr><td class="id"><code>S00-T08</code></td><td>فارسی‌سازی و تفکیک پنل‌ها</td><td><ul class="deps"><li>S00-T07</li></ul></td><td class="status"><span class="pill">Todo</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+<tr><td class="id"><code>S00-T09</code></td><td>MoneyInput مشترک</td><td><ul class="deps"><li>S00-T07</li><li>S00-T08</li></ul></td><td class="status"><span class="pill">Todo</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+<tr><td class="id"><code>S00-T10</code></td><td>JalaliDatePicker مشترک</td><td><ul class="deps"><li>S00-T07</li><li>S00-T08</li></ul></td><td class="status"><span class="pill">Todo</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+<tr><td class="id"><code>S00-T11</code></td><td>ServerDataTable مشترک</td><td><ul class="deps"><li>S00-T07</li><li>S00-T08</li></ul></td><td class="status"><span class="pill">Todo</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+<tr><td class="id"><code>S00-T12</code></td><td>اسکلت Laravel API و مرز ماژول‌ها</td><td><ul class="deps"><li>S00-T02</li><li>S00-T04</li></ul></td><td class="status"><span class="pill">Todo</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+<tr><td class="id"><code>S00-T13</code></td><td>Outbox، Workerها و Adapter آزمایشی</td><td><ul class="deps"><li>S00-T12</li></ul></td><td class="status"><span class="pill">Todo</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+<tr><td class="id"><code>S00-T14</code></td><td>دفترکل مالی BIGINT</td><td><ul class="deps"><li>S00-T12</li></ul></td><td class="status"><span class="pill">Todo</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+<tr><td class="id"><code>S00-T15</code></td><td>PostgreSQL مستقل ممیزی</td><td><ul class="deps"><li>S00-T12</li><li>S00-T14</li></ul></td><td class="status"><span class="pill">Todo</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+<tr><td class="id"><code>S00-T16</code></td><td>CI، امنیت و پایش</td><td><ul class="deps"><li>S00-T03</li><li>S00-T04</li><li>S00-T07</li><li>S00-T12</li></ul></td><td class="status"><span class="pill">Todo</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+<tr><td class="id"><code>S00-T17</code></td><td>Preview و بازبینی مستقل</td><td><ul class="deps"><li>S00-T06</li><li>S00-T08</li><li>S00-T09</li><li>S00-T10</li><li>S00-T11</li><li>S00-T13</li><li>S00-T14</li><li>S00-T15</li><li>S00-T16</li></ul></td><td class="status"><span class="pill">Blocked</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+<tr><td class="id"><code>S00-T18</code></td><td>پذیرش S00 و تداوم کار</td><td><ul class="deps"><li>S00-T17</li></ul></td><td class="status"><span class="pill">Todo</span></td><td><span class="muted">بدون شواهد</span></td></tr>
+</tbody>
+</table></div>
+</section>
+<section aria-labelledby="slices-heading">
+<h2 id="slices-heading">خلاصهٔ برش‌ها (21 مورد)</h2>
+<div class="table-wrap"><table>
+<caption>وضعیت ۲۱ برش نقشهٔ راه</caption>
+<thead><tr><th scope="col">شناسه</th><th scope="col">عنوان</th><th scope="col">وضعیت</th></tr></thead>
+<tbody>
+<tr><td class="id"><code>S00</code></td><td>آماده‌سازی</td><td class="status"><span class="pill">Blocked</span></td></tr>
+<tr><td class="id"><code>S01</code></td><td>ورود امن مدیر و پوسته shadcn-admin</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S02-A</code></td><td>ارسال سیستمی حداقلی</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S02</code></td><td>ثبت‌نام و OTP</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S03</code></td><td>احراز هویت</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S02-B</code></td><td>رمز و بازیابی</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S03-A</code></td><td>مدیریت مشتری</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S04</code></td><td>پرداخت بانکی و فاکتور</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S05</code></td><td>پرداخت آنلاین</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S04-A</code></td><td>حسابداری و مؤدیان</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S06</code></td><td>گیت‌وی، خط و تعرفه</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S07</code></td><td>ثبت ارسال تکی</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S08</code></td><td>ارسال گروهی و فایل</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S09</code></td><td>تأیید و پردازش</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S10</code></td><td>دلیوری و تسویه</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S11</code></td><td>لغو دریافت</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S12</code></td><td>گزارشات</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S13</code></td><td>پشتیبانی و اعلان</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S14-A</code></td><td>پایش</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S14</code></td><td>بازیابی</td><td class="status"><span class="pill">Todo</span></td></tr>
+<tr><td class="id"><code>S15</code></td><td>آزمون واقعی و انتشار</td><td class="status"><span class="pill">Todo</span></td></tr>
+</tbody>
+</table></div>
+</section>
+<section aria-labelledby="blockers-heading">
+<h2 id="blockers-heading">موانع باز (7 مورد)</h2>
+<div class="table-wrap"><table>
+<caption>موانع و موضوعات باز طبق فایل وضعیت</caption>
+<thead><tr><th scope="col">شناسه</th><th scope="col">دلیل</th></tr></thead>
+<tbody>
+<tr><td class="id"><code>OPEN-018</code></td><td>Audit PostgreSQL selected, but delivery semantics and failure policy remain open.</td></tr>
+<tr><td class="id"><code>OPEN-019</code></td><td>RPO/RTO, backup/restore and no-duplicate restore test remain open.</td></tr>
+<tr><td class="id"><code>OPEN-012</code></td><td>Allocation of aggregate rounding difference and partial refund remains open.</td></tr>
+<tr><td class="id"><code>OPEN-001</code></td><td>Qom SMS provider contract and constraints.</td></tr>
+<tr><td class="id"><code>OPEN-006</code></td><td>API.ir contract and constraints.</td></tr>
+<tr><td class="id"><code>OPEN-007</code></td><td>Payment gateway contract and constraints.</td></tr>
+<tr><td class="id"><code>DEPLOY-IR-001</code></td><td>Iran region/IP and access to Shahkar, payment gateway and providers require direct confirmation.</td></tr>
+</tbody>
+</table></div>
+</section>
+</main>
+<footer class="site">
+<p>منبع: <code>PROJECT_STATE.json</code> — تولیدشده با <code>scripts/reports/generate_project_report.py</code>. این گزارش اسناد تاریخی، اسرار و دادهٔ مشتری را در بر نمی‌گیرد و جایگزین پذیرش مالک نیست.</p>
+</footer>
+</body>
+</html>

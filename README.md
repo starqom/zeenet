@@ -25,3 +25,24 @@ docker compose down
 ```
 
 نتیجه واقعی آزمون‌های Docker تنها توسط کنترلر در پروژه‌های موقت و جداگانه ثبت می‌شود؛ سازنده این محیط را اجرا نکرده و ادعای موفقیت آزمون دود یا آمادگی Production ندارد.
+
+## قواعد و گزارش وضعیت (S00-T05)
+
+این بخش فقط به مستندات T05 اشاره می‌کند؛ پذیرش یا مجوز تازه‌ای ایجاد نمی‌کند و
+هیچ ادعای UI محصول، استقرار Production یا تولید صفحه ندارد. نامزد فعلی T05 در
+وضعیت `Review` است و پذیرش مالک هنوز صادر نشده است.
+
+- قواعد دائمی و مرجع نقش‌ها: [AGENTS.md](AGENTS.md) و [CLAUDE.md](CLAUDE.md).
+- قواعد Stitch Skills نسخه‌ثابت و مهارت‌های نصب‌شده:
+  [docs/development/stitch-skills.md](docs/development/stitch-skills.md).
+- مستندات گزارش وضعیت، فرمان‌های بازتولید/بررسی و محدودیت‌ها:
+  [docs/development/project-report.md](docs/development/project-report.md).
+- خروجی چاپ‌پذیر راست‌چین تولیدشده از فایل وضعیت:
+  [docs/status-report.html](docs/status-report.html).
+
+بازتولید و بررسی تازگی گزارش از ریشهٔ مخزن:
+
+```bash
+python scripts/reports/generate_project_report.py
+python scripts/reports/generate_project_report.py --check
+```
