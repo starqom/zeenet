@@ -1,0 +1,49 @@
+# ZeeNet S00-T06 Graphify scope and secret exclusions.
+# Graphify also applies its built-in sensitive-file filter; these rules keep
+# secrets, local credentials and generated/vendor material out of the graph.
+
+# VCS and generated graph output
+.git/
+graphify-out/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+vendor/
+dist/
+build/
+
+# Environment and credential material: never graph real values
+.env
+.env.*
+.npmrc
+.pypirc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.p8
+*.der
+*.jks
+*.keystore
+*.ppk
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+.ssh/
+.gnupg/
+.aws/
+.azure/
+.config/gcloud/
+
+# Pinned third-party skills and the legacy UI snapshot are outside code review
+.opencode/skills/
+ui/zeenet-v3/
+
+# Generated or local-only artifacts
+docs/status-report.html
+zeenet-comprehensive-wbs.html

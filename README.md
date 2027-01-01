@@ -28,10 +28,12 @@ docker compose down
 
 ## قواعد و گزارش وضعیت (S00-T05)
 
-این بخش فقط به مستندات T05 اشاره می‌کند و ادعای UI محصول، استقرار Production یا
-تولید صفحه ندارد. T05 در تاریخ ۲۰۲۷-۰۱-۰۱ با PASS مستقل و CI موفق پذیرفته شد
-(`Accepted`)؛ T06 فقط پس از CI، بازبینی مستقل و ادغام PR مجوز مرحله‌ای (DEC-074)
-فعال می‌شود و اکنون `Todo` است. T07 و وظایف بعدی مجوز ندارند.
+این بخش فقط به مستندات T05 و T06 اشاره می‌کند و ادعای UI محصول، استقرار
+Production یا تولید صفحه ندارد. T05 در تاریخ ۲۰۲۷-۰۱-۰۱ با PASS مستقل و CI موفق
+پذیرفته شد (`Accepted`)؛ PR #9 مجوز مرحله‌ای T06 را با DEC-074 ادغام کرد و T06
+اکنون در وضعیت `Review` نامزد پذیرش است، بدون ادعای پذیرش تا پیش از CI دقیق،
+بازبینی مستقل و تأیید صریح مالک. T07 و وظایف بعدی مجوز ندارند و هیچ Merge
+آینده یا شروع خودکار مجاز نیست.
 
 - قواعد دائمی و مرجع نقش‌ها: [AGENTS.md](AGENTS.md) و [CLAUDE.md](CLAUDE.md).
 - قواعد Stitch Skills نسخه‌ثابت و مهارت‌های نصب‌شده:
@@ -40,6 +42,19 @@ docker compose down
   [docs/development/project-report.md](docs/development/project-report.md).
 - خروجی چاپ‌پذیر راست‌چین تولیدشده از فایل وضعیت:
   [docs/status-report.html](docs/status-report.html).
+
+### ابزارها و گراف کد (S00-T06)
+
+- نسخه/منبع/مجوز Graphify، قواعد حذف اسرار و جریان گراف اولیه/به‌روزرسانی:
+  [docs/development/graphify-and-tools.md](docs/development/graphify-and-tools.md).
+- بررسی روابط کد با Graphify:
+  [docs/development/t06-code-relationships.md](docs/development/t06-code-relationships.md)
+  و شواهد ماشین‌خوان: [docs/development/t06-graph-evidence.json](docs/development/t06-graph-evidence.json).
+- اسکیل اختصاصی محلی برای ابزار غایب `zn-shadcn-admin-enforcer`:
+  [.agents/skills/zn-shadcn-admin-enforcer/SKILL.md](.agents/skills/zn-shadcn-admin-enforcer/SKILL.md).
+  ابزارهای `unslop` و `zn-shadcn-admin-enforcer` در این محیط اجرا نشدند و اجرای
+  آن‌ها ادعا نمی‌شود؛ خروجی `graphify-out/` محلی و در Git نادیده است. این
+  یادداشت‌ها هیچ مجوز UI یا شروع T07 ایجاد نمی‌کنند.
 
 بازتولید و بررسی تازگی گزارش از ریشهٔ مخزن:
 

@@ -987,18 +987,25 @@ class StateContractTests(unittest.TestCase):
     def test_pending_files_match_expected_scope(self):
         expected = sorted(
             [
+                ".agents/skills/zn-shadcn-admin-enforcer/SKILL.md",
+                ".gitignore",
+                ".graphifyignore",
                 "PROJECT_STATE.json",
                 "README.md",
                 "docs/ZeeNet-Decision-Register-v1.md",
+                "docs/development/graphify-and-tools.md",
+                "docs/development/t06-code-relationships.md",
+                "docs/development/t06-graph-evidence.json",
                 "docs/slices/S00-Checklist.md",
                 "docs/status-report.html",
-                "scripts/ci/approved_baseline.json",
                 "scripts/ci/test_t05_docs_report.py",
+                "scripts/ci/test_t06_graphify_tools.py",
                 "scripts/ci/test_validate_docs.py",
+                "scripts/development/graphify_workflow.py",
             ]
         )
         self.assertEqual(sorted(self.state["evidence"]["pending_files"]), expected)
-        self.assertEqual(len(expected), 8)
+        self.assertEqual(len(expected), 15)
 
     def test_t05_payload_files_are_recorded_as_merged(self):
         self.assertEqual(len(T05_PAYLOAD_FILES), 29)
@@ -1013,11 +1020,14 @@ class StateContractTests(unittest.TestCase):
         self.assertIs(flags["live_use_verified"], False)
         self.assertEqual(sorted(flags["installed_skills"]), sorted(SKILL_NAMES))
 
-    def test_t06_stays_todo_and_only_t06_is_authorized(self):
+    def test_t06_is_review_candidate_and_only_t06_is_authorized(self):
         t06 = next(t for t in self.state["s00_tasks"] if t["id"] == "S00-T06")
-        self.assertEqual(t06["status"], "Todo")
+        self.assertEqual(t06["status"], "Review")
         self.assertIsNone(t06["evidence"]["commit"])
+        self.assertIsNone(t06["evidence"]["test_run"])
+        self.assertIsNone(t06["evidence"]["independent_review"])
         self.assertIsNone(t06["evidence"]["owner_acceptance"])
+        self.assertEqual(t06["evidence"]["screenshots"], [])
         scope = self.state["execution_scope"]
         self.assertEqual(scope["authorized_tasks"], ["S00-T06"])
         self.assertEqual(scope["planned_tasks"], ["S00-T04", "S00-T05", "S00-T06"])
@@ -1034,10 +1044,12 @@ class StateContractTests(unittest.TestCase):
         )
         self.assertEqual(pr6["final_review"]["result"], "PASS")
         register = self.state["decision_register"]
-        self.assertEqual(register["main_revision"], "1.9")
+        self.assertEqual(register["main_revision"], "2.0")
         self.assertEqual(register["revision_1_9"]["decisions"], "DEC-073")
-        self.assertEqual(register["pending_pr_revision"], "2.0")
-        self.assertEqual(register["pending_decisions"], "DEC-074")
+        self.assertEqual(register["revision_2_0"]["decisions"], "DEC-074")
+        self.assertEqual(register["revision_2_0"]["merged_in_pr"], 9)
+        self.assertNotIn("pending_pr_revision", register)
+        self.assertNotIn("pending_decisions", register)
 
     def test_pr8_merge_and_t05_acceptance_are_recorded(self):
         reviewed = "72d9406472cf522dc5ee6afa3e5581028e32caa5"
@@ -1061,7 +1073,10 @@ class StateContractTests(unittest.TestCase):
         self.assertEqual(pr8["post_merge_ci"]["sha"], merged)
         self.assertEqual(pr8["post_merge_ci"]["conclusion"], "success")
         self.assertEqual(self.state["last_accepted_commit"], merged)
-        self.assertEqual(self.state["observed_main_head"], merged)
+        self.assertEqual(
+            self.state["observed_main_head"],
+            "4857cc7f48830afed37cefd9aacce54d456d3508",
+        )
         owner = self.state["evidence"]["owner_t05_acceptance_t06_authorization"]
         self.assertEqual(owner["statement"], "t05 تائید است برو بعدی")
         self.assertEqual(owner["date"], "2027-01-01")

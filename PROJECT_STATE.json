@@ -3,7 +3,7 @@
   "draft": true,
   "project": "ZeeNet",
   "repository": "https://github.com/starqom/ZeeNet",
-  "phase": "s00_t05_accepted_t06_authorization_pending_merge",
+  "phase": "s00_t06_review_candidate",
   "current_slice": "S00",
   "current_task": "S00-T06",
   "architecture_approved": true,
@@ -23,8 +23,8 @@
     }
   },
   "last_accepted_commit": "5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1",
-  "observed_main_head": "5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1",
-  "working_branch": "slice/S00-T06-authorization",
+  "observed_main_head": "4857cc7f48830afed37cefd9aacce54d456d3508",
+  "working_branch": "slice/S00-T06-graphify-tooling",
   "open_prs": [],
   "merge_history": [
     {
@@ -220,11 +220,43 @@
         "conclusion": "success",
         "url": "https://github.com/starqom/zeenet/actions/runs/53142352744"
       }
+    },
+    {
+      "number": 9,
+      "url": "https://github.com/starqom/zeenet/pull/9",
+      "title": "S00: DEC-074 — پذیرش T05 و مجوز مرحله‌ای T06",
+      "state": "merged",
+      "merged": true,
+      "base_branch": "main",
+      "base_sha": "5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1",
+      "head_branch": "slice/S00-T06-authorization",
+      "head_sha": "24b36c15f9ded9074c03631f5c90657521079811",
+      "merge_commit": "4857cc7f48830afed37cefd9aacce54d456d3508",
+      "merged_at": "2027-01-01T13:34:16Z",
+      "merged_by": "starqom",
+      "final_review": {
+        "reviewer": "OpenCode",
+        "result": "PASS",
+        "sha": "24b36c15f9ded9074c03631f5c90657521079811",
+        "url": "https://github.com/starqom/zeenet/pull/9#issuecomment-8282131131"
+      },
+      "pre_merge_ci": {
+        "run_id": 53144800002,
+        "sha": "24b36c15f9ded9074c03631f5c90657521079811",
+        "conclusion": "success",
+        "url": "https://github.com/starqom/zeenet/actions/runs/53144800002"
+      },
+      "post_merge_ci": {
+        "run_id": 53145762608,
+        "sha": "4857cc7f48830afed37cefd9aacce54d456d3508",
+        "conclusion": "success",
+        "url": "https://github.com/starqom/zeenet/actions/runs/53145762608"
+      }
     }
   ],
   "decision_register": {
     "path": "docs/ZeeNet-Decision-Register-v1.md",
-    "main_revision": "1.9",
+    "main_revision": "2.0",
     "merged_in_pr": 1,
     "merged_commit": "6bfd72119816d1350365bbce81f91fb5f4b8a8a1",
     "merged_decisions": "DEC-043..DEC-071",
@@ -235,8 +267,11 @@
       "merged_in_pr": 6,
       "merge_commit": "a74b67a3363f62f3137201c89779387bc6d9a1f0"
     },
-    "pending_pr_revision": "2.0",
-    "pending_decisions": "DEC-074"
+    "revision_2_0": {
+      "decisions": "DEC-074",
+      "merged_in_pr": 9,
+      "merge_commit": "4857cc7f48830afed37cefd9aacce54d456d3508"
+    }
   },
   "template": {
     "repository": "https://github.com/satnaing/shadcn-admin",
@@ -288,7 +323,7 @@
       "sha": "373da8fa170c6dfbce78725e0225f22ac3e7a5e4",
       "url": "https://github.com/starqom/zeenet/pull/1#issuecomment-8198974808"
     },
-    "note": "Historical FAIL reports preserved. PASS recorded on reviewed implementation SHA and on final PR #1 head 373da8fa170c6dfbce78725e0225f22ac3e7a5e4 before merge. PR #1 merged as 6bfd72119816d1350365bbce81f91fb5f4b8a8a1 at 2026-12-29T20:35:12Z. Post-merge documentation sync requires independent review and merge authorization. PR #2 completed with OpenCode PASS, successful CI and owner-authorized merge; evidence in merge_history. Group B authorization PR requires separate review and owner merge approval. PR #3 authorization merged; T04 candidate requires exact-Head independent review and owner acceptance. Current candidate PR is tracked by controller; no acceptance evidence claimed. PR #4 merged with explicit owner acceptance of T04, exact-head OpenCode PASS and pre/post-merge CI success. DEC-073 and the next-stage authorization require independent review and separate owner merge approval. PR #6 merged by owner at 2026-12-31T12:14:49Z as a74b67a3363f62f3137201c89779387bc6d9a1f0; exact-Head OpenCode PASS and pre/post-merge CI succeeded. T05 candidate requires exact-Head independent review, CI and owner acceptance; T06 remains Todo and unauthorized. PR #8 merged by owner at 2027-01-01T13:03:45Z as 5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1; exact-Head OpenCode PASS and pre/post-merge CI succeeded. Owner accepted T05 on 2027-01-01; DEC-074 and this staged T06 authorization require independent review and separate owner merge approval; T07 and later tasks remain Todo and unauthorized."
+    "note": "Historical FAIL reports preserved. PASS recorded on reviewed implementation SHA and on final PR #1 head 373da8fa170c6dfbce78725e0225f22ac3e7a5e4 before merge. PR #1 merged as 6bfd72119816d1350365bbce81f91fb5f4b8a8a1 at 2026-12-29T20:35:12Z. Post-merge documentation sync requires independent review and merge authorization. PR #2 completed with OpenCode PASS, successful CI and owner-authorized merge; evidence in merge_history. Group B authorization PR requires separate review and owner merge approval. PR #3 authorization merged; T04 candidate requires exact-Head independent review and owner acceptance. Current candidate PR is tracked by controller; no acceptance evidence claimed. PR #4 merged with explicit owner acceptance of T04, exact-head OpenCode PASS and pre/post-merge CI success. DEC-073 and the next-stage authorization require independent review and separate owner merge approval. PR #6 merged by owner at 2026-12-31T12:14:49Z as a74b67a3363f62f3137201c89779387bc6d9a1f0; exact-Head OpenCode PASS and pre/post-merge CI succeeded. T05 candidate requires exact-Head independent review, CI and owner acceptance; T06 remains Todo and unauthorized. PR #8 merged by owner at 2027-01-01T13:03:45Z as 5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1; exact-Head OpenCode PASS and pre/post-merge CI succeeded. Owner accepted T05 on 2027-01-01; DEC-074 and this staged T06 authorization require independent review and separate owner merge approval; T07 and later tasks remain Todo and unauthorized. PR #9 merged by owner at 2027-01-01T13:34:16Z as 4857cc7f48830afed37cefd9aacce54d456d3508; exact-Head OpenCode PASS and pre/post-merge CI succeeded; DEC-074 and decision-register revision 2.0 are on main. S00-T06 is now a Review candidate under the recorded T06 scope only, with no acceptance evidence claimed until exact-Head CI, independent review and separate explicit owner approval; T07 and later tasks remain Todo and unauthorized."
   },
   "blockers": [
     {
@@ -783,7 +818,7 @@
     {
       "id": "S00-T06",
       "title": "Graphify، unslop و enforcer",
-      "status": "Todo",
+      "status": "Review",
       "depends_on": [
         "S00-T02",
         "S00-T04"
@@ -1007,13 +1042,49 @@
     "test": null,
     "lint": null,
     "build": null,
-    "note": "No executable product project exists; record commands after S00-T04 and S00-T12 are implemented and run."
+    "note": "No executable product project exists; T06 documentation/tooling checks run through unittest and the docs validator; product commands remain unset."
   },
-  "next_step": "Independent review and CI of T05 acceptance/T06 authorization PR; explicit owner merge approval; only then T06. T07 and later tasks remain Todo and unauthorized; no product UI or Stitch page generation.",
+  "next_step": "Review and verify the S00-T06 candidate: exact-Head Docs CI, independent OpenCode review on the full Head SHA and separate explicit owner approval before any merge. T06 is not Accepted; T07 and later tasks remain Todo and unauthorized.",
   "tools": {
-    "graphify": "v0.9.112 observed via --version in the controller environment; source/license verification and graph workflow remain S00-T06 after authorization merge",
-    "unslop": "not found in current environment",
-    "zn_shadcn_admin_enforcer": "not found in current environment",
+    "graphify": {
+      "available": true,
+      "executed": true,
+      "package": "graphifyy",
+      "version": "0.9.112",
+      "cli": "graphify",
+      "cli_version": "0.9.112",
+      "installed_via": "uv tool",
+      "source": "https://github.com/Graphify-Labs/graphify",
+      "license": "Apache-2.0",
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "LICENSE",
+        "LICENSE-MIT",
+        "NOTICE"
+      ],
+      "execution_scope": "code-only AST extraction, local clustering and update; no LLM extraction or labeling",
+      "evidence": "docs/development/t06-graph-evidence.json"
+    },
+    "unslop": {
+      "available": false,
+      "executed": false,
+      "version": null,
+      "source": null,
+      "license": null,
+      "status": "not found in current environment; no version, source, license or execution claimed",
+      "evidence": "docs/development/graphify-and-tools.md"
+    },
+    "zn_shadcn_admin_enforcer": {
+      "available": false,
+      "executed": false,
+      "version": null,
+      "source": null,
+      "license": null,
+      "dedicated_skill": ".agents/skills/zn-shadcn-admin-enforcer/SKILL.md",
+      "dedicated_skill_created": true,
+      "status": "external tool absent; dedicated local project skill created for future authorized UI work; not a grant of UI permission",
+      "evidence": "docs/development/graphify-and-tools.md"
+    },
     "independent_reviewer_agent": "OpenCode — selected by owner as independent reviewer in a separate session during temporary Codex limitation; appointment does not imply T17 review is complete",
     "stitch_skills": {
       "upstream": "https://github.com/google-labs-code/stitch-skills",
@@ -1039,19 +1110,30 @@
     "repository_inventory": "334 tracked files on main at the PR #1 merge commit; no product source",
     "baseline_tests": "Docs CI negative and corrected positive runs verified; post-merge docs-ci passed 54 tests on 6bfd72119816d1350365bbce81f91fb5f4b8a8a1. No runnable product.",
     "ui_screenshots": [],
-    "token_usage": null,
-    "cost": null,
-    "main_head": "5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1",
-    "measurement_note": "در دسترس نیست",
+    "token_usage": {
+      "graphify_input_tokens": 0,
+      "graphify_output_tokens": 0,
+      "note": "code-only AST extraction and local no-label clustering; no LLM call"
+    },
+    "cost": "در دسترس نیست",
+    "main_head": "4857cc7f48830afed37cefd9aacce54d456d3508",
+    "measurement_note": "هزینه پولی ابزارها اندازه‌گیری نشد؛ Graphify در حالت code-only هزینه توکن ۰ ورودی و ۰ خروجی گزارش کرد.",
     "pending_files": [
+      ".agents/skills/zn-shadcn-admin-enforcer/SKILL.md",
+      ".gitignore",
+      ".graphifyignore",
       "PROJECT_STATE.json",
       "README.md",
       "docs/ZeeNet-Decision-Register-v1.md",
+      "docs/development/graphify-and-tools.md",
+      "docs/development/t06-code-relationships.md",
+      "docs/development/t06-graph-evidence.json",
       "docs/slices/S00-Checklist.md",
       "docs/status-report.html",
-      "scripts/ci/approved_baseline.json",
       "scripts/ci/test_t05_docs_report.py",
-      "scripts/ci/test_validate_docs.py"
+      "scripts/ci/test_t06_graphify_tools.py",
+      "scripts/ci/test_validate_docs.py",
+      "scripts/development/graphify_workflow.py"
     ],
     "merged_files": [
       ".env.example",
@@ -1167,6 +1249,56 @@
       ],
       "merge_authorized": false,
       "condition": "New staged authorization requires independent PASS, successful CI and explicit owner approval of this PR before T06 implementation. T07 and later tasks remain unauthorized; no automatic merge or next-task start."
+    },
+    "t06": {
+      "status": "Review candidate; no acceptance claimed",
+      "documents": [
+        "docs/development/graphify-and-tools.md",
+        "docs/development/t06-code-relationships.md",
+        "docs/development/t06-graph-evidence.json",
+        "scripts/development/graphify_workflow.py",
+        "scripts/ci/test_t06_graphify_tools.py",
+        ".agents/skills/zn-shadcn-admin-enforcer/SKILL.md"
+      ],
+      "graphify_runs": {
+        "initial": {
+          "nodes": 443,
+          "links": 947,
+          "manifest_files": 11,
+          "communities": 19
+        },
+        "update": {
+          "nodes": 475,
+          "links": 997,
+          "manifest_files": 344,
+          "communities": 21
+        }
+      },
+      "secret_exclusion_probe": {
+        "marker_found": false,
+        "forbidden_paths": []
+      },
+      "forbidden_paths": [],
+      "relationship_review": "docs/development/t06-code-relationships.md",
+      "cost": "در دسترس نیست",
+      "token_usage": {
+        "graphify_input_tokens": 0,
+        "graphify_output_tokens": 0,
+        "note": "code-only AST extraction and local no-label clustering; no LLM call"
+      },
+      "cost_note": "No monetary billing measurement was available; Graphify code-only token report measured zero.",
+      "absent_tools": [
+        {
+          "name": "unslop",
+          "executed": false,
+          "recorded": "not installed in current environment"
+        },
+        {
+          "name": "zn-shadcn-admin-enforcer",
+          "executed": false,
+          "dedicated_skill": ".agents/skills/zn-shadcn-admin-enforcer/SKILL.md"
+        }
+      ]
     }
   },
   "execution_scope": {

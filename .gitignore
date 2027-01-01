@@ -2,3 +2,6 @@
 .env
 .env.*
 !.env.example
+
+# S00-T06: generated Graphify output is local evidence, never tracked.
+graphify-out/
