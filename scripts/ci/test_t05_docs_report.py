@@ -2,6 +2,15 @@
 
 Standard library only. Every test is read-only against the repository or
 writes strictly inside a TemporaryDirectory.
+
+Line endings: Git stores LF (file line endings are normalized in Git) while
+the controlled Windows environment sets ``core.autocrlf=true``, so a fresh
+checkout materializes CRLF working-tree files.  Repository text is therefore
+read with ``\\r\\n`` -> ``\\n`` normalization -- the same normalization git
+applies on commit and the same universal-newline read the generator uses --
+and the LF guarantee itself is asserted on the git index by
+``LineEndingTests``.  Trailing spaces/tabs and lone (broken) CR endings stay
+asserted on the normalized text.
 """
 import contextlib
 import hashlib
@@ -88,7 +97,13 @@ LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
 
 def read_text(path: Path) -> str:
-    return path.read_bytes().decode("utf-8")
+    """Read repository text with line endings normalized to LF.
+
+    CRLF comes from git's ``core.autocrlf=true`` checkout, not from the stored
+    content; only a lone CR (a broken line ending) survives normalization and
+    is still rejected by ``assert_clean_text``.
+    """
+    return path.read_bytes().decode("utf-8").replace("\r\n", "\n")
 
 
 def lf_bytes(path: Path) -> bytes:
@@ -129,7 +144,12 @@ def load_state():
 
 
 def assert_clean_text(test: unittest.TestCase, text: str, label: str):
-    test.assertNotIn("\r", text, f"{label} must use LF line endings")
+    """``text`` is LF-normalized: reject broken CR endings and trailing blanks.
+
+    Working-tree CRLF is normalized away on read, so a remaining ``\\r`` is a
+    lone/broken line ending; trailing spaces/tabs are checked per line.
+    """
+    test.assertNotIn("\r", text, f"{label} has a lone CR (broken line ending)")
     for index, line in enumerate(text.split("\n"), start=1):
         test.assertEqual(line, line.rstrip(" \t"), f"{label}:{index} has trailing whitespace")
 
@@ -454,7 +474,7 @@ class SkillPayloadTests(unittest.TestCase):
         self.assertEqual(installed, upstream)
         self.assertTrue(installed.decode("utf-8").lstrip().startswith("Apache License"))
 
-    def test_no_trailing_whitespace_or_crlf(self):
+    def test_no_trailing_whitespace_or_lone_cr(self):
         for rel, text in sorted(self.texts.items()):
             assert_clean_text(self, text, rel)
 
@@ -531,10 +551,10 @@ class SkillManifestTests(unittest.TestCase):
                 self.assertNotEqual(item["sha256"], item["upstream_sha256"], item["path"])
         self.assertGreaterEqual(adapted_count, 8)
 
-    def test_manifest_json_is_lf_without_trailing_whitespace(self):
-        raw = MANIFEST_PATH.read_bytes()
-        self.assertNotIn(b"\r", raw)
-        text = raw.decode("utf-8")
+    def test_manifest_json_normalized_and_reproducible(self):
+        # LF content in git is covered by LineEndingTests; here the working
+        # tree is normalized first (core.autocrlf=true checkouts are CRLF).
+        text = read_text(MANIFEST_PATH)
         assert_clean_text(self, text, "MANIFEST.json")
         self.assertTrue(text.endswith("}\n"))
         reparsed = json.dumps(
@@ -571,6 +591,42 @@ class SkillLinkTests(unittest.TestCase):
                     f"{path.relative_to(SKILLS_DIR)} -> {target} escapes skills root",
                 )
         self.assertGreaterEqual(checked, 10)
+
+
+class LineEndingTests(unittest.TestCase):
+    """The LF guarantee is asserted where Git stores it.
+
+    A fresh checkout in the controlled Windows environment materializes CRLF
+    working-tree files (``core.autocrlf=true``), so raw working-tree bytes
+    cannot prove repository content.  The git index is the authority: every
+    T05 payload file from ``evidence.pending_files`` must be stored with LF.
+    """
+
+    def test_git_index_stores_lf_line_endings(self):
+        import subprocess
+
+        paths = sorted(load_state()["evidence"]["pending_files"])
+        self.assertGreaterEqual(len(paths), 29)
+        proc = subprocess.run(
+            ["git", "-C", str(ROOT), "ls-files", "-z", "--eol", "--", *paths],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=60,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        found = {}
+        for record in proc.stdout.split("\0"):
+            if not record:
+                continue
+            eol, sep, path = record.partition("\t")
+            self.assertEqual(sep, "\t", record)
+            found[path] = eol.split()[0]
+        missing = [p for p in paths if p not in found]
+        self.assertEqual(missing, [], f"not tracked in the git index: {missing}")
+        not_lf = {p: e for p, e in sorted(found.items()) if e != "i/lf"}
+        self.assertEqual(not_lf, {}, f"git index must store LF: {not_lf}")
 
 
 class DocumentationTests(unittest.TestCase):
