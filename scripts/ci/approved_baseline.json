@@ -1,16 +1,17 @@
 {
   "schema_version": 1,
-  "baseline_version": "1.2",
+  "baseline_version": "1.3",
   "owner_reference": {
     "decision_register": "docs/ZeeNet-Decision-Register-v1.md",
-    "revision": "1.9",
-    "source_commit": "eb3b4d20296ec87803be095a3cda2211fd733deb",
+    "revision": "2.0",
+    "source_commit": "5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1",
     "governing_decisions": [
       "DEC-069",
       "DEC-070",
       "DEC-071",
       "DEC-072",
-      "DEC-073"
+      "DEC-073",
+      "DEC-074"
     ]
   },
   "decision_ids": [
@@ -161,9 +162,10 @@
     "TECH-013",
     "TECH-014",
     "DEC-072",
-    "DEC-073"
+    "DEC-073",
+    "DEC-074"
   ],
-  "decision_count": 148,
+  "decision_count": 149,
   "slices": {
     "ids": [
       "S00",
@@ -456,7 +458,7 @@
     "authorized_category": "B",
     "authorized_category_label": "دسته ب",
     "authorized_tasks": [
-      "S00-T05"
+      "S00-T06"
     ],
     "planned_tasks": [
       "S00-T04",
@@ -479,7 +481,8 @@
     "DEC-070": "docs/ZeeNet-Decision-Register-v1.md: independent Codex/OpenCode review on PR with full Head SHA; FAIL blocks merge.",
     "DEC-071": "docs/ZeeNet-Decision-Register-v1.md: separate execution/acceptance dependencies, owner permission, same-category Review with execution evidence, S00 acceptance requires all 18 tasks, T18, evidence and owner acceptance; versioned baseline changes need owner approval and independent review.",
     "DEC-072": "Owner explicit group B plan; only T04 active, T05/T06 require separate owner authorization; historic accepted task records pinned; no automatic merge.",
-    "DEC-073": "Explicit owner acceptance of T04 and merge PR #4, staged T05 only, Stitch Skills workflow Issue #5; T06 remains unauthorized; historical acceptance T04 pinned. No automatic merge or next-task start."
+    "DEC-073": "Explicit owner acceptance of T04 and merge PR #4, staged T05 only, Stitch Skills workflow Issue #5; T06 remains unauthorized; historical acceptance T04 pinned. No automatic merge or next-task start.",
+    "DEC-074": "Explicit owner acceptance of T05 and merge PR #8, staged T06 only under the recorded T06 acceptance criteria; historical acceptance T05 pinned; T07 and later tasks remain unauthorized; no automatic merge or next-task start."
   },
   "limitations": "Structural consistency only. The validator does not authenticate reviewer identity, commit provenance, test-run ownership, or the authenticity of owner approval. Matching mutable documents against this tracked baseline cannot prove the baseline itself was not changed; baseline diffs require explicit owner approval and independent review. Validation must never rewrite this baseline.",
   "historical_acceptances": {
@@ -682,6 +685,27 @@
           "result": "PASS",
           "sha": "90c57d00d0b4d1852500072b8d997dbe617fad86",
           "url": "https://github.com/starqom/zeenet/pull/4#issuecomment-8218748905"
+        },
+        "owner_acceptance": true
+      }
+    },
+    "S00-T05": {
+      "id": "S00-T05",
+      "title": "AGENTS، CLAUDE، state و گزارش HTML",
+      "status": "Accepted",
+      "depends_on": [
+        "S00-T01",
+        "S00-T02"
+      ],
+      "evidence": {
+        "commit": "72d9406472cf522dc5ee6afa3e5581028e32caa5",
+        "test_run": "https://github.com/starqom/zeenet/actions/runs/53140448323",
+        "screenshots": [],
+        "independent_review": {
+          "reviewer": "OpenCode",
+          "result": "PASS",
+          "sha": "72d9406472cf522dc5ee6afa3e5581028e32caa5",
+          "url": "https://github.com/starqom/zeenet/pull/8#issuecomment-8281540147"
         },
         "owner_acceptance": true
       }

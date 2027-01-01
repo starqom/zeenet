@@ -391,9 +391,20 @@ class RepositoryRegressionTests(unittest.TestCase):
         """Preserve the previous T04-only regression scenario in a temporary copy."""
         baseline = self.load_baseline()
         baseline["historical_acceptances"].pop("S00-T04", None)
+        baseline["historical_acceptances"].pop("S00-T05", None)
         baseline["execution_scope"]["authorized_tasks"] = ["S00-T04"]
         state["execution_scope"] = dict(baseline["execution_scope"])
         self.reset_fixture_tasks(state, ("S00-T04", "S00-T05"))
+        self.save_baseline(baseline)
+        self.save_state(state)
+
+    def use_t05_scope(self, state):
+        """Preserve the previous T05-only regression scenario in a temporary copy."""
+        baseline = self.load_baseline()
+        baseline["historical_acceptances"].pop("S00-T05", None)
+        baseline["execution_scope"]["authorized_tasks"] = ["S00-T05"]
+        state["execution_scope"] = dict(baseline["execution_scope"])
+        self.reset_fixture_tasks(state, ("S00-T05",))
         self.save_baseline(baseline)
         self.save_state(state)
 
@@ -464,10 +475,16 @@ class RepositoryRegressionTests(unittest.TestCase):
 
     def test_baseline_contract_counts(self):
         baseline = self.load_baseline()
-        self.assertEqual(baseline["decision_count"], 148)
-        self.assertEqual(len(baseline["decision_ids"]), 148)
-        self.assertEqual(len(set(baseline["decision_ids"])), 148)
-        self.assertTrue({"DEC-069", "DEC-070", "DEC-071", "DEC-072", "DEC-073"} <= set(baseline["decision_ids"]))
+        self.assertEqual(baseline["baseline_version"], "1.3")
+        self.assertEqual(baseline["owner_reference"]["revision"], "2.0")
+        self.assertEqual(baseline["owner_reference"]["source_commit"],
+                         "5dce72b83b7cfd3fe9b1475ca9514d18bd1fb4c1")
+        self.assertIn("DEC-074", baseline["owner_reference"]["governing_decisions"])
+        self.assertEqual(baseline["decision_count"], 149)
+        self.assertEqual(len(baseline["decision_ids"]), 149)
+        self.assertEqual(len(set(baseline["decision_ids"])), 149)
+        self.assertTrue({"DEC-069", "DEC-070", "DEC-071", "DEC-072", "DEC-073", "DEC-074"}
+                        <= set(baseline["decision_ids"]))
         self.assertEqual(baseline["slices"]["count"], 21)
         self.assertEqual(len(baseline["slices"]["ids"]), 21)
         self.assertEqual(baseline["s00_tasks"]["required_count"], 18)
@@ -476,12 +493,12 @@ class RepositoryRegressionTests(unittest.TestCase):
         self.assertIn("S00-T18", baseline["s00_tasks"]["ids"])
         self.assertEqual(baseline["s00_tasks"]["dependencies"]["S00-T01"]["acceptance_depends_on"],
                          ["S00-T03"])
-        self.assertEqual(baseline["execution_scope"]["authorized_tasks"], ["S00-T05"])
+        self.assertEqual(baseline["execution_scope"]["authorized_tasks"], ["S00-T06"])
         self.assertEqual(baseline["execution_scope"]["authorized_category"], "B")
         self.assertEqual(baseline["execution_scope"]["planned_tasks"],
                          ["S00-T04", "S00-T05", "S00-T06"])
         self.assertEqual(set(baseline["historical_acceptances"]),
-                         {"S00-T01", "S00-T02", "S00-T03", "S00-T04"})
+                         {"S00-T01", "S00-T02", "S00-T03", "S00-T04", "S00-T05"})
 
     def test_repository_documents_validate(self):
         self.assertEqual(self.validate(), [])
@@ -537,11 +554,21 @@ class RepositoryRegressionTests(unittest.TestCase):
         for status in ("Doing", "Review"):
             with self.subTest(status=status):
                 state = self.load_state()
+                self.use_t05_scope(state)
                 self.set_task_status(state, "S00-T05", status)
                 self.save_state(state)
                 self.assertEqual(self.validate(), [])
 
-    def test_staged_t06_not_authorized_after_t04_acceptance(self):
+    def test_staged_t06_start_with_historical_accepted_prerequisites(self):
+        for status in ("Doing", "Review"):
+            with self.subTest(status=status):
+                state = self.load_state()
+                self.set_task_status(state, "S00-T06", status)
+                self.save_state(state)
+                self.assertEqual(self.validate(), [])
+
+    def test_staged_t06_not_authorized_under_t05_scope(self):
+        self.use_t05_scope(self.load_state())
         for status in ("Doing", "Review"):
             with self.subTest(status=status):
                 state = self.load_state()
@@ -549,6 +576,19 @@ class RepositoryRegressionTests(unittest.TestCase):
                 self.save_state(state)
                 self.assertTrue(any("S00-T06" in e and "not authorized" in e
                                     for e in self.validate()))
+                self.set_task_status(state, "S00-T06", "Todo")
+                self.save_state(state)
+
+    def test_staged_t07_not_authorized_after_t05_acceptance(self):
+        for status in ("Doing", "Review"):
+            with self.subTest(status=status):
+                state = self.load_state()
+                self.set_task_status(state, "S00-T07", status)
+                self.save_state(state)
+                self.assertTrue(any("S00-T07" in e and "not authorized" in e
+                                    for e in self.validate()))
+                self.set_task_status(state, "S00-T07", "Todo")
+                self.save_state(state)
 
     def test_historical_t04_cannot_be_reopened(self):
         state = self.load_state()
@@ -563,6 +603,21 @@ class RepositoryRegressionTests(unittest.TestCase):
         task["evidence"]["test_run"] = TEST_RUN
         self.save_state(state)
         self.assertTrue(any("S00-T04: historical acceptance changed" in e
+                            for e in self.validate()))
+
+    def test_historical_t05_cannot_be_reopened(self):
+        state = self.load_state()
+        self.set_task_status(state, "S00-T05", "Review")
+        self.save_state(state)
+        self.assertTrue(any("S00-T05: historical acceptance changed" in e
+                            for e in self.validate()))
+
+    def test_historical_t05_evidence_cannot_be_rewritten(self):
+        state = self.load_state()
+        task = next(t for t in state["s00_tasks"] if t["id"] == "S00-T05")
+        task["evidence"]["test_run"] = TEST_RUN
+        self.save_state(state)
+        self.assertTrue(any("S00-T05: historical acceptance changed" in e
                             for e in self.validate()))
 
     # --- ZN-REV-009 / ZN-REV-005: decision register structure ---
